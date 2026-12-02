@@ -1,28 +1,27 @@
 name: Release Notify to Telegram
 on:
-release:
-types: [published]
-
+  release:
+    types: [published]
 jobs:
-send-to-tg:
-runs-on: ubuntu-latest
-steps:
+  send-to-tg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Release Message
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          message_thread_id: ${{ secrets.TELEGRAM_THREAD_ID }}
+          format: markdown
+          message: |
+            📦 **HyperClipFix 新版本发布**
+            版本：${{ github.event.release.tag_name }}
+            标题：${{ github.event.release.name }}
+            作者：江上晚
 
+            📝 更新日志：
+            ${{ github.event.release.body }}
 
-name: Send APK document + changelog
-uses: appleboy/telegram-action@master
-with:
-to: ${{ secrets.TELEGRAM_CHAT_ID }}
-token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-message_thread_id: ${{ secrets.TELEGRAM_THREAD_ID }}
-format: markdown
-method: sendDocument
-document: ${{ github.event.release.assets[0].browser_download_url }}
-caption: |
-🚀 HyperClipFix 新版本发布
-版本：${{ github.event.release.tag_name }}
-标题：${{ github.event.release.name }}
-作者：江上晚
-📝 更新日志：
-${{ github.event.release.body }}
-disable_web_page_preview: true
+            📥 APK下载：${{ github.event.release.assets[0].browser_download_url }}
+            📌 LSPosed镜像仓库：https://github.com/Xposed-Modules-Repo/com.clipboardfix
+          disable_web_page_preview: true
