@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperClipFix</string>
+    <string name="settings_class">com.clipboardfix.AboutActivity</string>
+    <string name="module_description">修复 HyperOS 第三方输入法无法使用系统剪贴板的问题，并解锁全面屏优化（输入法底部常用语/剪贴板入口）</string>
+
+    <!-- 底部导航 -->
+    <string name="nav_home">主页</string>
+    <string name="nav_feature">功能</string>
+    <string name="nav_about">关于</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 主页 -->
+    <string name="home_title">主页</string>
+    <string name="home_subtitle">HyperClipFix</string>
+    <string name="module_status">模块状态</string>
+    <string name="status_root">已Root</string>
+    <string name="status_no_root">未Root</string>
+    <string name="enabled_features">已启用的功能：%1$d</string>
+    <!-- 模块状态卡的动态文本：走资源以跟随语言切换，避免残留中文。cf/i18n-1128a -->
+    <string name="status_enabled">已启用</string>
+    <string name="status_disabled">未启用</string>
+    <string name="ime_count_format">已启用输入法：%1$s</string>
+    <string name="ime_count_unknown">—</string>
+    <string name="tap_hide_hint">连续点击10次隐藏标识</string>
+    <string name="tap_show_hint">连续点击10次显示标识</string>
+    <string name="badges_hidden">标识已隐藏</string>
+    <string name="badges_shown">标识已显示</string>
+    <string name="tap_export_hint">再点 %1$d 次导出日志</string>
+    <string name="tap_exporting">正在生成诊断报告…</string>
+    <string name="info_app_version">应用版本</string>
+    <string name="info_device">设备机型</string>
+    <string name="info_android">Android 版本</string>
+    <string name="info_system">系统版本</string>
+    <string name="info_clipboard_version">剪贴板版本</string>
+    <string name="info_outdated">非最新</string>
+    <!-- 剪贴板版本标签独立维护，不随应用版本标签文案调整。cf/clipneed-1122u -->
+    <string name="info_clipboard_outdated">需更新</string>
+    <string name="info_arch">系统架构</string>
+    <string name="info_lsposed">LSPosed API</string>
+    <string name="info_build">构建日期</string>
+
+    <!-- 功能页 -->
+    <string name="feature_title">功能</string>
+    <string name="sec_software">软件设置</string>
+    <string name="hide_icon">隐藏桌面图标</string>
+    <string name="show_icon">显示桌面图标</string>
+    <string name="hide_icon_sub_hidden">当前已隐藏，点击恢复</string>
+    <string name="hide_icon_sub_default">LSPosed 内仍可打开模块设置</string>
+    <string name="reboot_reload_title">重启或者重载</string>
+    <string name="reboot_reload_sub">需要 ROOT 权限</string>
+    <string name="sec_feature">功能设置</string>
+    <string name="sw_ime_unlock">启用全面屏键盘优化</string>
+    <string name="sw_ime_unlock_sub">使第三方输入法接入系统键盘功能区</string>
+    <string name="sw_unlimit">解锁剪贴板数量上限</string>
+    <string name="sw_unlimit_sub">解除官方20条数量上限</string>
+    <string name="sw_unlimit_time">解锁剪贴板时间限制</string>
+    <string name="sw_unlimit_time_sub">解除官方72小时保存上限</string>
+    <string name="sw_panel">优化剪贴板面板背景</string>
+    <string name="sw_panel_sub">使剪贴板面板与下方功能区统一色调</string>
+    <!-- 柔光玻璃背景：名称与描述按系统观感统一，前置条件交给 toast 提示。cf/glassname-1130a -->
+    <string name="sw_panel_material">启用柔光玻璃背景</string>
+    <!-- 描述不再内嵌前置条件文案，避免与 toast 重复。cf/glassname-1130b -->
+    <string name="sw_panel_material_sub">使剪贴板面板呈现柔光玻璃效果</string>
+    <string name="sw_clipboard_pin">开启剪贴板条目置顶</string>
+    <string name="sw_clipboard_pin_sub">面板内右滑可对内容置顶</string>
+    <string name="sw_sink_layout">关闭输入法布局下沉</string>
+    <string name="sw_sink_layout_sub">键盘与输入框有间隙时可开启，默认关闭</string>
+    <string name="sw_clipboard_group">开启剪贴板分组功能</string>
+    <string name="sw_clipboard_group_sub">双击⌈剪贴板⌋标签开启分组功能</string>
+    <string name="sw_clipboard_group_remember">记忆剪贴板分组位置</string>
+    <string name="sw_clipboard_group_remember_sub">记忆关闭面板前的分组位置</string>
+
+    <!-- 主开关关闭确认弹窗 -->
+    <string name="dialog_ime_unlock_title">全面屏键盘优化</string>
+    <string name="dialog_ime_unlock_body">全面屏键盘优化为核心功能，关闭后您将无法使用其他功能，确认关闭？</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_confirm_close">确认关闭</string>
+
+    <!-- 功能开关相关提示 -->
+    <string name="toast_reboot_effect">重启设备生效</string>
+    <string name="toast_enable_first">请启用全面屏键盘优化后尝试</string>
+    <string name="toast_module_inactive">请先启用模块后重试</string>
+    <string name="toast_enabled_reboot">已启用，请重启设备</string>
+    <!-- 开启前置校验：系统键盘模式未就绪时的引导文案。cf/multikb-zh-1123d -->
+    <string name="toast_need_multi_keyboard">请先在系统「全面屏键盘优化」中选择【多功能键盘】</string>
+    <!-- 柔光玻璃开启前的前置提示。cf/matglass-1126g -->
+    <string name="toast_need_gesture_line_off">请先关闭系统手势提示线</string>
+
+    <!-- 设置页 -->
+    <string name="settings_title">设置</string>
+    <string name="sec_appearance">外观</string>
+    <string name="language">语言</string>
+    <string name="theme">主题</string>
+    <string name="disable_update">停用更新检测</string>
+    <string name="disable_update_sub">开启后模块无法检测更新</string>
+    <string name="opt_default">跟随系统</string>
+    <string name="opt_zh">简体中文</string>
+    <string name="opt_en">English</string>
+    <string name="opt_light">浅色</string>
+    <string name="opt_dark">深色</string>
+
+    <!-- 关于页 -->
+    <string name="about_title">关于</string>
+    <string name="sec_developer">开发者</string>
+    <string name="sec_donate">为爱发电</string>
+    <string name="support_text">向开发者捐赠</string>
+    <string name="sec_project">项目</string>
+    <string name="github">GitHub</string>
+    <string name="changelog">更新日志</string>
+    <string name="sec_community">社群讨论</string>
+    <string name="qq">腾讯QQ</string>
+    <!-- 社群讨论新增 Telegram 频道入口。cf/tgchan-1124a -->
+    <string name="tg_channel">Telegram</string>
+    <string name="sec_check_update">检查更新</string>
+    <string name="check_update">检查更新</string>
+    <!-- 关于页协议入口分区与二级页标题。cf/legalhub-1124a -->
+    <string name="sec_legal">协议与声明</string>
+    <string name="legal_entry">用户协议</string>
+    <string name="legal_page_title">协议与声明</string>
+    <string name="legal_intro">在此查看用户协议、免责声明与隐私政策全文。</string>
+    <string name="sec_thanks">项目引用</string>
+    <string name="ref_solution">开源许可证</string>
+    <string name="author_name1">江上晚</string>
+    <string name="author_handle1">酷安 @江上晚</string>
+    <string name="author_name2">李十六的日记本</string>
+    <string name="author_handle2">微博 @李十六的日记本</string>
+
+    <!-- 弹卡：更新日志 -->
+    <string name="sheet_changelog_title">更新日志</string>
+    <string name="changelog_loading">正在从 GitHub 获取更新日志…</string>
+    <string name="changelog_fail">获取失败，请检查网络后重试</string>
+    <string name="changelog_retry">重试</string>
+    <string name="changelog_offline">当前显示上次获取的内容</string>
+
+    <!-- 弹卡：为爱发电 / 捐赠 -->
+    <string name="sheet_donate_title">为爱发电</string>
+    <string name="donate_qr_title">向开发者捐赠</string>
+    <string name="donate_list_title">捐赠名单</string>
+    <string name="donate_note">打赏请备注昵称，如：酷安/XXX，微博/XXX</string>
+    <string name="donate_save">保存到相册</string>
+    <string name="donate_qr_saved">二维码已保存到相册\n已打开微信，请用「扫一扫」→「相册」识别</string>
+
+    <!-- 二级页面：开源许可证（关于页「项目引用」进入） -->
+    <string name="licenses_title">开源许可证</string>
+    <string name="license_apache_2">Apache-2.0</string>
+    <string name="license_dexkit">Apache-2.0 / LGPL-3.0（Core）</string>
+    <string name="license_opensource">开源项目</string>
+    <string name="lic_miuix_name">Miuix</string>
+    <string name="lic_miuix_desc">HyperOS 风格 Compose UI 组件库</string>
+    <string name="lic_libxposed_name">libxposed API</string>
+    <string name="lic_libxposed_desc">现代 Xposed 模块 API（102）</string>
+    <string name="lic_dexkit_name">DexKit</string>
+    <string name="lic_dexkit_desc">Dex 解析与方法定位</string>
+    <string name="lic_compose_name">AndroidX Compose</string>
+    <string name="lic_compose_desc">声明式 UI 框架</string>
+    <string name="lic_haze_name">Haze</string>
+    <string name="lic_haze_desc">渐进模糊效果库</string>
+    <string name="lic_backdrop_name">Backdrop</string>
+    <string name="lic_backdrop_desc">液态玻璃材质库</string>
+    <string name="lic_kotlin_name">Kotlin</string>
+    <string name="lic_kotlin_desc">编程语言</string>
+    <string name="lic_miui_ime_name">MIUI_IME_Unlock</string>
+    <string name="lic_miui_ime_desc">输入法解锁方案参考</string>
+    <string name="licenses_intro">HyperClipFix使用或参考了以下项目，在此向所有项目的开发者及贡献者致谢</string>
+
+    <!-- 通用提示 -->
+    <string name="open_failed">无法打开链接</string>
+    <string name="hide_icon_restored">桌面图标已恢复</string>
+    <string name="hide_icon_hidden">桌面图标已隐藏\n（LSPosed 内仍可打开模块设置）</string>
+    <string name="root_required">需要 ROOT 权限</string>
+    <string name="rebooting">即将重启手机…</string>
+    <string name="reboot_fail">重启失败：</string>
+    <string name="opt_reboot_phone">重启手机</string>
+    <string name="opt_reload_all">重载所有进程</string>
+    <string name="reloading">正在重载所有进程…</string>
+    <string name="reload_done">重载完成，下次唤起即生效</string>
+    <string name="reload_fail">重载失败：</string>
+    <string name="snack_changed_reload">已更改，重载进程后生效</string>
+    <string name="op_failed">操作失败：</string>
+    <string name="save_fail">保存失败：</string>
+    <string name="update_disabled_msg">您已停用更新功能，如需更新请关闭【停用更新检测】</string>
+
+    <!-- 更新检查（UpdateChecker） -->
+    <string name="uc_checking">正在检查更新…</string>
+    <string name="uc_net_fail">网络请求失败，请检查网络</string>
+    <string name="uc_check_fail">检查更新失败：</string>
+    <string name="uc_latest">当前已是最新版本 v</string>
+    <string name="uc_new_version">发现新版本</string>
+    <string name="uc_current">当前版本：v</string>
+    <string name="uc_later">稍后</string>
+    <string name="uc_update_now">立即更新</string>
+    <string name="uc_downloading">正在下载更新</string>
+    <string name="uc_download_fail">下载失败：</string>
+    <string name="uc_install_perm">请先开启「安装未知应用」权限</string>
+    <string name="uc_download_done">下载完成，正在调起安装…</string>
+    <!-- 静默安装流程提示：root 安装与自动重载。cf/silent-1122z -->
+    <string name="uc_installing">正在静默安装…</string>
+    <string name="uc_install_ok_reloading">安装完成，正在重载进程…</string>
+    <string name="uc_cancel_dl">取消下载</string>
+
+    <!-- ============ 首次进入欢迎引导（三页） ============ -->
+    <string name="welcome_title">欢迎使用</string>
+    <string name="welcome_brand">HyperClipFix</string>
+    <!-- 欢迎页正文按新版排版改写，保留 HyperOS 强调锚点。cf/eddesc-zh-1124j -->
+    <string name="welcome_desc">解锁第三方输入法在 HyperOS 的\n剪贴板与全面屏键盘优化限制，\n并带来更完善的剪贴板增强功能。</string>
+    <string name="welcome_done_title">设置完成！</string>
+    <string name="welcome_done_welcome">欢迎使用</string>
+    <string name="welcome_start">开始使用</string>
+
+    <!-- 第二页：模块准备工作 -->
+    <string name="prep_title">模块准备工作</string>
+    <string name="prep_hyperos">HyperOS 版本</string>
+    <string name="prep_android">Android 版本</string>
+    <string name="prep_activate">在 LSPosed 管理器中激活模块</string>
+    <string name="prep_root">给予模块超级用户权限</string>
+    <!-- 准备工作自检：多功能键盘前置项，与功能页开关同口径。cf/mkprep-zh-1123l -->
+    <string name="prep_multi_keyboard">开启多功能键盘</string>
+    <string name="prep_multi_keyboard_sub">请在系统设置全面屏键盘优化内开启</string>
+    <string name="prep_gesture_line">关闭手势提示线(建议)</string>
+    <string name="prep_gesture_line_sub">避免输入法键盘被异常抬高、底部留白</string>
+    <string name="prep_language">语言</string>
+    <string name="prep_unknown">未检测到</string>
+    <string name="welcome_next">继续</string>
+
+    <!-- 第三页：协议与声明 -->
+    <string name="agreement_title">协议与声明</string>
+    <string name="agreement_user">用户协议</string>
+    <string name="agreement_disclaimer">免责声明</string>
+    <string name="agreement_privacy">隐私政策</string>
+    <string name="agreement_code">输入动态验证码</string>
+    <string name="agreement_code_sub">验证后即可勾选协议</string>
+    <string name="agreement_code_sub_done">已通过验证</string>
+    <string name="agreement_code_prompt">请输入下方 4 位数字以完成验证</string>
+    <string name="agreement_code_input">输入验证码</string>
+    <string name="agreement_code_wrong">验证码错误，请重新输入</string>
+    <string name="agreement_code_need">请先完成动态验证码验证</string>
+    <string name="agreement_code_confirm">确认</string>
+    <string name="agreement_code_cancel">取消</string>
+    <string name="agreement_read">我已阅读并同意《用户协议》《免责声明》及《隐私政策》，知晓本模块仅适用于 HyperOS 3.0+，了解在非目标系统运行引发的崩溃与无法开机等风险，自愿承担相应责任。</string>
+
+    <!-- 欢迎引导原生卡片版文案。cf/welcome-native-zh-1124a -->
+    <string name="wn_subtitle">让第三方输入法在 HyperOS 上正常复制、粘贴与同步剪贴板。</string>
+    <string name="wn_section_features">主要功能</string>
+    <string name="wn_feature_clipboard">剪贴板修复</string>
+    <string name="wn_feature_clipboard_sub">第三方输入法的复制、粘贴、分组与数量限制</string>
+    <string name="wn_feature_sync">跨设备同步</string>
+    <string name="wn_feature_sync_sub">手机与电脑之间的剪贴板内容互通</string>
+    <string name="wn_feature_fullscreen">全面屏键盘优化</string>
+    <string name="wn_feature_fullscreen_sub">多功能键盘模式下的沉浸布局与材质</string>
+    <string name="wn_privacy_note">接下来会检查运行环境并确认使用须知，整个过程不会上传剪贴板内容。</string>
+    <string name="wn_begin">开始配置</string>
+    <string name="wn_prep_subtitle">完成下面的检查后，剪贴板功能才能稳定生效。</string>
+    <string name="wn_section_checks">环境检查</string>
+    <string name="wn_check_done">已完成</string>
+    <string name="wn_check_pending">待确认</string>
+    <string name="wn_check_verified">已通过</string>
+    <string name="wn_check_verify">待验证</string>
+    <string name="wn_activate_title">激活模块</string>
+    <string name="wn_activate_sub">在 LSPosed 中勾选 HyperClipFix</string>
+    <string name="wn_root_title">获取 Root 权限</string>
+    <string name="wn_root_sub">用于新版本静默安装与进程重载</string>
+    <string name="wn_prep_note">如果某一项显示为待确认，可先去系统设置完成对应操作。返回本页后状态会自动刷新。</string>
+    <string name="wn_back">上一步</string>
+    <string name="wn_agreement_subtitle">开始前请了解权限范围与功能边界。</string>
+    <string name="wn_section_notice">功能说明</string>
+    <string name="wn_notice_1">剪贴板内容仅在本机与已授权的系统互联通道中处理，模块不会把内容上传到外部服务。</string>
+    <string name="wn_notice_2">静默安装、进程重载和部分系统设置读取需要 Root 权限；未获取时会回退到系统安装器或提示手动操作。</string>
+    <string name="wn_notice_3">模块内的功能开启或关闭后可能需要您打开模块重载进程才能生效。</string>
+    <string name="wn_license">开源许可</string>
+    <string name="wn_license_sub">查看依赖项目的授权信息</string>
+    <string name="wn_agree_simple">我已阅读并理解上述说明</string>
+    <!-- 勾选框副文案指向关于页协议入口。cf/legalhub-redirect-1124r -->
+    <string name="wn_agree_sub">可随时在关于页重新查看</string>
+    <string name="wn_agree_continue">同意并继续</string>
+    <string name="wn_done_subtitle">现在可以正常使用剪贴板功能了。</string>
+    <string name="wn_section_status">当前状态</string>
+    <string name="wn_status_clipboard_sub">第三方输入法复制与粘贴</string>
+    <string name="wn_status_clipboard">已启用</string>
+    <string name="wn_status_fullscreen_sub">多功能键盘模式</string>
+    <string name="wn_status_fullscreen">已就绪</string>
+    <string name="wn_status_sync_sub">同一账号下的剪贴板内容</string>
+    <string name="wn_status_sync">可接收</string>
+    <string name="wn_status_gesture_sub">已隐藏，避免剪贴板面板底部留白</string>
+    <string name="wn_status_gesture">已隐藏</string>
+    <string name="wn_enter">进入模块</string>
+    <!-- 非发行包拦截提示与水印。ic/2601z4 -->
+    <string name="tamper_warn_title">非官方版本</string>
+    <string name="tamper_warn_body">当前安装包的签名与发行版不一致，为避免功能异常，所有功能已停用。请前往官方渠道下载正版。</string>
+    <string name="tamper_warn_cancel">我知道了</string>
+    <string name="tamper_warn_github">前往正版</string>
+    <string name="tamper_watermark">非官方正版 · 注意安全</string>
+</resources>

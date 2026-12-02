@@ -1,0 +1,22 @@
+// Copyright (c) 2026 江上晚 (jiangshangwan) <liyd9745@gmail.com>
+// SPDX-License-Identifier: GPL-3.0-only
+// https://github.com/jiangshangwan/ClipboardFix
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://api.xposed.info/' }
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "ClipboardFix"
+include ':app'

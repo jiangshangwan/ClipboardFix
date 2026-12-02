@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 状态卡：PPT 原稿的浅绿填充 #B1E8B0 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/status_green_fill" />
+    <corners android:radius="20dp" />
+</shape>

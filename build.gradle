@@ -1,0 +1,9 @@
+// Copyright (c) 2026 江上晚 (jiangshangwan) <liyd9745@gmail.com>
+// SPDX-License-Identifier: GPL-3.0-only
+// https://github.com/jiangshangwan/ClipboardFix
+// Top-level build file
+plugins {
+    id 'com.android.application' version '8.9.2' apply false
+    id 'org.jetbrains.kotlin.android' version '2.4.0' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.0' apply false
+}

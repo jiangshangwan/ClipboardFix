@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色：页面底色 / 卡片面 / 导航胶囊面 -->
+    <color name="bg_surface">#121214</color>
+    <color name="card_bg">#242424</color>
+    <!-- 关于页卡片：深灰卡片（与页面表面 #121214 拉开对比，成为可辨识的实心面）；
+         滚动时由 AboutActivity 动态调背景 alpha——顶部半透明（流光透射）、上滑变不透明实心灰 -->
+    <color name="about_card_bg">#242424</color>
+    <color name="nav_surface">#242424</color>
+
+    <!-- 文字层级 -->
+    <color name="text_primary">#F2F2F7</color>
+    <color name="text_secondary">#C7C7CC</color>
+    <color name="text_tertiary">#8E8E93</color>
+    <color name="text_brand">#E8E0FF</color>
+    <color name="divider">#3A3A40</color>
+
+    <!-- 强调色 -->
+    <color name="accent">#00B0F0</color>
+    <color name="accent_soft">#3300B0F0</color>
+
+    <!-- 列表行按压波纹（深色调柔，避免生硬的灰白矩形） -->
+    <color name="row_highlight">#26FFFFFF</color>
+
+    <!-- 胶囊提示：深色模式下用更亮的表面容器 + 明显边框，避免和背景融为一体 -->
+
+    <!-- 底部弹卡：遮罩 + 可点击蓝色链接（深色下仍用强调蓝，保证可读） -->
+    <color name="sheet_scrim">#99000000</color>
+    <color name="text_link">#00B0F0</color>
+
+    <!-- 状态色：与浅色保持一致（PPT 深色稿同样使用 B1E8B0 / 00B050 / C00000） -->
+    <color name="status_green_fill">#B1E8B0</color>
+    <color name="status_green_solid">#00B050</color>
+    <color name="status_red">#C00000</color>
+
+    <!-- 关于页动态渐变背景（深色：深蓝紫极光） -->
+    <color name="about_aurora_1">#2E3A80</color>
+    <color name="about_aurora_2">#432C7E</color>
+    <color name="about_aurora_3">#1E5BB0</color>
+    <!-- 关于页模块名（随渐变流动而缓慢变色，深色调浅色，保证深色极光上可读） -->
+    <color name="about_title_1">#E8E0FF</color>
+    <color name="about_title_2">#9FC0FF</color>
+
+    <!-- 弹卡次要按钮：深底描边，与强调按钮同为可见按钮但保持主次。cf/secbtn-night-1122v -->
+    <color name="btn_secondary_fill">#3A3A40</color>
+    <color name="btn_secondary_stroke">#55555C</color>
+
+    <!-- 功能页开关：轨道开启蓝 / 关闭灰，滑块恒为纯白 -->
+    <color name="switch_track_on">#4078EF</color>
+    <color name="switch_track_off">#4C4C52</color>
+    <color name="switch_thumb_solid">#FFFFFF</color>
+</resources>

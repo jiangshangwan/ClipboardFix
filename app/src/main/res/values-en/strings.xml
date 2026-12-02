@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperClipFix</string>
+    <string name="settings_class">com.clipboardfix.AboutActivity</string>
+    <string name="module_description">Fixes the issue where third-party input methods on HyperOS cannot use the system clipboard, and unlocks fullscreen optimization (clipboard / frequently-used phrases entry at the bottom of the input method)</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_feature">Features</string>
+    <string name="nav_about">About</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_title">Home</string>
+    <string name="home_subtitle">HyperClipFix</string>
+    <string name="module_status">Module Status</string>
+    <string name="status_root">Rooted</string>
+    <string name="status_no_root">Not Rooted</string>
+    <string name="enabled_features">Enabled features: %1$d</string>
+    <!-- Dynamic texts on the module status card, localized to follow language switch. cf/i18n-1128b -->
+    <string name="status_enabled">Enabled</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="ime_count_format">Enabled IMEs: %1$s</string>
+    <string name="ime_count_unknown">—</string>
+    <string name="tap_hide_hint">Tap 10 times in a row to hide the badge</string>
+    <string name="tap_show_hint">Tap 10 times in a row to show the badge</string>
+    <string name="badges_hidden">Badge hidden</string>
+    <string name="badges_shown">Badge shown</string>
+    <string name="tap_export_hint">Tap %1$d more times to export logs</string>
+    <string name="tap_exporting">Generating diagnostic report…</string>
+    <string name="info_app_version">App Version</string>
+    <string name="info_device">Device Model</string>
+    <string name="info_android">Android Version</string>
+    <string name="info_system">System Version</string>
+    <string name="info_clipboard_version">Clipboard Version</string>
+    <string name="info_outdated">Outdated</string>
+    <!-- Clipboard-only version badge kept independent from the app badge. cf/clipneed-en-1122u -->
+    <string name="info_clipboard_outdated">Update available</string>
+    <string name="info_arch">Architecture</string>
+    <string name="info_lsposed">LSPosed API</string>
+    <string name="info_build">Build Date</string>
+
+    <!-- Feature page -->
+    <string name="feature_title">Features</string>
+    <string name="sec_software">App Settings</string>
+    <string name="hide_icon">Hide App Icon</string>
+    <string name="show_icon">Show App Icon</string>
+    <string name="hide_icon_sub_hidden">Currently hidden, tap to restore</string>
+    <string name="hide_icon_sub_default">Still accessible in LSPosed</string>
+    <string name="reboot_reload_title">Reboot or Reload</string>
+    <string name="reboot_reload_sub">Requires ROOT</string>
+    <string name="sec_feature">Feature Settings</string>
+    <string name="sw_ime_unlock">Enable Fullscreen Keyboard Optimization</string>
+    <string name="sw_ime_unlock_sub">Integrate third-party IMEs into the system keyboard function bar</string>
+    <string name="sw_unlimit">Unlock Clipboard Count Limit</string>
+    <string name="sw_unlimit_sub">Remove the official 20-entry limit</string>
+    <string name="sw_unlimit_time">Unlock Clipboard Time Limit</string>
+    <string name="sw_unlimit_time_sub">Remove the official 72-hour retention limit</string>
+    <string name="sw_panel">Optimize Clipboard Panel BG</string>
+    <string name="sw_panel_sub">Unify the clipboard panel tone with the function bar below</string>
+    <!-- Soft-glow glass background; precondition is surfaced via toast. cf/glassname-1130c -->
+    <string name="sw_panel_material">Enable Soft-glow Glass BG</string>
+    <!-- Keep summary free of the precondition text to avoid duplicating the toast. cf/glassname-1130d -->
+    <string name="sw_panel_material_sub">Give the clipboard panel a soft-glow glass look</string>
+    <string name="sw_clipboard_pin">Enable Clipboard Entry Pinning</string>
+    <string name="sw_clipboard_pin_sub">Swipe right on an entry to pin it</string>
+    <string name="sw_sink_layout">Disable IME Layout Sinking</string>
+    <string name="sw_sink_layout_sub">Enable if a gap appears under the input field; off by default</string>
+    <string name="sw_clipboard_group">Enable Clipboard Grouping</string>
+    <string name="sw_clipboard_group_sub">Double-tap the ⌈Clipboard⌋ tab to enable grouping</string>
+    <string name="sw_clipboard_group_remember">Remember Clipboard Group Position</string>
+    <string name="sw_clipboard_group_remember_sub">Remembers the group position from before the panel was closed</string>
+
+    <!-- Main switch off confirm dialog -->
+    <string name="dialog_ime_unlock_title">Fullscreen Keyboard Optimization</string>
+    <string name="dialog_ime_unlock_body">Fullscreen Keyboard Optimization is a core feature. After disabling it, you will not be able to use other features. Confirm to disable?</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_confirm_close">Confirm Disable</string>
+
+    <!-- Feature switch related toasts -->
+    <string name="toast_reboot_effect">Restart device to take effect</string>
+    <string name="toast_enable_first">Please enable Fullscreen Keyboard Optimization first</string>
+    <string name="toast_module_inactive">Enable the module first</string>
+    <string name="toast_enabled_reboot">Enabled, please restart device</string>
+    <!-- Prerequisite hint shown when the system keyboard mode is not ready. cf/multikb-en-1123d -->
+    <string name="toast_need_multi_keyboard">Please select [Multi-function Keyboard] in system Fullscreen Keyboard Optimization first</string>
+    <!-- Precondition hint before soft-glow glass can be enabled. cf/matglass-1126h -->
+    <string name="toast_need_gesture_line_off">Please turn off the system gesture hint line first</string>
+
+    <!-- Settings page -->
+    <string name="settings_title">Settings</string>
+    <string name="sec_appearance">Appearance</string>
+    <string name="language">Language</string>
+    <string name="theme">Theme</string>
+    <string name="disable_update">Disable Update Check</string>
+    <string name="disable_update_sub">When enabled, the module cannot check for updates</string>
+    <string name="opt_default">Follow system</string>
+    <string name="opt_zh">简体中文</string>
+    <string name="opt_en">English</string>
+    <string name="opt_light">Light</string>
+    <string name="opt_dark">Dark</string>
+
+    <!-- About page -->
+    <string name="about_title">About</string>
+    <string name="sec_developer">Developer</string>
+    <string name="sec_donate">Support</string>
+    <string name="support_text">Donate to the developer</string>
+    <string name="sec_project">Project</string>
+    <string name="github">GitHub</string>
+    <string name="changelog">Changelog</string>
+    <string name="sec_community">Community</string>
+    <string name="qq">Tencent QQ</string>
+    <!-- Telegram channel entry in community section. cf/tgchan-1124b -->
+    <string name="tg_channel">Telegram</string>
+    <string name="sec_check_update">Check Update</string>
+    <string name="check_update">Check Update</string>
+    <!-- About-page legal entry section and reader title. cf/legalhub-1124b -->
+    <string name="sec_legal">Agreements &amp; Notices</string>
+    <string name="legal_entry">User Agreement</string>
+    <string name="legal_page_title">Agreements &amp; Notices</string>
+    <string name="legal_intro">Read the full user agreement, disclaimer and privacy policy here.</string>
+    <string name="sec_thanks">Project References</string>
+    <string name="ref_solution">Open Source Licenses</string>
+    <string name="author_name1">江上晚</string>
+    <string name="author_handle1">Coolapk @江上晚</string>
+    <string name="author_name2">李十六的日记本</string>
+    <string name="author_handle2">Weibo @李十六的日记本</string>
+
+    <!-- Sheet: Changelog -->
+    <string name="sheet_changelog_title">Changelog</string>
+    <string name="changelog_loading">Fetching changelog from GitHub…</string>
+    <string name="changelog_fail">Could not load the changelog. Check your connection and try again</string>
+    <string name="changelog_retry">Retry</string>
+    <string name="changelog_offline">Showing the last loaded changelog</string>
+
+    <!-- Sheet: Support / Donate -->
+    <string name="sheet_donate_title">Support</string>
+    <string name="donate_qr_title">Donate to Developer</string>
+    <string name="donate_list_title">Donors</string>
+    <string name="donate_note">When donating, please note your nickname, e.g. Coolapk/XXX, Weibo/XXX</string>
+    <string name="donate_save">Save to Gallery</string>
+    <string name="donate_qr_saved">QR code saved to gallery\nWeChat opened; use \"Scan\" → \"Gallery\" to recognize it</string>
+
+    <!-- Sub page: Open Source Licenses (entered from "Project References" on the About page) -->
+    <string name="licenses_title">Open Source Licenses</string>
+    <string name="license_apache_2">Apache-2.0</string>
+    <string name="license_dexkit">Apache-2.0 / LGPL-3.0 (Core)</string>
+    <string name="license_opensource">Open Source</string>
+    <string name="lic_miuix_name">Miuix</string>
+    <string name="lic_miuix_desc">HyperOS-style Compose UI component library</string>
+    <string name="lic_libxposed_name">libxposed API</string>
+    <string name="lic_libxposed_desc">Modern Xposed module API (102)</string>
+    <string name="lic_dexkit_name">DexKit</string>
+    <string name="lic_dexkit_desc">Dex parsing and method locating</string>
+    <string name="lic_compose_name">AndroidX Compose</string>
+    <string name="lic_compose_desc">Declarative UI framework</string>
+    <string name="lic_haze_name">Haze</string>
+    <string name="lic_haze_desc">Progressive blur effect library</string>
+    <string name="lic_backdrop_name">Backdrop</string>
+    <string name="lic_backdrop_desc">Liquid glass material library</string>
+    <string name="lic_kotlin_name">Kotlin</string>
+    <string name="lic_kotlin_desc">Programming language</string>
+    <string name="lic_miui_ime_name">MIUI_IME_Unlock</string>
+    <string name="lic_miui_ime_desc">Reference for input method unlocking</string>
+    <string name="licenses_intro">HyperClipFix uses or references the following projects. Thanks to all their developers and contributors.</string>
+
+    <!-- Common toasts -->
+    <string name="open_failed">Cannot open link</string>
+    <string name="hide_icon_restored">App icon restored</string>
+    <string name="hide_icon_hidden">App icon hidden\n(Still accessible in LSPosed)</string>
+    <string name="root_required">ROOT permission required</string>
+    <string name="rebooting">Rebooting…</string>
+    <string name="reboot_fail">Reboot failed: </string>
+    <string name="opt_reboot_phone">Reboot Phone</string>
+    <string name="opt_reload_all">Reload All Processes</string>
+    <string name="reloading">Reloading all processes…</string>
+    <string name="reload_done">Reloaded. Takes effect on next launch</string>
+    <string name="reload_fail">Reload failed: </string>
+    <string name="snack_changed_reload">Changed. Takes effect after reloading processes</string>
+    <string name="op_failed">Operation failed: </string>
+    <string name="save_fail">Save failed: </string>
+    <string name="update_disabled_msg">Update check is disabled. Turn off \"Disable Update Check\" to update.</string>
+
+    <!-- Update checker -->
+    <string name="uc_checking">Checking for updates…</string>
+    <string name="uc_net_fail">Network request failed, check your connection</string>
+    <string name="uc_check_fail">Update check failed: </string>
+    <string name="uc_latest">You are on the latest version v</string>
+    <string name="uc_new_version">New version found</string>
+    <string name="uc_current">Current version: v</string>
+    <string name="uc_later">Later</string>
+    <string name="uc_update_now">Update Now</string>
+    <string name="uc_downloading">Downloading update</string>
+    <string name="uc_download_fail">Download failed: </string>
+    <string name="uc_install_perm">Please enable \"Install unknown apps\" permission</string>
+    <string name="uc_download_done">Download complete, launching installer…</string>
+    <!-- Silent install flow prompts: root install and auto reload. cf/silent-en-1122z -->
+    <string name="uc_installing">Installing silently…</string>
+    <string name="uc_install_ok_reloading">Installed, reloading processes…</string>
+    <string name="uc_cancel_dl">Cancel Download</string>
+
+    <!-- ============ First-run welcome (3 pages) ============ -->
+    <string name="welcome_title">Welcome to</string>
+    <string name="welcome_brand">HyperClipFix</string>
+    <!-- Welcome body copy follows the revised editorial layout. cf/eddesc-en-1124j -->
+    <string name="welcome_desc">Unlocking third-party input methods on\nHyperOS: clipboard access and fullscreen\nkeyboard optimization, plus more.</string>
+    <string name="welcome_done_title">Setup Complete!</string>
+    <string name="welcome_done_welcome">Welcome to</string>
+    <string name="welcome_start">Get Started</string>
+
+    <!-- Page 2: preparation -->
+    <string name="prep_title">Preparation</string>
+    <string name="prep_hyperos">HyperOS version</string>
+    <string name="prep_android">Android version</string>
+    <string name="prep_activate">Enable the module in LSPosed</string>
+    <string name="prep_root">Grant superuser permission</string>
+    <!-- Prep checklist: multi-function keyboard prerequisite, aligned with the feature toggle. cf/mkprep-en-1123l -->
+    <string name="prep_multi_keyboard">Enable Multi-function Keyboard</string>
+    <string name="prep_multi_keyboard_sub">Enable it under system Fullscreen Keyboard Optimization</string>
+    <string name="prep_gesture_line">Disable gesture hint bar (Recommended)</string>
+    <string name="prep_gesture_line_sub">Prevents the IME keyboard from being raised with a bottom gap</string>
+    <string name="prep_language">Language</string>
+    <string name="prep_unknown">Not detected</string>
+    <string name="welcome_next">Continue</string>
+
+    <!-- Page 3: terms and notices -->
+    <string name="agreement_title">Terms &amp; Notices</string>
+    <string name="agreement_user">User Agreement</string>
+    <string name="agreement_disclaimer">Disclaimer</string>
+    <string name="agreement_privacy">Privacy Policy</string>
+    <string name="agreement_code">Enter dynamic code</string>
+    <string name="agreement_code_sub">Verify to accept the terms</string>
+    <string name="agreement_code_sub_done">Verified</string>
+    <string name="agreement_code_prompt">Enter the 4 digits below to verify</string>
+    <string name="agreement_code_input">Enter code</string>
+    <string name="agreement_code_wrong">Wrong code, please retry</string>
+    <string name="agreement_code_need">Please verify the dynamic code first</string>
+    <string name="agreement_code_confirm">Confirm</string>
+    <string name="agreement_code_cancel">Cancel</string>
+    <string name="agreement_read">I have read and agree to the User Agreement, Disclaimer and Privacy Policy. I understand this module only supports HyperOS 3.0+ and accept the risk of crashes or boot failures on unsupported systems.</string>
+
+    <!-- Native card welcome flow copy. cf/welcome-native-en-1124a -->
+    <string name="wn_subtitle">Make third-party keyboards work with copy, paste and clipboard sync on HyperOS.</string>
+    <string name="wn_section_features">KEY FEATURES</string>
+    <string name="wn_feature_clipboard">Clipboard fixes</string>
+    <string name="wn_feature_clipboard_sub">Copy, paste, grouping and item limits for third-party keyboards</string>
+    <string name="wn_feature_sync">Cross-device sync</string>
+    <string name="wn_feature_sync_sub">Clipboard content shared between phone and computer</string>
+    <string name="wn_feature_fullscreen">Fullscreen keyboard optimization</string>
+    <string name="wn_feature_fullscreen_sub">Immersive layout and materials in multi-function keyboard mode</string>
+    <string name="wn_privacy_note">Next we will check the environment and show the notices. Clipboard content is never uploaded.</string>
+    <string name="wn_begin">Get started</string>
+    <string name="wn_prep_subtitle">Complete these checks for stable clipboard behavior.</string>
+    <string name="wn_section_checks">ENVIRONMENT</string>
+    <string name="wn_check_done">Done</string>
+    <string name="wn_check_pending">Pending</string>
+    <string name="wn_check_verified">Verified</string>
+    <string name="wn_check_verify">Unverified</string>
+    <string name="wn_activate_title">Module enabled</string>
+    <string name="wn_activate_sub">Select HyperClipFix in LSPosed</string>
+    <string name="wn_root_title">Root access</string>
+    <string name="wn_root_sub">For silent updates and process reload</string>
+    <string name="wn_prep_note">If an item is pending, complete it in system settings first. This page refreshes when you return.</string>
+    <string name="wn_back">Back</string>
+    <string name="wn_agreement_subtitle">Review permissions and feature boundaries before continuing.</string>
+    <string name="wn_section_notice">NOTICES</string>
+    <string name="wn_notice_1">Clipboard content stays on this device and authorized system sync channels. The module does not upload it.</string>
+    <string name="wn_notice_2">Silent install, process reload and some setting reads need root. Without root the module falls back to the system installer or prompts for manual action.</string>
+    <string name="wn_notice_3">After toggling module features you may need to reopen the module and reload processes.</string>
+    <string name="wn_license">Open-source licenses</string>
+    <string name="wn_license_sub">View dependency license information</string>
+    <string name="wn_agree_simple">I have read and understand the notices above</string>
+    <!-- Checkbox sub-label now points to the About-page legal entry. cf/legalhub-redirect-1124s -->
+    <string name="wn_agree_sub">Available again on the About page</string>
+    <string name="wn_agree_continue">Agree and continue</string>
+    <string name="wn_done_subtitle">Clipboard features are ready to use.</string>
+    <string name="wn_section_status">CURRENT STATUS</string>
+    <string name="wn_status_clipboard_sub">Copy and paste for third-party keyboards</string>
+    <string name="wn_status_clipboard">Enabled</string>
+    <string name="wn_status_fullscreen_sub">Multi-function keyboard mode</string>
+    <string name="wn_status_fullscreen">Ready</string>
+    <string name="wn_status_sync_sub">Clipboard content under the same account</string>
+    <string name="wn_status_sync">Available</string>
+    <string name="wn_status_gesture_sub">Hidden to avoid a bottom gap in the clipboard panel</string>
+    <string name="wn_status_gesture">Hidden</string>
+    <string name="wn_enter">Open module</string>
+    <!-- Unofficial build warning and watermark. ic/2601z5 -->
+    <string name="tamper_warn_title">Unofficial Build</string>
+    <string name="tamper_warn_body">This installation does not match the official signing certificate. All features are disabled to avoid malfunction. Please download the official build.</string>
+    <string name="tamper_warn_cancel">Got it</string>
+    <string name="tamper_warn_github">Get Official</string>
+    <string name="tamper_watermark">Unofficial build · Use with caution</string>
+</resources>
