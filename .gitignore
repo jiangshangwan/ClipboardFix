@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+build/
+local.properties
+*.iml
+*.apk
+*.log
+.blob-map.json
+.blob-map-v2.json
+clipboardfix.jks
+build_log*.txt
+release_build_log.txt
