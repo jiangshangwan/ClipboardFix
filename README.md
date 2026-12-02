@@ -4,7 +4,7 @@
 <br>
 <div align="center">
 <h1>HyperClipFix</h1>
-  <h3>❌❌正在优化相关功能，仓库内代码暂时不完整❌❌</h3>
+<h2>作者正在对代码优化中,目前仓库内代码不完整</h2>
 <p>🔒 解锁第三方输入法在 HyperOS 无法访问系统剪贴板、使用全面屏键盘优化的限制，并提供额外剪贴板增强功能</p>
 <a href="https://www.android.com/"><img src="https://img.shields.io/badge/Android-16--17-brightgreen?style=flat&logo=android&logoColor=white"></a> 
 <a href="https://hyperos.mi.com/"><img src="https://img.shields.io/badge/HyperOS-OS3--OS4-purple?style=flat&logo=xiaomi&logoColor=white"></a> 
