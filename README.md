@@ -4,7 +4,6 @@
 <br>
 <div align="center">
 <h1>HyperClipFix</h1>
-<h2>作者正在对代码优化中,目前仓库内代码不完整</h2>
 <p>🔒 解锁第三方输入法在 HyperOS 无法访问系统剪贴板、使用全面屏键盘优化的限制，并提供额外剪贴板增强功能</p>
 <a href="https://www.android.com/"><img src="https://img.shields.io/badge/Android-16--17-brightgreen?style=flat&logo=android&logoColor=white"></a> 
 <a href="https://hyperos.mi.com/"><img src="https://img.shields.io/badge/HyperOS-OS3--OS4-purple?style=flat&logo=xiaomi&logoColor=white"></a> 
@@ -37,7 +36,7 @@
 
 
 ## ⌨支持的输入法
-> 测试基于以下版本，理论兼容更高版本，随着版本更新迭代可能会出现不兼容情况，具体请自测！
+> 测试基于以下版本，理论兼容更高版本，随着版本更新迭代可能会出现不兼容情况，恕不另行通知，具体请自测！
 
 | 输入法名称 | 测试版本 |
 |------|------|
@@ -47,6 +46,8 @@
 | QQ输入法 | 8.7.15 |
 | 豆包输入法 | 1.4.5 |
 | 百度输入法 | 13.3.21.2 |
+| 网易叭哥说 | 1.1.0 |
+| 手心输入法 | 4.4.5 |
 | Gboard | 18.2.4 |
 
 > ⚠️开启系统手势提示线可能出现键盘被抬高问题，强烈建议关闭手势提示线！
@@ -65,7 +66,6 @@
    - **当前正在使用的第三方输入法** ——全面屏键盘优化
    - **系统框架**（`system`）——输入法权限放行
    - **设备互联**（`com.milink.service`）——跨设备图文内容同步
-   - **设置**（`com.adroid.settings`）——检测全面屏键盘优化及手势提示线开启状态
 3. **首次安装必须重启手机**；模块更新后可使用模块内「重载进程」功能，无需重启。
 
 ## ⚠️特别注意
