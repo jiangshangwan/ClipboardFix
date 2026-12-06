@@ -4,3 +4,6 @@ gradlew text eol=lf
 
 # Windows 批处理脚本相反，必须用 CRLF
 *.bat text eol=crlf
+
+# cf/lang-1206c: declare source language explicitly
+*.kt linguist-language=Kotlin
