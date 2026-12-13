@@ -17,8 +17,9 @@ android {
         minSdk 33
         targetSdk 35
         // 版本递增：同图双副本去重与云端补回口径对齐。
-        versionCode 128
-        versionName "2.0.13"
+        versionCode 129
+        versionName "2.0.14"
+        // 升级版本至2.0.14，本版本修复百度输入法启用液态玻璃后功能区图标消失的错误，重构版本更新界面并加入系统通知权限
         // 构建日期：
         buildConfigField "String", "BUILD_DATE", "\"${new Date().format('yyyy-MM-dd')}\""
         // 小米设备全部为 ARM 架构；剔除 x86 / x86_64 原生库（libdexkit.so）
