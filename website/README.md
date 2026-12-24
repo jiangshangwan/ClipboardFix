@@ -46,7 +46,7 @@ npm run preview    # 预览构建结果
     ├── og.png                           # 社交分享卡片 1200×630
     ├── favicon.ico / icon-192.png / icon-512.png / apple-touch-icon.png
     ├── logo.png
-    └── shots/                           # 实机截图 1–6
+    └── shots/                           # 实机截图 01-home … 08-about（1000 宽透明底 WebP）
 ```
 
 站点有两种部署形态，由 `config.mts` 顶部的 `SHAPE` 常量决定：
@@ -114,7 +114,7 @@ const SITE = SHAPE === 'domain' ? 'https://你的域名' : ...
 | 发新版本 | `changelog.md` 顶部加一节；`download.md` 更新版本号与日期 |
 | 功能有增减 | `guide/features.md`；首页 `index.md` 的能力卡片 |
 | 适配范围变化 | `guide/install.md` 的环境要求表；首页「支持范围」 |
-| 换截图 | 覆盖 `public/shots/*.jpg`，文件名保持不变 |
+| 换截图 | 覆盖 `public/shots/<同名>.webp`（1000×2139，透明底），`index.md` 里画廊是 6 列网格，点击可放大 |
 | 改文案或配色 | `.vitepress/theme/custom.css` |
 
 ## 已知待补
