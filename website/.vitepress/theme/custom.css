@@ -586,3 +586,56 @@
     height: 168px;
   }
 }
+
+/* 团队成员 */
+.team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 6px;
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+a.team-member:hover {
+  border-color: #c9d6ee;
+  transform: translateY(-2px);
+}
+.team-member img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.team-meta {
+  min-width: 0;
+}
+.team-meta strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-1);
+  line-height: 1.4;
+}
+.team-meta span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  margin-top: 2px;
+}
+@media (max-width: 640px) {
+  .team {
+    grid-template-columns: 1fr;
+  }
+}
