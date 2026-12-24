@@ -56,13 +56,11 @@
 
 ## 支持项目
 
-模块是 GPL-3.0 开源的，全部功能免费，打赏不影响任何功能，也不解锁任何东西——纯粹是给作者买杯咖啡。给 GitHub 点个 Star、去酷安留句真实体验，同样是支持。
-
 <div class="donate-card">
   <img src="/donate.png" alt="江上晚的微信赞赏码" loading="lazy" />
   <div class="donate-meta">
     <strong>微信扫码赞赏 · 江上晚</strong>
-    <p>金额随意，一块也是心意。也可以在模块「关于 → 向开发者捐赠」里直接打赏。</p>
+    <p>也可以在模块「关于 → 向开发者捐赠」里直接打赏。</p>
   </div>
 </div>
 
