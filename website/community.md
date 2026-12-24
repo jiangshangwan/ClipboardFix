@@ -14,6 +14,15 @@
 
 <!-- TODO(运营): 补上 Telegram 频道直链与爱发电主页，替换上表最后一行 -->
 
+## 支持项目
+
+模块「关于」页里可以直接向开发者捐赠。项目是 GPL-3.0 开源的，不捐赠也完全不影响使用，去 GitHub 点个 Star 同样有用。
+
+<figure class="doc-figure">
+  <img src="/shots/08-about.webp" alt="模块关于页" loading="lazy" />
+  <figcaption>关于 → 捐赠与项目</figcaption>
+</figure>
+
 ## 提问请带上这些信息
 
 缺信息的问题基本无法定位，请按这个清单来：

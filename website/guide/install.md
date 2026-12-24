@@ -40,6 +40,13 @@
 
 模块更新后不需要重启，用模块内的「重启/重载进程」即可，但该功能需要 Root 权限。
 
+<figure class="doc-figure">
+  <img src="/shots/07-settings.webp" alt="模块设置页" loading="lazy" />
+  <figcaption>设置 → 重启/重载进程</figcaption>
+</figure>
+
+这里顺带提两个开关：「隐藏桌面图标」可以把桌面上的模块图标收起来，之后从 LSPosed 里进入；「停用更新检测」适合长期不更新的人，关掉后模块不再联网检查新版本。
+
 ## 第四步：两个系统设置项
 
 进入系统 **设置 → 更多设置 → 全面屏键盘优化**：

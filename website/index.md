@@ -100,28 +100,28 @@ HyperClipFix 不改系统，只改这个校验逻辑——按作用域放行，�
 
 <div class="shot-gallery">
   <figure class="shot-item">
-    <img src="/shots/6.jpg" alt="主页" loading="lazy" />
+    <img src="/shots/01-home.webp" alt="主页" loading="lazy" />
     <figcaption>主页：模块状态与设备信息</figcaption>
   </figure>
   <figure class="shot-item">
-    <img src="/shots/5.jpg" alt="功能页" loading="lazy" />
-    <figcaption>功能页：两大功能分组</figcaption>
+    <img src="/shots/02-clipboard.webp" alt="剪贴板和常用语" loading="lazy" />
+    <figcaption>剪贴板和常用语：功能开关</figcaption>
   </figure>
   <figure class="shot-item">
-    <img src="/shots/2.jpg" alt="剪贴板和常用语" loading="lazy" />
-    <figcaption>剪贴板和常用语：13 项开关</figcaption>
+    <img src="/shots/03-xiaoai.webp" alt="超级小爱输入法" loading="lazy" />
+    <figcaption>超级小爱：内容风控解锁</figcaption>
   </figure>
   <figure class="shot-item">
-    <img src="/shots/1.jpg" alt="超级小爱输入法" loading="lazy" />
-    <figcaption>超级小爱：内容风控与机型限制</figcaption>
+    <img src="/shots/04-select.webp" alt="滑动选词" loading="lazy" />
+    <figcaption>长按拆字：逐字滑选</figcaption>
   </figure>
   <figure class="shot-item">
-    <img src="/shots/4.jpg" alt="设置页" loading="lazy" />
-    <figcaption>设置页：软件设置与外观</figcaption>
+    <img src="/shots/05-phrase.webp" alt="常用语短码" loading="lazy" />
+    <figcaption>常用语：短码直达长句</figcaption>
   </figure>
   <figure class="shot-item">
-    <img src="/shots/3.jpg" alt="关于页" loading="lazy" />
-    <figcaption>关于页：更新、社群与协议</figcaption>
+    <img src="/shots/06-panel.webp" alt="置顶与加入常用语" loading="lazy" />
+    <figcaption>面板右滑：置顶 / 存常用语</figcaption>
   </figure>
 </div>
 
