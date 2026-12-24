@@ -541,3 +541,48 @@
 .vp-doc h2 {
   clear: both;
 }
+
+/* 赞赏卡片 */
+.donate-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0 8px;
+  padding: 18px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 16px;
+  background: var(--vp-c-bg-soft);
+}
+.donate-card img {
+  width: 168px;
+  height: 168px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  display: block;
+}
+.donate-meta {
+  min-width: 0;
+}
+.donate-meta strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--vp-c-text-1);
+  margin-bottom: 8px;
+}
+.donate-meta p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+}
+@media (max-width: 640px) {
+  .donate-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .donate-card img {
+    width: 168px;
+    height: 168px;
+  }
+}
