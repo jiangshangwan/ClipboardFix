@@ -22,11 +22,12 @@ export default defineConfig({
   sitemap: { hostname: `${SITE}/` },
 
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
-    ['link', { rel: 'icon', type: 'image/png', href: '/icon-192.png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'icon', href: `${BASE}favicon.ico`, sizes: 'any' }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
+    ['link', { rel: 'apple-touch-icon', href: `${BASE}apple-touch-icon.png` }],
     ['meta', { name: 'theme-color', content: '#2b6cff' }],
     ['meta', { name: 'author', content: '江上晚' }],
+    ['link', { rel: 'manifest', href: `${BASE}manifest.webmanifest` }],
     ['meta', { name: 'keywords', content: 'HyperClipFix,剪贴板,HyperOS,LSPosed,输入法,模块,剪贴板和常用语' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'HyperClipFix' }],

@@ -1,0 +1,13 @@
+{
+  "name": "HyperClipFix",
+  "short_name": "HyperClipFix",
+  "description": "解锁第三方输入法在 HyperOS 的剪贴板限制",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2b6cff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
