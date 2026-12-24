@@ -3,16 +3,23 @@ import { defineConfig } from 'vitepress'
 const REPO = 'https://github.com/jiangshangwan/ClipboardFix'
 const RELEASES = `${REPO}/releases`
 const DG = 'https://github.com/jiangshangwan'
-const SITE = 'https://hyperclipfix.com'
+// 部署形态：'project' = 项目路径版（github.io/ClipboardFix/，无自定义域名）
+//           'domain'  = 绑定独立域名（根路径 /）
+const SHAPE: 'project' | 'domain' = 'project'
+const REPO_NAME = 'ClipboardFix'
+const SITE =
+  SHAPE === 'domain' ? 'https://hyperclipfix.com' : `https://jiangshangwan.github.io/${REPO_NAME}`
+const BASE = SHAPE === 'domain' ? '/' : `/${REPO_NAME}/`
 const OG = `${SITE}/og.png`
 
 export default defineConfig({
+  base: BASE,
   lang: 'zh-CN',
   title: 'HyperClipFix',
   description:
     '解锁第三方输入法在 HyperOS 的剪贴板与全面屏键盘优化限制，并提供剪贴板增强功能。',
   srcExclude: ['README.md'],
-  sitemap: { hostname: SITE },
+  sitemap: { hostname: `${SITE}/` },
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],

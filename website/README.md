@@ -49,7 +49,14 @@ npm run preview    # 预览构建结果
     └── shots/                           # 实机截图 1–6
 ```
 
-站点根域名固定为 `https://hyperclipfix.com`，已在三处生效：`config.mts` 的 `SITE`（canonical / og:url / sitemap）、`public/CNAME`、`public/robots.txt` 的 Sitemap 行。**换域名必须三处一起改。**
+站点有两种部署形态，由 `config.mts` 顶部的 `SHAPE` 常量决定：
+
+| SHAPE | 访问地址 | base |
+|---|---|---|
+| `'project'`（当前） | `https://jiangshangwan.github.io/ClipboardFix/` | `/ClipboardFix/` |
+| `'domain'` | `https://你的域名/` | `/` |
+
+`SITE` 与 `BASE` 都由 `SHAPE` 推导，切换时只改这一行。切到 `'domain'` 时还要补 `public/CNAME`（内容为域名）并改 `public/robots.txt` 里的 Sitemap 地址。
 
 ## 部署到 GitHub Pages
 
@@ -76,30 +83,28 @@ git push -u origin main
 https://jiangshangwan.github.io/hyperclipfix-site/
 ```
 
-### 3. 绑定 hyperclipfix.com
+### 3. 换成独立域名（可选）
 
-`public/CNAME` 已经是 `hyperclipfix.com`，推上去后 Settings → Pages 会自动识别为 Custom domain。
+项目路径版地址在国内访问不稳定。想要一个像样的入口又不想花钱，用 DigitalPlat 的免费二级域名：
 
-**第 1 步：域名商处改 NS，托管到 Cloudflare**（国内访问必须走 Cloudflare，直连 GitHub 的 A 记录经常被墙）
+1. 打开 https://dash.domain.digitalplat.org ，用 GitHub 账号登录，无需实名与信用卡
+2. 左侧「注册」，填前缀 + 选后缀（推荐 `.dpdns.org` 或 `.us.kg`），查询可用后提交
+3. 它不提供解析，需要把 NS 托管到 Cloudflare：先用 https://dash.cloudflare.com 免费注册，添加站点，拿到两个 `xxx.ns.cloudflare.com`
+4. 回到 DigitalPlat 把这俩 NS 填进去，几分钟后 Cloudflare 显示已激活
+5. Cloudflare DNS 里加一条：`CNAME` → 名称你选的前缀 → 目标 `jiangshangwan.github.io`（**不要**带 `/ClipboardFix`），代理状态先设 **DNS only 灰色云朵**
+6. GitHub 仓库 Settings → Pages → Custom domain 填这个域名。**不要**在这里直接填，先把下面的 `SHAPE` 改了推上去，两边域名不一致会导致 301 循环
 
-在域名商把 nameserver 改成 Cloudflare 给的两个（形如 `xxx.ns.cloudflare.com`），等生效。
+改代码：
 
-**第 2 步：Cloudflare DNS 加记录**
+```
+const SHAPE: 'project' | 'domain' = 'domain'
+const SITE = SHAPE === 'domain' ? 'https://你的域名' : ...
+```
 
-| 类型 | 名称 | 内容 | 代理状态 |
-|---|---|---|---|
-| A | `@` | `185.199.108.153` | 已代理（橙云） |
-| A | `@` | `185.199.109.153` | 已代理（橙云） |
-| A | `@` | `185.199.110.153` | 已代理（橙云） |
-| A | `@` | `185.199.111.153` | 已代理（橙云） |
-| CNAME | `www` | `hyperclipfix.com` | 已代理（橙云） |
+同时新增 `public/CNAME`（一行域名），并把 `public/robots.txt` 的 Sitemap 改成新域名。推送后等 Actions 跑完，回 Pages 勾 **Enforce HTTPS**。
 
-**第 3 步：Cloudflare SSL/TLS 模式设为 `Full`**（不要用 Flexible，否则会无限重定向）
-
-**第 4 步：** 回 GitHub Pages 勾选 **Enforce HTTPS**。Cloudflare 橙云状态下 GitHub 的证书校验可能一直 pending，此时保持 Cloudflare 的 SSL 为 Full，站点照样能开，证书在 Cloudflare 边缘生效。
-
-::: tip 为什么不用 Vercel
-VitePress 静态站两边都能放。选 GitHub Pages 是因为代码本来就在 GitHub，Actions 构建零成本；Cloudflare 只做 DNS 和 CDN，不参与构建。
+::: tip 什么时候再开 Cloudflare 橙云
+证书签发完成（Pages 显示 Certificate active）之后再点亮橙云，SSL/TLS 模式选 **Full**。顺序反了会 503 或重定向循环。
 :::
 
 ## 内容维护约定
