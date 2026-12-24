@@ -96,7 +96,7 @@ HyperClipFix 不改系统，只改这个校验逻辑——按作用域放行，�
 
 ## 实机界面
 
-小米 15 Pro · HyperOS 4 · Android 17。第一张是网页版，**能点、能拨开关、能翻页**，不装模块也能走一遍；后三张是键盘侧真机截图。
+小米 15 Pro · HyperOS 4 · Android 17。
 
 <div class="shot-gallery shot-gallery--four">
   <figure class="shot-item demo-item">
