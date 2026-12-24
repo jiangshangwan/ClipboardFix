@@ -96,21 +96,15 @@ HyperClipFix 不改系统，只改这个校验逻辑——按作用域放行，�
 
 ## 实机界面
 
-小米 15 Pro · HyperOS 4 · Android 17 实机截图。
+小米 15 Pro · HyperOS 4 · Android 17。下面是按模块真实界面复刻的网页版，**能点、能拨开关、能翻页**，不装模块也能走一遍。
 
-<div class="shot-gallery">
-  <figure class="shot-item">
-    <img src="/shots/01-home.webp" alt="主页" loading="lazy" />
-    <figcaption>主页：模块状态与设备信息</figcaption>
-  </figure>
-  <figure class="shot-item">
-    <img src="/shots/02-clipboard.webp" alt="剪贴板和常用语" loading="lazy" />
-    <figcaption>剪贴板和常用语：功能开关</figcaption>
-  </figure>
-  <figure class="shot-item">
-    <img src="/shots/03-xiaoai.webp" alt="超级小爱输入法" loading="lazy" />
-    <figcaption>超级小爱：内容风控解锁</figcaption>
-  </figure>
+<div class="demo-stage">
+  <iframe class="demo-frame" src="demo/index.html" title="HyperClipFix 交互式实机预览" loading="lazy"></iframe>
+</div>
+
+<p class="demo-note">网页复刻，不是真机投屏；开关状态不保存，刷新即还原。<a href="demo/index.html" target="_blank" rel="noreferrer">全屏打开</a></p>
+
+<div class="shot-gallery shot-gallery--three">
   <figure class="shot-item">
     <img src="/shots/04-select.webp" alt="滑动选词" loading="lazy" />
     <figcaption>长按拆字：逐字滑选</figcaption>
@@ -124,6 +118,8 @@ HyperClipFix 不改系统，只改这个校验逻辑——按作用域放行，�
     <figcaption>面板右滑：置顶 / 存常用语</figcaption>
   </figure>
 </div>
+
+<p class="demo-note">上面三屏属于键盘侧交互，网页演示还没做，先看真机截图。</p>
 
 </div>
 

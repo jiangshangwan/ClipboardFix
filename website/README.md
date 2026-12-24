@@ -46,7 +46,7 @@ npm run preview    # 预览构建结果
     ├── og.png                           # 社交分享卡片 1200×630
     ├── favicon.ico / icon-192.png / icon-512.png / apple-touch-icon.png
     ├── logo.png
-    └── shots/                           # 实机截图 01-home … 08-about（1000 宽透明底 WebP）
+    └── shots/                           # 实机截图 01-home … 07-settings（1000 宽透明底 WebP，按 gallery 顺序取用）
 ```
 
 站点有两种部署形态，由 `config.mts` 顶部的 `SHAPE` 常量决定：
