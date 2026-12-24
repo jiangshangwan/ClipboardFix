@@ -326,6 +326,7 @@
 .shot-item img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1000 / 2139;
   display: block;
 }
 .shot-item figcaption {
@@ -345,6 +346,7 @@
 .doc-figure img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1000 / 2139;
   display: block;
   border: 1px solid var(--hcf-line);
   border-radius: 14px;
