@@ -157,6 +157,12 @@ html:not(.dark) .VPHomeHero .name {
   transform: none !important;
   padding: 0;
 }
+@media (min-width: 960px) {
+  /* 顶栏 64px 固定，图标顶部原本压在栏上 2px */
+  .VPHomeHero .image-container {
+    margin-top: 26px !important;
+  }
+}
 .VPHomeHero .image-container .image {
   width: min(260px, 42vw);
   height: auto;
@@ -463,10 +469,36 @@ html:not(.dark) .VPHomeHero .name {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 640px) {
+/* 窄屏（<960px，hero 纵向排布时）修 logo 被顶栏压住 */
+@media (max-width: 959px) {
   .VPHomeHero {
-    padding-top: 56px !important;
+    /* 顶栏 fixed 高 64px；VitePress 自带 margin-top:-64px 会把内容顶到栏下 */
+    margin-top: 0 !important;
+    padding-top: 16px !important;
   }
+  /* VitePress 默认给 .image 加了 -76px/-108px 的上负边距和 -48px 的下负边距：
+     上负边距让 logo 顶部钻到顶栏下面，下负边距让标题压到 logo 上。窄屏清零。 */
+  .VPHomeHero .image {
+    margin: 0 auto 20px !important;
+    width: auto !important;
+    flex-grow: 0 !important;
+  }
+  .VPHomeHero .image-container {
+    width: 190px !important;
+    height: 190px !important;
+    margin: 0 auto !important;
+  }
+  .VPHomeHero .image-container .image {
+    width: 190px !important;
+    margin: 0 auto;
+  }
+  .VPHomeHero .image-container .image-src {
+    max-width: 190px !important;
+    max-height: 190px !important;
+    width: 190px !important;
+  }
+}
+@media (max-width: 640px) {
   .VPHomeHero .tagline {
     font-size: 0.95rem !important;
   }
