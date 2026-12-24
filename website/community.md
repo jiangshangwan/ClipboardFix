@@ -27,7 +27,7 @@
 <tr>
 <td>GitHub</td>
 <td><a href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noreferrer">ClipboardFix</a></td>
-<td>发版记录、源码</td>
+<td>Bug 反馈、发版记录</td>
 </tr>
 </tbody>
 </table>
