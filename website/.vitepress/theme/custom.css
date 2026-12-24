@@ -118,12 +118,18 @@
   font-weight: 800 !important;
   letter-spacing: -0.035em;
   line-height: 1.05;
-  /* 去掉默认的渐变文字 */
-  color: var(--vp-c-text-1) !important;
-  -webkit-text-fill-color: var(--vp-c-text-1) !important;
-  background: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
+  /* 渐变蓝，取自 logo 背景板色阶 */
+  background-image: linear-gradient(100deg, #d3e6fb 0%, #a8c9f3 40%, #6e9be0 100%) !important;
+  background-color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  padding-right: 0.06em;
+}
+html:not(.dark) .VPHomeHero .name {
+  /* 浅色底需要压深，否则近白蓝字在白底上看不清 */
+  background-image: linear-gradient(100deg, #5e8fd9 0%, #4a7cca 55%, #3a66b8 100%) !important;
 }
 .VPHomeHero .text {
   font-size: clamp(1.35rem, 2.7vw, 1.95rem) !important;
