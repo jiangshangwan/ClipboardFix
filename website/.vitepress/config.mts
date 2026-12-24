@@ -66,7 +66,8 @@ export default defineConfig({
           { text: '隐私政策', link: '/legal/privacy' }
         ]
       },
-      { text: '社群', link: '/community' }
+      { text: '社群', link: '/community' },
+      { text: '捐赠', link: '/community#支持项目' }
     ],
 
     sidebar: {
