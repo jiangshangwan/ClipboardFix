@@ -45,7 +45,32 @@ function installLightbox() {
   })
 }
 
-/* 交互式实机预览：把站点的深浅色同步进同源 iframe */
+/* 交互式实机预览：按格子宽度等比缩放 iframe，并与截图同排对齐 */
+function installDemoFit() {
+  if (typeof document === 'undefined') return
+  if ((window as any).__hcfDemoFit) return
+  ;(window as any).__hcfDemoFit = true
+
+  const fit = () => {
+    document.querySelectorAll<HTMLElement>('.demo-scaler').forEach((el) => {
+      const box = el.parentElement
+      const w = box?.clientWidth || 0
+      if (!w) return
+      const s = Math.min(1, w / 430)
+      el.style.setProperty('--s', String(s))
+      el.style.width = `${430 * s}px`
+      el.style.height = `${844 * s}px`
+      el.style.borderRadius = `${30 * s}px`
+    })
+  }
+
+  window.addEventListener('resize', fit)
+  window.addEventListener('load', fit)
+  setTimeout(fit, 300)
+  setTimeout(fit, 1200)
+  document.addEventListener('click', () => setTimeout(fit, 120))
+}
+
 function installDemoThemeSync() {
   if (typeof document === 'undefined') return
   if ((window as any).__hcfDemoTheme) return
@@ -87,6 +112,13 @@ export default {
     if (typeof window !== 'undefined') {
       installLightbox()
       installDemoThemeSync()
+      installDemoFit()
+      ctx.router?.onAfterRouteChanged?.(() => {
+        setTimeout(() => {
+          ;(window as any).__hcfDemoFit && installDemoFit()
+          window.dispatchEvent(new Event('resize'))
+        }, 120)
+      })
     }
   },
 }
