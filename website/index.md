@@ -136,7 +136,7 @@ HyperClipFix 不修改系统行为，仅调整该校验逻辑：按作用域放�
 | 组件 | 剪贴板和常用语 **≥ V5.8.1** |
 | 框架 | LSPosed **API 102**（Vector v2.2+ 等），不支持旧 `de.robv.android.xposed` API |
 
-已实测的输入法：微信、搜狗、讯飞、QQ、豆包、百度、网易叭哥说、手心、Gboard。
+已实测的输入法：微信输入法、搜狗输入法、讯飞输入法、QQ 输入法、豆包输入法、百度输入法、网易叭哥说输入法、手心输入法、Gboard 输入法。
 
 <div class="hcf-warn">
 <strong>友情提醒：</strong><br />
