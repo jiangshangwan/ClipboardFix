@@ -14,6 +14,27 @@
 
 <!-- TODO(运营): 补上 Telegram 频道直链与爱发电主页，替换上表最后一行 -->
 
+## 团队
+
+<div class="team">
+  <a class="team-member" href="https://www.coolapk.com/u/3019478" target="_blank" rel="noreferrer">
+    <img src="/team-jiangshangwan.webp" alt="江上晚" loading="lazy" />
+    <div class="team-meta">
+      <strong>江上晚</strong>
+      <span>开发者 · 酷安 @江上晚</span>
+    </div>
+  </a>
+  <div class="team-member">
+    <img src="/team-sutang.webp" alt="酥糖" loading="lazy" />
+    <div class="team-meta">
+      <strong>酥糖</strong>
+      <span>运营</span>
+    </div>
+  </div>
+</div>
+
+项目只有两个人：一个写代码，一个管发布、文案和这里这个站点。反馈提给谁都行，最后都会到开发者手上。
+
 ## 支持项目
 
 模块是 GPL-3.0 开源的，全部功能免费，打赏不影响任何功能，也不解锁任何东西——纯粹是给作者买杯咖啡。给 GitHub 点个 Star、去酷安留句真实体验，同样是支持。
