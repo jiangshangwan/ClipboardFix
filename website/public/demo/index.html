@@ -47,11 +47,9 @@
   --tag-other-fg:#6B7280; --tag-other-bg:#ECEEF1;
   --toast-bg:#1C1C1E; --toast-fg:#FFFFFF; --mark:#4A4A4A;
 }
-/* website integration: 细滚动条，避免 Windows/Linux 上粗滚动条压住内容 */
-*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.scroll::-webkit-scrollbar{width:6px}
-.scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.scroll::-webkit-scrollbar-track{background:transparent}
+/* website integration: 隐藏内部滚动条，保持手机观感（真机不显示滚动条） */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0;height:0}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);overflow-x:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
