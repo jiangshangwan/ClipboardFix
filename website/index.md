@@ -135,7 +135,7 @@ HyperClipFix 不改系统，只改这个校验逻辑——按作用域放行，�
 |---|---|
 | 设备 | 已解锁 BL 并获取 Root 的小米 / 红米设备 |
 | 系统 | HyperOS 3.0 ~ HyperOS 4.x（Android 16 ~ 17） |
-| 组件 | 剪贴板和常用语 **≥ V5.7.8**，推荐 V5.8.1 |
+| 组件 | 剪贴板和常用语 **≥ V5.8.1** |
 | 框架 | LSPosed **API 102**（Vector v2.2+ 等），不支持旧 `de.robv.android.xposed` API |
 
 已实测的输入法：微信、搜狗、讯飞、QQ、豆包、百度、网易叭哥说、手心、Gboard。
