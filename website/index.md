@@ -139,7 +139,7 @@ HyperClipFix 不修改系统行为，仅调整该校验逻辑：按作用域放�
 已实测的输入法：微信、搜狗、讯飞、QQ、豆包、百度、网易叭哥说、手心、Gboard。
 
 <div class="hcf-warn">
-<strong>两个前置条件，不满足会白折腾。</strong><br />
+<strong>友情提醒：</strong><br />
 ① 系统「全面屏键盘优化」中必须选择 <strong>多功能键盘</strong>，否则核心开关无法开启；<br />
 ② 强烈建议关闭 <strong>手势提示线</strong>，否则键盘会被异常抬高、面板底部留白，柔光玻璃也会受影响。
 </div>
