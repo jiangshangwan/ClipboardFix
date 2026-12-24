@@ -56,7 +56,7 @@
 ## 🤖安装说明
 ### 🌡️环境要求
 - 已 Root 的小米 / 红米设备，**HyperOS3 ~ HyperOS4**
-- 系统组件：剪贴板和常用语 `V5.7.8`  （**低于此版本可能会出现异常**）
+- 系统组件：剪贴板和常用语 `V5.8.1`  （**低于此版本可能会出现异常**）
 - LSPosed框架必须支持新版 libxposed 模块API（**API 102**），例如 Vector v2.2+
 > 在LSPosed管理器首页「已激活」下方查看API版本；本模块不兼容旧 `de.robv.android.xposed` API。
 
