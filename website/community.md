@@ -4,15 +4,34 @@
 
 ## 反馈渠道
 
-| 渠道 | 地址 | 适合 |
-|---|---|---|
-| **QQ 交流群** | [加入群聊 1124180635](https://qun.qq.com/universal-share/share?ac=1&authKey=UzK4LAt%2B2Lg3xshN1AF2GY0K8D%2Fqo3wD6Y0Hn1aturx2dhuR3ED3NFCq8s6ZAmrl&busi_data=eyJncm91cENvZGUiOiIxMTI0MTgwNjM1IiwidG9rZW4iOiJOWWE3RE5XcE9tMTI5SGtMRFNrcGF4Wi9hcE9wdlJDbUQ4cHcvU08vYlF4c3ZlUUtxWlhiYmRQdGJNSU1JalBvIiwidWluIjoiOTAzNzU1MzQ1In0%3D&data=e9KDo0FHZWGB_k0pVQfB-guEvu55ZBSomL-ql1Daq8os18WLI_-VppwYWQqbiDvGuwyLx1ol5PLFkx1kOBx4Jw&svctype=4&tempid=h5_group_info) | 快速提问、互相排查 |
-| **酷安** | [@江上晚](https://www.coolapk.com/u/3019478) | 版本讨论、使用体验 |
-| **微博** | [@李十六的日记本](https://weibo.com/u/3725737792) | 版本公告、动态 |
-| **GitHub** | [jiangshangwan/ClipboardFix](https://github.com/jiangshangwan/ClipboardFix) | 发版记录、源码 |
-| **Telegram** | 频道入口见模块「关于 → 社群讨论」 | 版本推送、文件下载 |
-
-<!-- TODO(运营): 补上 Telegram 频道直链与爱发电主页，替换上表最后一行 -->
+<div class="table-container">
+<table>
+<thead>
+<tr><th>渠道</th><th>地址</th><th>适合</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>QQ 群</td>
+<td><a href="https://qun.qq.com/universal-share/share?ac=1&authKey=UzK4LAt%2B2Lg3xshN1AF2GY0K8D%2Fqo3wD6Y0Hn1aturx2dhuR3ED3NFCq8s6ZAmrl&busi_data=eyJncm91cENvZGUiOiIxMTI0MTgwNjM1IiwidG9rZW4iOiJOWWE3RE5XcE9tMTI5SGtMRFNrcGF4Wi9hcE9wdlJDbUQ4cHcvU08vYlF4c3ZlUUtxWlhiYmRQdGJNSU1JalBvIiwidWluIjoiOTAzNzU1MzQ1In0%3D&data=e9KDo0FHZWGB_k0pVQfB-guEvu55ZBSomL-ql1Daq8os18WLI_-VppwYWQqbiDvGuwyLx1ol5PLFkx1kOBx4Jw&svctype=4&tempid=h5_group_info" target="_blank" rel="noreferrer">HyperClipFix小窝</a></td>
+<td rowspan="2">快速提问、互相排查</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td><a href="https://t.me/HyperClipFix" target="_blank" rel="noreferrer">HyperClipFix小窝</a></td>
+</tr>
+<tr>
+<td>酷安</td>
+<td><a href="https://www.coolapk.com/u/3019478" target="_blank" rel="noreferrer">江上晚</a></td>
+<td>版本讨论、使用体验</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><a href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noreferrer">ClipboardFix</a></td>
+<td>发版记录、源码</td>
+</tr>
+</tbody>
+</table>
+</div>
 
 ## 团队
 
