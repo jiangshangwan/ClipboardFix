@@ -16,12 +16,15 @@
 
 ## 支持项目
 
-模块「关于」页里可以直接向开发者捐赠。项目是 GPL-3.0 开源的，不捐赠也完全不影响使用，去 GitHub 点个 Star 同样有用。
+模块是 GPL-3.0 开源的，全部功能免费，打赏不影响任何功能，也不解锁任何东西——纯粹是给作者买杯咖啡。给 GitHub 点个 Star、去酷安留句真实体验，同样是支持。
 
-<figure class="doc-figure">
-  <img src="/shots/08-about.webp" alt="模块关于页" loading="lazy" />
-  <figcaption>关于 → 捐赠与项目</figcaption>
-</figure>
+<div class="donate-card">
+  <img src="/donate.png" alt="江上晚的微信赞赏码" loading="lazy" />
+  <div class="donate-meta">
+    <strong>微信扫码赞赏 · 江上晚</strong>
+    <p>金额随意，一块也是心意。也可以在模块「关于 → 向开发者捐赠」里直接打赏。</p>
+  </div>
+</div>
 
 ## 提问请带上这些信息
 
