@@ -22,6 +22,7 @@ export default defineConfig({
   sitemap: { hostname: `${SITE}/` },
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
     ['link', { rel: 'icon', href: `${BASE}favicon.ico`, sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
     ['link', { rel: 'apple-touch-icon', href: `${BASE}apple-touch-icon.png` }],
