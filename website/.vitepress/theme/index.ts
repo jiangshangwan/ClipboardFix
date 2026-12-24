@@ -45,10 +45,48 @@ function installLightbox() {
   })
 }
 
+/* 交互式实机预览：把站点的深浅色同步进同源 iframe */
+function installDemoThemeSync() {
+  if (typeof document === 'undefined') return
+  if ((window as any).__hcfDemoTheme) return
+  ;(window as any).__hcfDemoTheme = true
+
+  const apply = () => {
+    const dark = document.documentElement.classList.contains('dark')
+    document.querySelectorAll<HTMLIFrameElement>('iframe.demo-frame').forEach((f) => {
+      try {
+        const d = f.contentDocument
+        if (d?.documentElement) {
+          d.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+        }
+      } catch {
+        /* 跨域或未加载完成，忽略 */
+      }
+    })
+  }
+
+  document.addEventListener('load', (e) => {
+    const t = e.target as HTMLElement | null
+    if (t?.tagName === 'IFRAME' && t.classList.contains('demo-frame')) apply()
+  }, true)
+
+  new MutationObserver(apply).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  })
+
+  window.addEventListener('load', apply)
+  setTimeout(apply, 600)
+  setTimeout(apply, 1800)
+}
+
 export default {
   ...DefaultTheme,
   enhanceApp(ctx: any) {
     DefaultTheme.enhanceApp?.(ctx)
-    if (typeof window !== 'undefined') installLightbox()
+    if (typeof window !== 'undefined') {
+      installLightbox()
+      installDemoThemeSync()
+    }
   },
 }
