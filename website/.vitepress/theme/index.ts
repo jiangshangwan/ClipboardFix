@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
+import './home.css'
 
 /* 截图画廊点击放大：零依赖，仅对 .shot-item 内的图片生效 */
 function installLightbox() {
@@ -106,6 +107,62 @@ function installDemoThemeSync() {
 }
 
 
+
+
+/* 首屏顶栏透明：仅在首页且未滚动时生效 */
+function installHeroNav() {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  const isHome = () => /\/ClipboardFix\/?$/.test(location.pathname) || location.pathname === '/'
+  const sync = () => {
+    const hero = document.querySelector('.VPHomeHero')
+    if (!hero || !isHome()) {
+      root.classList.remove('hcf-on-hero')
+      return
+    }
+    root.classList.toggle('hcf-on-hero', window.scrollY < hero.offsetHeight - 120)
+  }
+
+  /* 打开移动端菜单时，顶栏要恢复成实色 + 深色文字 */
+  const syncMenu = () => {
+    const screen = document.querySelector<HTMLElement>('.VPNavScreen')
+    const open = !!screen && screen.offsetHeight > 8
+    root.classList.toggle('hcf-menu-open', open)
+  }
+  document.addEventListener('click', () => setTimeout(syncMenu, 60), true)
+  window.addEventListener('scroll', syncMenu, { passive: true })
+  setTimeout(syncMenu, 300)
+
+  window.addEventListener('scroll', sync, { passive: true })
+  window.addEventListener('resize', sync)
+  setTimeout(sync, 60)
+  setTimeout(sync, 400)
+}
+
+/* 首屏视差：logo / 文案随滚动轻微位移，滚动超出首屏即停 */
+function installHeroParallax() {
+  if (typeof document === 'undefined') return
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) return
+  const hero = document.querySelector<HTMLElement>('.VPHomeHero')
+  const img = hero?.querySelector<HTMLElement>('.image-container')
+  const main = hero?.querySelector<HTMLElement>('.main')
+  if (!hero || !img) return
+  let raf = 0
+  const update = () => {
+    raf = 0
+    const y = window.scrollY
+    if (y > window.innerHeight * 1.2) return
+    const p = Math.min(1, y / Math.max(1, hero.offsetHeight))
+    img.style.setProperty('--h5-py', `${(p * -46).toFixed(2)}px`)
+    if (main) main.style.setProperty('--h5-py', `${(p * 26).toFixed(2)}px`)
+  }
+  window.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(update)
+  }, { passive: true })
+  update()
+}
+
 /* 滚动入场：JS 打标后才隐藏，无 JS 时内容照常可见 */
 function installReveal() {
   if (typeof document === 'undefined') return
@@ -196,6 +253,8 @@ export default {
         installCardSpotlight()
         installNavScroll()
         installProgress()
+        installHeroParallax()
+        installHeroNav()
       }
       bootFx()
       ctx.router?.onAfterRouteChanged?.(() => {

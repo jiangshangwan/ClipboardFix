@@ -1,0 +1,1248 @@
+/* ============================================================
+   V5：首页产品站改版——全宽舞台、沉浸首屏、大字号分节
+   与文档页样式解耦，只作用于首页 .VPHome
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.VPHome {
+  --h5-max: 1200px;
+  --h5-gutter: clamp(20px, 5vw, 64px);
+  --h5-ink: #080b12;
+  --h5-ink-2: #0d1018;
+  --h5-on-dark: rgba(233, 240, 255, 0.72);
+  --h5-on-dark-strong: #f4f8ff;
+  --h5-stage-line: rgba(255, 255, 255, 0.075);
+}
+
+/* ---------- 1. 首屏：全宽沉浸舞台 ---------- */
+
+.VPHomeHero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(94vh, 940px);
+  padding: 0 !important;
+  background: linear-gradient(168deg, #05070e 0%, #080d18 38%, #0b1322 72%, #060910 100%) !important;
+  border-bottom: 0 !important;
+  overflow: hidden;
+}
+
+/* 极光光斑：慢速漂移 */
+.VPHomeHero::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    radial-gradient(38% 46% at 74% 30%, rgba(47, 99, 224, 0.55), transparent 68%),
+    radial-gradient(30% 40% at 92% 68%, rgba(72, 176, 255, 0.28), transparent 70%),
+    radial-gradient(34% 42% at 12% 8%, rgba(96, 74, 214, 0.34), transparent 72%),
+    radial-gradient(26% 32% at 34% 92%, rgba(28, 74, 190, 0.30), transparent 72%);
+  filter: blur(6px);
+  animation: h5-drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 网格：向下淡出 */
+.VPHomeHero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--h5-stage-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--h5-stage-line) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(120% 90% at 62% 12%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(120% 90% at 62% 12%, #000 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes h5-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.6%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(2%, -1.4%, 0) scale(1.02);
+  }
+}
+
+.VPHomeHero > .container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--h5-max) !important;
+  padding: clamp(96px, 12vh, 140px) var(--h5-gutter) clamp(96px, 13vh, 150px) !important;
+  align-items: center;
+}
+
+/* 底部渐隐 + 细线，和下一屏衔接 */
+.VPHomeHero .container::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16) 22%, rgba(255, 255, 255, 0.16) 78%, transparent);
+  pointer-events: none;
+}
+
+/* 首屏文字块 */
+.VPHomeHero .main {
+  max-width: 640px !important;
+}
+
+.VPHomeHero .name,
+.VPHomeHero .name.clip {
+  font-size: clamp(44px, 6.4vw, 88px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 700 !important;
+  padding-right: 0.08em;
+}
+
+html:not(.dark) .VPHomeHero .name,
+.dark .VPHomeHero .name {
+  background-image: linear-gradient(96deg, #ffffff 8%, #d8e6ff 38%, #8fb3ff 66%, #cfe0ff 92%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+.VPHomeHero .text {
+  margin-top: clamp(20px, 2.6vw, 30px) !important;
+  font-size: clamp(26px, 2.9vw, 42px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--h5-on-dark-strong) !important;
+  font-weight: 600 !important;
+}
+
+.VPHomeHero .tagline {
+  margin-top: 20px !important;
+  max-width: 540px;
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+  color: var(--h5-on-dark) !important;
+}
+
+/* 首屏按钮 */
+.VPHomeHero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px !important;
+  margin-top: clamp(30px, 3.6vw, 44px) !important;
+  padding-top: 0 !important;
+}
+
+.VPHomeHero .action .VPButton,
+.VPHomeHero .actions .VPButton {
+  height: 52px !important;
+  padding: 0 32px !important;
+  border-radius: 12px !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  line-height: 52px !important;
+}
+
+.VPHomeHero .actions .VPButton.brand {
+  background: linear-gradient(135deg, #3f7cff 0%, #2a5ee0 100%) !important;
+  border: 1px solid rgba(150, 185, 255, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 34px -12px rgba(58, 120, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.VPHomeHero .actions .VPButton.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -12px rgba(58, 120, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.VPHomeHero .actions .VPButton.alt {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #e8f0ff !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.VPHomeHero .actions .VPButton.alt:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: translateY(-2px);
+}
+
+/* 首屏产品图形 */
+.VPHomeHero .image {
+  position: relative;
+}
+
+.VPHomeHero .image-container {
+  transform-origin: center center;
+}
+
+.VPHomeHero .image-container::before {
+  content: '';
+  position: absolute;
+  inset: -26% -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(86, 140, 255, 0.5), rgba(86, 140, 255, 0.12) 58%, transparent 78%);
+  filter: blur(14px);
+  animation: h5-breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes h5-breathe {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.VPHomeHero .image-bg {
+  display: none !important;
+}
+
+.VPHomeHero .image-container .image-src {
+  width: min(400px, 34vw);
+  filter: drop-shadow(0 40px 70px rgba(20, 60, 160, 0.55));
+}
+
+/* 首屏底部滚动提示 */
+.VPHomeHero .main::after {
+  content: 'SCROLL';
+  display: block;
+  margin-top: clamp(40px, 5vw, 64px);
+  font-size: 10.5px;
+  letter-spacing: 0.42em;
+  color: rgba(180, 205, 255, 0.5);
+  text-indent: 0.42em;
+  animation: h5-cue 2.6s ease-in-out infinite;
+}
+
+@keyframes h5-cue {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- 2. 内容区：取消文档窄栏，改全宽分节 ---------- */
+
+.VPHome > .vp-doc.container {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.VPHome > .vp-doc.container > div {
+  background: var(--vp-c-bg);
+}
+
+.VPHome .vp-doc {
+  counter-reset: h5sec;
+}
+
+.hcf-section {
+  position: relative;
+  isolation: isolate;
+  margin: 0 !important;
+  padding: clamp(84px, 8.4vw, 132px) var(--h5-gutter) !important;
+  border: 0;
+}
+
+.hcf-section::before {
+  display: none !important;
+}
+
+.hcf-section > :first-child {
+  margin-top: 0 !important;
+}
+
+.hcf-section > h2 {
+  counter-increment: h5sec;
+  margin: 0 0 clamp(28px, 3vw, 40px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: clamp(30px, 3.5vw, 50px) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.022em !important;
+  font-weight: 700 !important;
+  color: var(--vp-c-text-1);
+}
+
+.hcf-section > h2::before {
+  content: '0' counter(h5sec);
+  display: block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--vp-c-brand-1);
+}
+
+.hcf-section > h2::after {
+  display: none !important;
+}
+
+.hcf-section .header-anchor {
+  display: none !important;
+}
+
+/* 分节内容宽度 */
+.hcf-section > * {
+  max-width: var(--h5-max);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.hcf-section > p,
+.hcf-section > .hcf-note {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--vp-c-text-2);
+}
+
+/* 深色分节 */
+.hcf-section--dark {
+  background: var(--h5-ink);
+  color: var(--h5-on-dark);
+}
+
+.hcf-section--dark > h2 {
+  color: var(--h5-on-dark-strong);
+}
+
+.hcf-section--dark > h2::before {
+  color: #7ea6ff;
+}
+
+.hcf-section--dark > p {
+  color: var(--h5-on-dark);
+}
+
+.hcf-section--dark a {
+  color: #9dbdff;
+}
+
+.dark .hcf-section--dark {
+  background: #0a0d15;
+}
+
+/* 浅色分节（默认），带极淡品牌底光 */
+.hcf-section--light {
+  background: var(--vp-c-bg);
+}
+
+.hcf-section--soft {
+  background:
+    radial-gradient(70% 60% at 50% 0%, var(--vp-c-brand-soft), transparent 70%),
+    var(--vp-c-bg-soft);
+}
+
+/* ---------- 3. 能力卡：大尺寸、深底玻璃 ---------- */
+
+.hcf-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(12px, 1.2vw, 18px) !important;
+  max-width: var(--h5-max);
+}
+
+.hcf-card {
+  position: relative;
+  padding: 26px 24px 24px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)) !important;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.3s ease !important;
+}
+
+.hcf-card:hover {
+  border-color: rgba(130, 168, 255, 0.55) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03)) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 24px 48px -28px rgba(30, 90, 220, 0.85);
+}
+
+.hcf-card svg {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 13px !important;
+  box-sizing: content-box !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(140, 176, 255, 0.16) !important;
+  background: rgba(120, 160, 255, 0.13) !important;
+  color: #90b4ff !important;
+  margin-bottom: 22px !important;
+}
+
+.hcf-card:hover svg {
+  background: #6d9cff !important;
+  border-color: #8fb4ff !important;
+  color: #07101f !important;
+  transform: scale(1.06);
+}
+
+.hcf-card h3 {
+  margin: 0 0 10px !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: #f2f7ff !important;
+}
+
+.hcf-card p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.78 !important;
+  color: rgba(214, 226, 248, 0.62) !important;
+}
+
+/* 浅色环境下卡片区若落在白底 */
+html:not(.dark) .hcf-section--light .hcf-card {
+  border-color: rgba(15, 40, 90, 0.08) !important;
+  background: linear-gradient(180deg, #f7f9ff, #ffffff) !important;
+  box-shadow: 0 10px 30px -26px rgba(20, 60, 150, 0.5);
+}
+
+html:not(.dark) .hcf-section--light .hcf-card h3 {
+  color: #0b1220 !important;
+}
+
+html:not(.dark) .hcf-section--light .hcf-card p {
+  color: #56627a !important;
+}
+
+/* ---------- 4. 实机界面：大图陈列 ---------- */
+
+.hcf-section--shots > p {
+  margin-bottom: clamp(28px, 3vw, 40px) !important;
+}
+
+.shot-gallery {
+  gap: clamp(14px, 1.6vw, 22px) !important;
+}
+
+.shot-item {
+  border-radius: 18px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.shot-item:hover {
+  transform: translateY(-6px);
+}
+
+.shot-item img {
+  border-radius: 18px !important;
+  box-shadow: 0 20px 50px -34px rgba(16, 44, 110, 0.6);
+}
+
+.shot-item figcaption {
+  margin-top: 14px !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em;
+  color: var(--vp-c-text-3) !important;
+}
+
+/* ---------- 5. 支持范围：规格行 + 芯片云 ---------- */
+
+.hcf-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  max-width: var(--h5-max);
+  margin-bottom: clamp(30px, 3.4vw, 46px) !important;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.hcf-spec {
+  padding: 26px 28px;
+  background: #0a0d15;
+}
+
+.hcf-spec dt {
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(160, 190, 255, 0.62);
+}
+
+.hcf-spec dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #eaf1ff;
+}
+
+.hcf-spec dd em {
+  font-style: normal;
+  color: #9dbdff;
+  font-weight: 600;
+}
+
+.hcf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: var(--h5-max);
+  margin: 0 auto clamp(28px, 3vw, 40px) !important;
+}
+
+.hcf-chips span {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  color: rgba(228, 238, 255, 0.82);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.hcf-chips span:hover {
+  border-color: rgba(130, 168, 255, 0.6);
+  background: rgba(90, 130, 230, 0.16);
+  color: #ffffff;
+}
+
+.hcf-warn {
+  max-width: var(--h5-max);
+  margin: 0 auto !important;
+  padding: 24px 28px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 198, 92, 0.26) !important;
+  background: linear-gradient(180deg, rgba(255, 186, 64, 0.10), rgba(255, 186, 64, 0.045)) !important;
+  color: rgba(255, 236, 205, 0.88) !important;
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.hcf-warn strong {
+  color: #ffcf7a !important;
+}
+
+/* ---------- 6. 下载：渐变收束 ---------- */
+
+.hcf-section--cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #05070e 0%, #0a1224 46%, #0d1a33 100%) !important;
+  color: var(--h5-on-dark);
+}
+
+.hcf-section--cta::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -46%;
+  width: 120%;
+  height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(58, 118, 255, 0.42), transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hcf-section--cta > h2 {
+  color: #ffffff;
+}
+
+.hcf-section--cta > p {
+  color: var(--h5-on-dark);
+}
+
+.hcf-dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: var(--h5-max);
+  margin: 0 auto 26px !important;
+}
+
+.hcf-dl a {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 32px !important;
+  border-radius: 12px !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+}
+
+.hcf-dl a.primary {
+  background: linear-gradient(135deg, #3f7cff, #2a5ee0) !important;
+  border: 1px solid rgba(150, 185, 255, 0.45) !important;
+  color: #fff !important;
+  box-shadow: 0 18px 40px -16px rgba(58, 120, 255, 0.85);
+}
+
+.hcf-dl a.primary::after {
+  display: none !important;
+}
+
+.hcf-dl a.primary:hover {
+  transform: translateY(-2px);
+}
+
+.hcf-dl a.ghost {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #e6efff !important;
+}
+
+.hcf-dl a.ghost:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* ---------- 7. 首页自定义页脚 ---------- */
+
+.hcf-foot {
+  background: #05070c;
+  color: rgba(210, 224, 248, 0.55);
+  padding: clamp(56px, 6vw, 76px) var(--h5-gutter) 34px;
+  font-size: 13.5px;
+}
+
+.hcf-foot-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 40px;
+  max-width: var(--h5-max);
+  margin: 0 auto clamp(40px, 4vw, 56px);
+}
+
+.hcf-foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hcf-foot-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.hcf-foot-brand strong {
+  font-size: 16px;
+  color: #f0f5ff;
+  letter-spacing: -0.01em;
+}
+
+.hcf-foot-col h4 {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(160, 190, 255, 0.55);
+}
+
+.hcf-foot-col a {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(214, 227, 250, 0.7);
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.hcf-foot-col a:hover {
+  color: #ffffff;
+}
+
+.hcf-foot-note {
+  max-width: var(--h5-max);
+  margin: 0 auto 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: rgba(255, 208, 140, 0.8);
+}
+
+.hcf-foot-base {
+  max-width: var(--h5-max);
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(180, 198, 226, 0.45);
+}
+
+/* ---------- 8. 响应式 ---------- */
+
+@media (max-width: 1100px) {
+  .hcf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .VPHomeHero {
+    min-height: auto;
+  }
+  .VPHomeHero > .container {
+    padding: 96px var(--h5-gutter) 72px !important;
+  }
+  .VPHomeHero .main {
+    max-width: 100% !important;
+  }
+  .VPHomeHero .image {
+    margin: 40px auto 0 !important;
+  }
+  .VPHomeHero .image-container .image-src {
+    width: min(300px, 62vw);
+  }
+  .hcf-specs {
+    grid-template-columns: 1fr;
+  }
+  .hcf-foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .VPHomeHero .name {
+    font-size: clamp(38px, 11vw, 54px) !important;
+  }
+  .VPHomeHero .text {
+    font-size: 24px !important;
+  }
+  .hcf-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hcf-card {
+    padding: 22px 20px !important;
+  }
+  .hcf-section > h2 {
+    font-size: 27px !important;
+  }
+  .hcf-foot-grid {
+    grid-template-columns: 1fr;
+  }
+  .hcf-dl a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHomeHero::before,
+  .VPHomeHero .image-container::before,
+  .VPHomeHero .main::after {
+    animation: none !important;
+  }
+}
+
+/* 视差占位：JS 写入后生效，未启用时保持原状 */
+.VPHomeHero .image-container {
+  transform: translate3d(0, var(--h5-py, 0px), 0);
+}
+.VPHomeHero .main {
+  transform: translate3d(0, var(--h5-py, 0px), 0);
+}
+
+/* ---------- 9. 首屏两栏布局（桌面） ---------- */
+
+@media (min-width: 960px) {
+  .VPHomeHero > .container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 430px) !important;
+    gap: clamp(32px, 4vw, 72px) !important;
+    align-items: center !important;
+  }
+
+  .VPHomeHero .main {
+    grid-column: 1;
+    min-width: 0;
+    max-width: 620px !important;
+  }
+
+  .VPHomeHero .image {
+    grid-column: 2;
+    position: static !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .VPHomeHero .image-container {
+    position: relative;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: translate3d(0, var(--h5-py, 0px), 0) !important;
+    animation: none !important;
+  }
+
+  .VPHomeHero .image-container .image-src {
+    position: static !important;
+    transform: none !important;
+    max-width: 100% !important;
+    width: min(400px, 30vw) !important;
+    height: auto;
+    border-radius: 0 !important;
+    animation: h5-float 8s ease-in-out infinite;
+  }
+}
+
+@keyframes h5-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 深色首屏上的文字：压掉旧的 text-fill */
+.VPHomeHero .text,
+html:not(.dark) .VPHomeHero .text,
+.dark .VPHomeHero .text {
+  color: #f4f8ff !important;
+  -webkit-text-fill-color: #f4f8ff !important;
+  background: none !important;
+  max-width: 12em !important;
+}
+
+.VPHomeHero .tagline,
+html:not(.dark) .VPHomeHero .tagline,
+.dark .VPHomeHero .tagline {
+  color: rgba(226, 236, 255, 0.66) !important;
+  -webkit-text-fill-color: rgba(226, 236, 255, 0.66) !important;
+}
+
+.VPHomeHero .main {
+  transform: translate3d(0, var(--h5-py, 0px), 0);
+}
+
+/* ---------- 10. 首屏时顶栏透明（滚动后恢复） ---------- */
+
+.hcf-on-hero .VPNav {
+  background: transparent !important;
+}
+
+.hcf-on-hero .VPNavBar {
+  background: transparent !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.hcf-on-hero .VPNavBar .title,
+.hcf-on-hero .VPNavBarTitle .title {
+  color: #f2f7ff !important;
+  font-weight: 600;
+}
+
+.hcf-on-hero .VPNavBarMenuLink {
+  color: rgba(230, 240, 255, 0.78) !important;
+}
+
+.hcf-on-hero .VPNavBarMenuLink:hover,
+.hcf-on-hero .VPNavBarMenuLink.active {
+  color: #ffffff !important;
+}
+
+.hcf-on-hero .VPNavBarAppearance,
+.hcf-on-hero .VPSocialLink {
+  color: rgba(230, 240, 255, 0.8) !important;
+}
+
+.hcf-on-hero .VPNavBarSearch .DocSearch-Button,
+.hcf-on-hero .VPNavBarSearchButton {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(230, 240, 255, 0.8) !important;
+}
+
+.hcf-on-hero .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder,
+.hcf-on-hero .VPNavBarSearch .DocSearch-Button-Key {
+  color: rgba(220, 234, 255, 0.7) !important;
+}
+
+.hcf-on-hero .VPNavBarHamburger .top,
+.hcf-on-hero .VPNavBarHamburger .middle,
+.hcf-on-hero .VPNavBarHamburger .bottom {
+  background-color: #eaf2ff !important;
+}
+
+.hcf-on-hero .VPNavBar .divider-line {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* 顶栏：首屏状态下彻底透明（含 container / curtain / 遮罩层） */
+.hcf-on-hero .VPNav,
+.hcf-on-hero .VPNavBar,
+.hcf-on-hero .VPNavBar .container,
+.hcf-on-hero .VPNavBar .content,
+.hcf-on-hero .VPNavBar .content-body,
+.hcf-on-hero .VPNavBarTitle,
+.hcf-on-hero .VPNavBarSearch,
+.hcf-on-hero .VPNavBarMenu,
+.hcf-on-hero .VPNavBarSocialLinks,
+.hcf-on-hero .VPNavBar .curtain,
+.hcf-on-hero .VPNavBar .curtain::before,
+.hcf-on-hero .VPNavScreen {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.hcf-on-hero .VPNavBar::before,
+.hcf-on-hero .VPNavBar::after {
+  display: none !important;
+}
+
+/* 首屏高度与文案宽度微调 */
+.VPHomeHero {
+  min-height: min(88vh, 880px) !important;
+}
+
+.VPHomeHero .tagline,
+html:not(.dark) .VPHomeHero .tagline,
+.dark .VPHomeHero .tagline {
+  max-width: 33em !important;
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+}
+
+/* 顶栏包裹层也要透明 */
+.hcf-on-hero .VPNav .wrapper,
+.hcf-on-hero .VPNavBar .wrapper,
+.hcf-on-hero .VPNavBar > .container,
+.hcf-on-hero .VPNavBarTitle .title,
+.hcf-on-hero .VPNavBarSocialLinks,
+.hcf-on-hero .VPNavBarAppearance .VPSwitch {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 极光重做：去掉左上灰团，改成右上主光 + 左下辅光 */
+.VPHomeHero::before {
+  background:
+    radial-gradient(42% 52% at 78% 22%, rgba(38, 92, 220, 0.55), transparent 66%),
+    radial-gradient(34% 46% at 96% 62%, rgba(46, 150, 240, 0.26), transparent 68%),
+    radial-gradient(40% 46% at 20% 96%, rgba(34, 78, 190, 0.30), transparent 70%) !important;
+  filter: blur(10px);
+}
+
+/* 旧的容器白雾层：会在大标题上方糊出一团白，禁用 */
+.VPHomeHero > .container::before {
+  display: none !important;
+}
+
+/* 顶栏在首屏时统一使用极淡的深色描边，不再有任何白底 */
+.hcf-on-hero .VPNavBar {
+  background: rgba(5, 7, 14, 0.0) !important;
+}
+
+/* 分节统一栅格：用内边距对齐 1200，而不是给每个子元素加 auto 边距 */
+.hcf-section {
+  padding-left: max(var(--h5-gutter), calc((100vw - var(--h5-max)) / 2)) !important;
+  padding-right: max(var(--h5-gutter), calc((100vw - var(--h5-max)) / 2)) !important;
+}
+
+.hcf-section > * {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.hcf-section > h2 {
+  max-width: 18em;
+}
+
+.hcf-section > p {
+  max-width: 46em;
+}
+
+.hcf-card {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.024)) !important;
+}
+
+.hcf-card h3 {
+  font-size: 17.5px !important;
+}
+
+.hcf-card p {
+  font-size: 14.5px !important;
+}
+
+/* 下载收束区：居中大 CTA */
+.hcf-section--cta {
+  text-align: center;
+  padding-top: clamp(96px, 9vw, 150px) !important;
+  padding-bottom: clamp(96px, 9vw, 150px) !important;
+}
+
+.hcf-section--cta > h2 {
+  margin: 0 auto clamp(30px, 3vw, 44px) !important;
+  max-width: none;
+  font-size: clamp(38px, 4.6vw, 66px) !important;
+  letter-spacing: -0.03em !important;
+}
+
+.hcf-section--cta > h2::before {
+  text-align: center;
+}
+
+.hcf-dl {
+  justify-content: center !important;
+}
+
+.hcf-section--cta > p {
+  max-width: 34em !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+
+/* 全站顶栏改为半透明毛玻璃（首屏状态仍完全透明） */
+.VPNavBar {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+.dark .VPNavBar {
+  background: rgba(10, 12, 18, 0.72) !important;
+}
+
+/* 顶栏不用半透明：深色分节上会糊成灰条，改回实色 */
+.VPNavBar {
+  background: var(--vp-c-bg) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--hcf-line) !important;
+}
+
+.dark .VPNavBar {
+  background: #0f1219 !important;
+}
+
+/* 移动端首屏：先文字后图形 */
+@media (max-width: 959px) {
+  .VPHomeHero > .container {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .VPHomeHero .main {
+    order: 1;
+  }
+  .VPHomeHero .image {
+    order: 2;
+    margin-top: clamp(28px, 6vw, 44px) !important;
+  }
+  .VPHomeHero .main::after {
+    display: none;
+  }
+  .VPHomeHero .image-container .image-src {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPHomeHero .actions {
+    justify-content: center;
+  }
+  .VPHomeHero .main {
+    text-align: center;
+  }
+  .VPHomeHero .tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hcf-section > h2 {
+    text-align: left;
+  }
+}
+
+/* 浅色分节里的能力卡：白卡 + 柔影（深色模式仍用玻璃卡） */
+html:not(.dark) .hcf-section--soft .hcf-card,
+html:not(.dark) .hcf-section--light .hcf-card {
+  border: 1px solid rgba(16, 40, 90, 0.07) !important;
+  background: #ffffff !important;
+  box-shadow: 0 14px 40px -32px rgba(18, 48, 120, 0.55);
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card:hover,
+html:not(.dark) .hcf-section--light .hcf-card:hover {
+  border-color: rgba(47, 99, 224, 0.32) !important;
+  box-shadow: 0 26px 50px -30px rgba(30, 80, 200, 0.42);
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card h3,
+html:not(.dark) .hcf-section--light .hcf-card h3 {
+  color: #0b1220 !important;
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card p,
+html:not(.dark) .hcf-section--light .hcf-card p {
+  color: #5a6478 !important;
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card svg,
+html:not(.dark) .hcf-section--light .hcf-card svg {
+  background: rgba(47, 99, 224, 0.09) !important;
+  border-color: rgba(47, 99, 224, 0.12) !important;
+  color: #2f63e0 !important;
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card:hover svg,
+html:not(.dark) .hcf-section--light .hcf-card:hover svg {
+  background: #2f63e0 !important;
+  border-color: #2f63e0 !important;
+  color: #ffffff !important;
+}
+
+/* 浅色分节标题 */
+html:not(.dark) .hcf-section--soft {
+  background:
+    radial-gradient(60% 46% at 50% 0%, rgba(47, 99, 224, 0.07), transparent 70%),
+    #f6f8fd;
+}
+
+html:not(.dark) .hcf-section--soft > h2 {
+  color: #0a1020;
+}
+
+/* 浅色：拉开卡片与底色的层次 */
+html:not(.dark) .hcf-section--soft {
+  background:
+    radial-gradient(58% 42% at 50% 0%, rgba(47, 99, 224, 0.10), transparent 72%),
+    #eef2fa;
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card,
+html:not(.dark) .hcf-section--light .hcf-card {
+  border: 1px solid rgba(16, 40, 90, 0.06) !important;
+  box-shadow: 0 12px 28px -20px rgba(16, 44, 110, 0.34), 0 2px 6px -4px rgba(16, 44, 110, 0.12);
+}
+
+html:not(.dark) .hcf-section--soft .hcf-card:hover,
+html:not(.dark) .hcf-section--light .hcf-card:hover {
+  box-shadow: 0 28px 50px -26px rgba(30, 80, 200, 0.40), 0 2px 8px -4px rgba(16, 44, 110, 0.14);
+}
+
+.hcf-card svg {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 14px !important;
+}
+
+/* 页脚文本块：压掉 .vp-doc p 的默认外边距，保证居中 */
+.hcf-foot .hcf-foot-note {
+  margin: 0 auto 14px !important;
+}
+
+.hcf-foot .hcf-foot-base {
+  margin: 0 auto !important;
+}
+
+.hcf-foot .hcf-foot-brand {
+  margin-bottom: 14px !important;
+}
+
+.hcf-foot .hcf-foot-col p {
+  margin: 0 !important;
+  max-width: 22em;
+  line-height: 1.8;
+  color: rgba(190, 208, 236, 0.55);
+}
+
+/* CTA：降低底部留白，加一个极淡的 logo 水印撑住画面 */
+.hcf-section--cta {
+  padding-bottom: clamp(80px, 7vw, 118px) !important;
+  padding-top: clamp(90px, 8vw, 132px) !important;
+}
+
+.hcf-section--cta::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 460px;
+  height: 460px;
+  transform: translate(-50%, -50%);
+  background: url('/logo.png') center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(0.3px);
+}
+
+/* 移动端菜单必须是不透明面板，不能跟着首屏一起透明 */
+.hcf-on-hero .VPNavScreen {
+  background: var(--vp-c-bg) !important;
+}
+
+/* 水印改用背景图层，避免相对路径问题 */
+.hcf-section--cta::before {
+  display: none !important;
+}
+
+.hcf-section--cta {
+  background:
+    radial-gradient(46% 60% at 50% 116%, rgba(58, 118, 255, 0.42), transparent 72%),
+    radial-gradient(60% 50% at 50% -10%, rgba(30, 62, 150, 0.55), transparent 76%),
+    linear-gradient(160deg, #05070e 0%, #0a1224 52%, #0c1830 100%) !important;
+}
+
+/* 与上一段深色分节无缝衔接 */
+.hcf-section--cta {
+  background:
+    radial-gradient(46% 60% at 50% 118%, rgba(58, 118, 255, 0.42), transparent 72%),
+    linear-gradient(170deg, #0a0d15 0%, #0a1224 46%, #0c1830 100%) !important;
+}
+
+/* 移动端菜单展开时，顶栏恢复实色与深色文字 */
+.hcf-menu-open .VPNavBar {
+  background: var(--vp-c-bg) !important;
+}
+
+.hcf-menu-open .VPNavBar .title,
+.hcf-menu-open .VPNavBarTitle .title {
+  color: var(--vp-c-text-1) !important;
+}
+
+.hcf-menu-open .VPNavBarHamburger .top,
+.hcf-menu-open .VPNavBarHamburger .middle,
+.hcf-menu-open .VPNavBarHamburger .bottom {
+  background-color: var(--vp-c-text-1) !important;
+}
+
+.hcf-menu-open .VPNavBarSearch .DocSearch-Button,
+.hcf-menu-open .VPNavBarSearchButton {
+  background: var(--vp-c-bg-soft) !important;
+  border: 1px solid var(--hcf-line) !important;
+  color: var(--vp-c-text-2) !important;
+}
