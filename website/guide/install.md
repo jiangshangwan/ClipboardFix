@@ -6,7 +6,6 @@ title: 安装与激活
   <p class="ph-k">指南 · Guide</p>
   <h1>安装与激活</h1>
   <p class="ph-lead">装包、勾作用域、重启生效。四个作用域缺一个，剪贴板权限就放不出去。</p>
-  <div class="ph-meta"><span>HyperOS <b>3.0 ~ 4.x</b></span><span>需 Root 与 LSPosed <b>API 102</b></span><span>组件 <b>≥ V5.8.1</b></span><span>全程约 <b>5 分钟</b></span></div>
 </div>
 
 ## 环境要求
