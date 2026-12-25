@@ -5,7 +5,7 @@
   "description": "HyperClipFix 官方站点",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build",
+    "build": "vitepress build && node scripts/homepage.mjs",
     "preview": "vitepress preview"
   },
   "devDependencies": {
