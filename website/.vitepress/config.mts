@@ -10,6 +10,10 @@ const REPO_NAME = 'ClipboardFix'
 const SITE =
   SHAPE === 'domain' ? 'https://hyperclipfix.com' : `https://jiangshangwan.github.io/${REPO_NAME}`
 const BASE = SHAPE === 'domain' ? '/' : `/${REPO_NAME}/`
+
+/* 文档页里所有指回首页的链接必须整页跳转：首页是独立单页，SPA 路由会把 #app 渲染成残页。
+   内联在 head 里、绑到 window 捕获阶段，保证早于 VitePress 自己的 click 处理注册。 */
+const HOME_NAV_SCRIPT = `(function(){var B=${JSON.stringify(BASE)};function isHome(u){return u.pathname===B||u.pathname===B.replace(/\\/$/,"")||u.pathname===B+"index.html"}window.addEventListener("click",function(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target,a=t&&t.closest?t.closest("a"):null;if(!a)return;var h=a.getAttribute("href");if(!h)return;var u;try{u=new URL(h,location.href)}catch(_){return}if(u.origin!==location.origin||!isHome(u))return;e.preventDefault();e.stopPropagation();location.assign(u.pathname+u.search+u.hash)},true)})()`
 const OG = `${SITE}/og.png`
 
 export default defineConfig({
@@ -22,6 +26,7 @@ export default defineConfig({
   sitemap: { hostname: `${SITE}/` },
 
   head: [
+    ['script', {}, HOME_NAV_SCRIPT],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
     ['link', { rel: 'icon', href: `${BASE}favicon.ico`, sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],

@@ -240,11 +240,34 @@ function installNavScroll() {
   onScroll()
 }
 
+/* 首页已是独立单页（非 VitePress 生成），SPA 路由接管会渲染出残页/旧内容。
+   点击层由 config.mts 里的 head 内联脚本在 window 捕获阶段拦截（先于 VitePress 注册），
+   这里只保留路由钩子兜底：浏览器前进/后退、预取等非点击路径也会整页跳转。 */
+function makeHomeTest() {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
+  const rootNoSlash = base.replace(/\/$/, '')
+  return (u: URL) =>
+    u.pathname === base || u.pathname === rootNoSlash || u.pathname === `${base}index.html`
+}
+
 export default {
   ...DefaultTheme,
   enhanceApp(ctx: any) {
     DefaultTheme.enhanceApp?.(ctx)
     if (typeof window !== 'undefined') {
+      const homeTest = makeHomeTest()
+      ctx.router?.onBeforeRouteChange?.((to: string) => {
+        let u: URL
+        try {
+          u = new URL(to, location.href)
+        } catch {
+          return
+        }
+        if (homeTest(u)) {
+          window.location.assign(u.pathname + u.search + u.hash)
+          return false
+        }
+      })
       installLightbox()
       installDemoThemeSync()
       installDemoFit()
