@@ -551,11 +551,11 @@
   color: var(--hcf-brand);
 }
 
-/* 悬浮二维码 */
+/* 悬浮二维码：挂在卡片下方，不遮挡卡片本身 */
 .hcf-chan .ch-qr {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(100% + 11px);
   width: 176px;
   padding: 9px 9px 8px;
   display: flex;
@@ -568,10 +568,25 @@
   box-shadow: 0 20px 46px -14px rgba(15, 23, 42, 0.34), 0 2px 8px rgba(15, 23, 42, 0.08);
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -50%) scale(0.94);
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0.22s;
+  transform: translate(-50%, -6px) scale(0.98);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0.22s;
   pointer-events: none;
   z-index: 9;
+}
+
+.hcf-chan .ch-qr::before {
+  content: '';
+  position: absolute;
+  top: -5.5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: #fff;
+  border-left: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 2px 0 0 0;
+  transform: rotate(45deg);
 }
 
 .hcf-chan .ch-qr img {
@@ -592,7 +607,7 @@
 .hcf-chan:focus-within .ch-qr {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate(-50%, 0) scale(1);
 }
 
 .hcf-chan.has-qr:hover .ch-scan,
