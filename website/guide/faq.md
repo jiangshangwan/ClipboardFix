@@ -1,4 +1,13 @@
-# 常见问题
+---
+title: 常见问题
+---
+
+<div class="hcf-ph">
+  <p class="ph-k">指南 · Guide</p>
+  <h1>常见问题</h1>
+  <p class="ph-lead">按现象查。先确认模块已启用、作用域勾全、首次装完重启过，绝大部分问题就到这一步为止。</p>
+  <div class="ph-meta"><span>共 <b>12</b> 个问题</span><span>按现象分组</span></div>
+</div>
 
 ## 安装了但完全没反应
 

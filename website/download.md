@@ -1,6 +1,13 @@
-# 下载
+---
+title: 下载
+---
 
-HyperClipFix 只通过 GitHub Releases 发布，安装包同时是模块本体与配置界面，安装后在 LSPosed 中激活即可。
+<div class="hcf-ph">
+  <p class="ph-k">下载 · Download</p>
+  <h1>下载</h1>
+  <p class="ph-lead">HyperClipFix 只通过 GitHub Releases 发布，安装包同时是模块本体与配置界面，安装后在 LSPosed 中激活即可。</p>
+  <div class="ph-meta"><span>最新正式版 <b>v2.0.15</b></span><span>安装包 <b>约 5.7 MB</b></span><span>仅 <b>arm64-v8a</b></span><span>GPL-3.0</span></div>
+</div>
 
 ## 当前版本
 

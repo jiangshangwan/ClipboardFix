@@ -1,6 +1,13 @@
-# 更新日志
+---
+title: 更新日志
+---
 
-完整发布记录以 [GitHub Releases](https://github.com/jiangshangwan/ClipboardFix/releases) 为准，本页同步维护。
+<div class="hcf-ph">
+  <p class="ph-k">记录 · Changelog</p>
+  <h1>更新日志</h1>
+  <p class="ph-lead">完整发布记录以 GitHub Releases 为准，本页同步维护。</p>
+  <div class="ph-meta"><span>最新正式版 <b>v2.0.15</b></span><span>内测中 <b>v2.1.0</b></span><span>发布于 <b>2026-12-18</b></span></div>
+</div>
 
 ## v2.1.0 <span class="hcf-badge warn">内测中</span>
 

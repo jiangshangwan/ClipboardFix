@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 import './home.css'
+import './doc.css'
 
 /* 截图画廊点击放大：零依赖，仅对 .shot-item 内的图片生效 */
 function installLightbox() {
@@ -108,6 +109,78 @@ function installDemoThemeSync() {
 
 
 
+
+/* 文档页外壳：按路由打 data-doc、包表格、按标题分组卡片、给步骤标题加序号。
+   分组用运行时包裹，标题仍来自 markdown，所以右侧目录不受影响。 */
+function installDocShell() {
+  if (typeof document === 'undefined') return
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+  const rel = location.pathname
+    .replace(base, '')
+    .replace(/^\//, '')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '')
+  document.documentElement.dataset.doc = rel === '' || rel === 'index' ? 'home' : rel
+  if (rel === '' || rel === 'index') return
+
+  const doc = document.querySelector('.vp-doc')
+  if (!doc) return
+  const inner = (doc.firstElementChild as HTMLElement) || doc
+
+  /* 表格包一层卡片容器，窄屏可横向滚动 */
+  doc.querySelectorAll<HTMLTableElement>('table').forEach((t) => {
+    if (t.parentElement?.classList.contains('hcf-tablewrap')) return
+    const wrap = document.createElement('div')
+    wrap.className = 'hcf-tablewrap'
+    t.parentElement?.insertBefore(wrap, t)
+    wrap.appendChild(t)
+  })
+
+  /* 按 h2 把内容切成块，套成卡片（只做一次） */
+  const group = (wrapperClass: string, tag = 'H2') => {
+    const heads = Array.from(inner.querySelectorAll<HTMLElement>(`:scope > ${tag.toLowerCase()}`))
+    heads.forEach((h) => {
+      if (h.parentElement !== inner) return
+      const box = document.createElement('div')
+      box.className = wrapperClass
+      inner.insertBefore(box, h)
+      let node: ChildNode | null = h
+      while (node) {
+        const next: ChildNode | null = node.nextSibling
+        box.appendChild(node)
+        if (next && next.nodeType === 1) {
+          const el = next as HTMLElement
+          if (el.tagName === tag) break
+          if (el.classList.contains('custom-block') && /上一页|下一篇/.test(el.textContent || '')) break
+        }
+        node = next
+      }
+    })
+  }
+
+  if (rel === 'guide/faq') group('hcf-faq-item')
+  if (rel === 'changelog') {
+    group('hcf-ver')
+    inner.querySelectorAll<HTMLElement>('.hcf-ver > p').forEach((p) => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test((p.textContent || '').trim())) p.classList.add('is-ver-date')
+    })
+  }
+  if (rel === 'download') group('hcf-vcard', 'H3')
+
+  /* 「第一步 / 第二步」标题前补序号徽标 */
+  doc.querySelectorAll<HTMLElement>('h2').forEach((h) => {
+    if (h.querySelector('.h2-step')) return
+    const m = (h.textContent || '').match(/^第([一二三四五六七八九十])步/)
+    if (!m) return
+    const idx = '一二三四五六七八九十'.indexOf(m[1]) + 1
+    const badge = document.createElement('span')
+    badge.className = 'h2-step'
+    badge.setAttribute('aria-hidden', 'true')
+    badge.dataset.n = String(idx).padStart(2, '0')
+    h.classList.add('is-step')
+    h.insertBefore(badge, h.firstChild)
+  })
+}
 
 /* 首屏顶栏透明：仅在首页且未滚动时生效 */
 function installHeroNav() {
@@ -272,6 +345,7 @@ export default {
       installDemoThemeSync()
       installDemoFit()
       const bootFx = () => {
+        installDocShell()
         installReveal()
         installCardSpotlight()
         installNavScroll()
@@ -282,6 +356,7 @@ export default {
       bootFx()
       ctx.router?.onAfterRouteChanged?.(() => {
         setTimeout(() => {
+          installDocShell()
           ;(window as any).__hcfDemoFit && installDemoFit()
           window.dispatchEvent(new Event('resize'))
           bootFx()
