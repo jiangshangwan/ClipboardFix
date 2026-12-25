@@ -1,4 +1,13 @@
-# 安装与激活
+---
+title: 安装与激活
+---
+
+<div class="hcf-ph">
+  <p class="ph-k">指南 · Guide</p>
+  <h1>安装与激活</h1>
+  <p class="ph-lead">装包、勾作用域、重启生效。四个作用域缺一个，剪贴板权限就放不出去。</p>
+  <div class="ph-meta"><span>HyperOS <b>3.0 ~ 4.x</b></span><span>需 Root 与 LSPosed <b>API 102</b></span><span>组件 <b>≥ V5.8.1</b></span><span>全程约 <b>5 分钟</b></span></div>
+</div>
 
 ## 环境要求
 
@@ -21,12 +30,24 @@
 
 ## 第二步：勾选作用域（四个，缺一不可）
 
-| 作用域 | 包名 | 作用 |
-|---|---|---|
-| **剪贴板和常用语** | `com.miui.phrase` | 剪贴板读写权限修复（核心） |
-| **当前使用的第三方输入法** | 例：`com.tencent.wetype` | 全面屏键盘优化、键盘布局下沉 |
-| **系统框架** | `system` | 输入法权限放行 |
-| **设备互联** | `com.milink.service` | 跨设备图文内容同步 |
+<div class="hcf-scopes">
+  <div class="hcf-scope is-core">
+    <div class="sc-h"><strong>剪贴板和常用语</strong><code>com.miui.phrase</code></div>
+    <p>剪贴板读写权限修复（核心）</p>
+  </div>
+  <div class="hcf-scope">
+    <div class="sc-h"><strong>当前使用的第三方输入法</strong><code>com.tencent.wetype</code></div>
+    <p>全面屏键盘优化、键盘布局下沉。示例为微信输入法，请勾选你实际使用的那一个</p>
+  </div>
+  <div class="hcf-scope">
+    <div class="sc-h"><strong>系统框架</strong><code>system</code></div>
+    <p>输入法权限放行</p>
+  </div>
+  <div class="hcf-scope">
+    <div class="sc-h"><strong>设备互联</strong><code>com.milink.service</code></div>
+    <p>跨设备图文内容同步</p>
+  </div>
+</div>
 
 ## 第三步：激活功能
 

@@ -1,7 +1,12 @@
-# 免责声明
+---
+title: 免责声明
+---
 
-生效日期：2026 年 09 月 21 日
-最近修订：2026 年 11 月 24 日
+<div class="hcf-ph">
+  <p class="ph-k">协议 · Legal</p>
+  <h1>免责声明</h1>
+  <div class="ph-meta"><span>生效日期 <b>2026-09-21</b></span><span>最近修订 <b>2026-11-24</b></span><span>适用 <b>HyperOS 3.0+</b></span><span>许可 <b>GPL-3.0</b></span></div>
+</div>
 
 ::: danger 重要提示
 系统底层修改存在一定破坏性风险。在安装或启用 HyperClipFix 之前，请务必完整知悉以下免责条款，并对可能发生的最坏情况做好心理与数据准备。

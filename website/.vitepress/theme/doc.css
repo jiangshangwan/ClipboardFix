@@ -1,0 +1,934 @@
+/* ============================================================
+   HyperClipFix 文档子页
+   指南 / 下载 / 更新日志 / 协议 / 社群 / 捐赠 共用一套版式
+   基调与首页一致：纯白底、1px 描边、单强调色、不堆投影
+   ============================================================ */
+
+:root {
+  --hcf-ink: var(--vp-c-text-1);
+  --hcf-soft: var(--vp-c-bg-soft);
+  --hcf-card: var(--vp-c-bg);
+  --hcf-brand: var(--vp-c-brand-1);
+  --hcf-brand-soft: rgba(43, 108, 255, 0.06);
+  --hcf-mono: var(--vp-font-family-mono);
+  --hcf-latin: 'Outfit', 'MiSans', -apple-system, sans-serif;
+}
+
+.dark {
+  --hcf-brand-soft: rgba(96, 148, 255, 0.12);
+}
+
+/* ---------- 页头 ---------- */
+.hcf-ph {
+  position: relative;
+  padding: 4px 0 30px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--hcf-line);
+}
+
+.hcf-ph::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hcf-brand));
+  opacity: 0.55;
+}
+
+.hcf-ph .ph-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--hcf-latin);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hcf-brand);
+  margin: 0 0 14px;
+}
+
+.hcf-ph .ph-k::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.hcf-ph h1 {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 2.45rem !important;
+  line-height: 1.12 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  color: var(--hcf-ink);
+}
+
+.hcf-ph .ph-lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-ph .ph-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hcf-ph .ph-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.hcf-ph .ph-meta > span b {
+  font-weight: 600;
+  color: var(--hcf-ink);
+}
+
+.hcf-ph .ph-meta > span.is-brand {
+  border-color: rgba(43, 108, 255, 0.28);
+  background: var(--hcf-brand-soft);
+  color: var(--hcf-brand);
+}
+
+/* ---------- 章节标题 ---------- */
+.vp-doc h2 {
+  position: relative;
+  margin-top: 54px !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+  font-size: 1.42rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 0.42em;
+  width: 3px;
+  height: 0.92em;
+  border-radius: 2px;
+  background: var(--hcf-brand);
+  opacity: 0.85;
+}
+
+.vp-doc h3 {
+  margin-top: 34px !important;
+  font-size: 1.06rem !important;
+}
+
+/* ---------- 表格：卡片化 ---------- */
+.hcf-tablewrap {
+  margin: 22px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 14px;
+  background: var(--hcf-card);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hcf-tablewrap > .vp-doc table,
+.hcf-tablewrap table,
+.vp-doc .hcf-tablewrap table {
+  display: table;
+  width: 100%;
+  margin: 0 !important;
+  border: none;
+  border-radius: 0;
+  font-size: 0.9rem;
+}
+
+.hcf-tablewrap thead th {
+  background: var(--vp-c-bg-alt);
+  border: none !important;
+  border-bottom: 1px solid var(--hcf-line) !important;
+  padding: 12px 18px !important;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.dark .hcf-tablewrap thead th {
+  color: var(--vp-c-text-3);
+}
+
+.hcf-tablewrap tbody td {
+  border: none !important;
+  padding: 14px 18px !important;
+  line-height: 1.7;
+  vertical-align: top;
+}
+
+.hcf-tablewrap tbody tr + tr td {
+  border-top: 1px solid var(--vp-c-gutter) !important;
+}
+
+.hcf-tablewrap tbody tr:hover td {
+  background: var(--vp-c-bg-alt);
+}
+
+.hcf-tablewrap tbody td:first-child {
+  font-weight: 600;
+  color: var(--hcf-ink);
+  white-space: nowrap;
+}
+
+.hcf-tablewrap th:first-child {
+  white-space: nowrap;
+}
+
+/* 直接写在 md 里的裸表格也兜底 */
+.vp-doc > table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ---------- 提示块 ---------- */
+.vp-doc .custom-block {
+  position: relative;
+  margin: 24px 0;
+  padding: 18px 20px 18px 22px !important;
+  border: 1px solid var(--hcf-line) !important;
+  border-left-width: 3px !important;
+  border-radius: 12px;
+  background: var(--vp-c-bg-alt) !important;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.vp-doc .custom-block .custom-block-title::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  background: currentColor;
+  -webkit-mask: var(--hcf-ico) center / contain no-repeat;
+  mask: var(--hcf-ico) center / contain no-repeat;
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: #e2a03f !important;
+  background: rgba(226, 160, 63, 0.055) !important;
+}
+
+.vp-doc .custom-block.warning .custom-block-title {
+  color: #b4761d;
+  --hcf-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 4.5 3 20h18L12 4.5z'/%3E%3Cpath d='M12 10v4.5M12 17.2v.2'/%3E%3C/svg%3E");
+}
+
+.dark .vp-doc .custom-block.warning .custom-block-title {
+  color: #e6b163;
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: var(--hcf-brand) !important;
+  background: var(--hcf-brand-soft) !important;
+}
+
+.vp-doc .custom-block.tip .custom-block-title {
+  color: var(--hcf-brand);
+  --hcf-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 8v.2M12 11.4v5'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: #d94a4a !important;
+  background: rgba(217, 74, 74, 0.055) !important;
+}
+
+.vp-doc .custom-block.danger .custom-block-title {
+  color: #c93b3b;
+  --hcf-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.5 8.5l7 7M15.5 8.5l-7 7'/%3E%3C/svg%3E");
+}
+
+.dark .vp-doc .custom-block.danger .custom-block-title {
+  color: #f07575;
+}
+
+.vp-doc .custom-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 步骤号（安装页 h2 前的 01/02/03） ---------- */
+.vp-doc h2.is-step::before {
+  display: none;
+}
+
+.h2-step::after {
+  content: attr(data-n);
+}
+
+.h2-step {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-right: 11px;
+  border: 1px solid rgba(43, 108, 255, 0.28);
+  border-radius: 8px;
+  background: var(--hcf-brand-soft);
+  color: var(--hcf-brand);
+  font-family: var(--hcf-latin);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 2px;
+}
+
+/* ---------- 作用域卡 ---------- */
+.hcf-scopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+
+.hcf-scope {
+  padding: 16px 18px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 14px;
+  background: var(--hcf-card);
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.hcf-scope:hover {
+  border-color: rgba(43, 108, 255, 0.32);
+  background: var(--hcf-brand-soft);
+}
+
+.hcf-scope .sc-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hcf-scope .sc-h strong {
+  font-size: 0.94rem;
+  color: var(--hcf-ink);
+}
+
+.hcf-scope .sc-h code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.hcf-scope p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-scope.is-core {
+  border-color: rgba(43, 108, 255, 0.35);
+}
+
+.hcf-scope.is-core .sc-h strong::after {
+  content: '核心';
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--hcf-brand);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: 2px;
+}
+
+/* ---------- FAQ 卡 ---------- */
+.hcf-faq-item {
+  padding: 22px 24px;
+  margin: 14px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 16px;
+  background: var(--hcf-card);
+  transition: border-color 0.24s ease, transform 0.24s ease;
+}
+
+.hcf-faq-item:hover {
+  border-color: rgba(43, 108, 255, 0.28);
+}
+
+.hcf-faq-item > h2 {
+  margin: 0 0 12px !important;
+  font-size: 1.06rem !important;
+  padding-left: 34px !important;
+  scroll-margin-top: 96px;
+}
+
+.hcf-faq-item > h2::before {
+  content: 'Q';
+  left: 0;
+  top: 0.06em;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--hcf-brand-soft);
+  color: var(--hcf-brand) !important;
+  font-family: var(--hcf-latin);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  border: 1px solid rgba(43, 108, 255, 0.22);
+}
+
+.hcf-faq-item > *:last-child {
+  margin-bottom: 0;
+}
+
+.hcf-faq-item ol,
+.hcf-faq-item ul {
+  margin: 10px 0 0;
+}
+
+/* ---------- 社群渠道卡 ---------- */
+.hcf-chans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+
+.hcf-chan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 16px;
+  background: var(--hcf-card);
+  text-decoration: none !important;
+  transition: border-color 0.24s ease, background 0.24s ease;
+}
+
+.hcf-chan:hover {
+  border-color: rgba(43, 108, 255, 0.34);
+  background: var(--hcf-brand-soft);
+}
+
+.hcf-chan .ch-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hcf-chan .ch-top svg {
+  width: 17px;
+  height: 17px;
+  color: var(--hcf-brand);
+}
+
+.hcf-chan .ch-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--hcf-ink);
+}
+
+.hcf-chan .ch-what {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-chan .ch-link {
+  margin-top: auto;
+  font-family: var(--hcf-mono);
+  font-size: 0.76rem;
+  color: var(--hcf-brand);
+}
+
+/* ---------- 更新日志版本卡 ---------- */
+[data-doc='changelog'] .vp-doc h2 {
+  margin-top: 10px !important;
+  font-family: var(--hcf-mono);
+  font-size: 1.16rem !important;
+  letter-spacing: -0.01em;
+}
+
+[data-doc='changelog'] .vp-doc h2::before {
+  display: none;
+}
+
+.hcf-ver {
+  position: relative;
+  padding: 24px 26px 20px;
+  margin: 16px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 16px;
+  background: var(--hcf-card);
+}
+
+.hcf-ver:first-of-type {
+  border-color: rgba(43, 108, 255, 0.28);
+}
+
+.hcf-ver > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  scroll-margin-top: 96px;
+}
+
+.hcf-ver > *:last-child {
+  margin-bottom: 0;
+}
+
+.hcf-ver > ul {
+  margin: 8px 0 0;
+}
+
+/* 版本小节标签 */
+.vp-doc .cl-sec {
+  display: inline-flex;
+  align-items: center;
+  margin: 20px 0 10px;
+  padding: 3px 9px;
+  border: 1px solid rgba(43, 108, 255, 0.24);
+  border-radius: 6px;
+  background: var(--hcf-brand-soft);
+  font-family: var(--hcf-latin);
+  font-size: 0.7rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--hcf-brand) !important;
+}
+
+/* ---------- 版本卡（下载页） ---------- */
+[data-doc='download'] .hcf-dl {
+  margin: 18px 0 22px;
+}
+
+.hcf-vcard {
+  position: relative;
+  padding: 26px 28px 24px;
+  margin: 16px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 18px;
+  background: var(--hcf-card);
+}
+
+.hcf-vcard:first-of-type {
+  border-color: rgba(43, 108, 255, 0.3);
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--hcf-brand-soft), transparent 62%),
+    var(--hcf-card);
+}
+
+.hcf-vcard > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-family: var(--hcf-mono);
+  font-size: 1.14rem !important;
+  letter-spacing: -0.01em;
+}
+
+.hcf-vcard > p {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-vcard .cl-sec {
+  margin-top: 18px;
+}
+
+.hcf-vcard > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 协议页 ---------- */
+[data-doc^='legal'] .vp-doc p,
+[data-doc^='legal'] .vp-doc li {
+  font-size: 0.93rem;
+  line-height: 1.95;
+}
+
+[data-doc^='legal'] .vp-doc h2 {
+  font-size: 1.22rem !important;
+  margin-top: 44px !important;
+}
+
+[data-doc^='legal'] .vp-doc > ol,
+[data-doc^='legal'] .vp-doc > ul {
+  padding-left: 1.35em;
+}
+
+/* 协议页条目编号弱化，读起来更像条文 */
+[data-doc^='legal'] .vp-doc li::marker {
+  color: var(--vp-c-text-3);
+  font-family: var(--hcf-mono);
+  font-size: 0.82em;
+}
+
+/* ---------- 捐赠 ---------- */
+.hcf-donate {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  margin: 22px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 18px;
+  background: var(--vp-c-bg-alt);
+}
+
+.hcf-donate img {
+  width: 100%;
+  max-width: 190px;
+  margin: 0 !important;
+  border: 1px solid var(--hcf-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hcf-donate .dn-h {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hcf-ink);
+}
+
+.hcf-donate p {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-donate p:last-child {
+  margin-bottom: 0;
+}
+
+.hcf-donate .dn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.hcf-donate .dn-tags span {
+  padding: 3px 9px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 999px;
+  background: var(--p-c-bg, var(--vp-c-bg));
+  font-size: 0.72rem;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- 右侧目录 ---------- */
+.VPDocAsideOutline .outline-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.VPDocAsideOutline .outline-link::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--hcf-brand);
+  transform: translateY(-50%);
+  transition: height 0.22s ease;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--hcf-brand) !important;
+  font-weight: 600;
+}
+
+.VPDocAsideOutline .outline-link.active::before {
+  height: 14px;
+}
+
+/* 目录整体限制高度并可滚动，条目多时不顶出屏幕 */
+.VPDocAsideOutline .content {
+  max-height: calc(100vh - 190px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ---------- 上一篇 / 下一篇 ---------- */
+.VPDocFooter .pager-link {
+  border: 1px solid var(--hcf-line) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: rgba(43, 108, 255, 0.32) !important;
+  background: var(--hcf-brand-soft);
+}
+
+/* ---------- 代码块复制按钮 ---------- */
+.vp-doc div[class*='language-'] > button.copy {
+  border-radius: 8px;
+  border: 1px solid var(--hcf-line);
+  background-color: var(--vp-c-bg-alt);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .hcf-ph h1 {
+    font-size: 2rem !important;
+  }
+
+  .hcf-steps {
+    margin-top: 20px;
+  }
+
+  .vp-doc h2::before {
+    left: -12px;
+  }
+
+  [data-doc='changelog'] .vp-doc::before,
+  [data-doc='changelog'] .vp-doc h2::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hcf-ph {
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+  }
+
+  .hcf-ph h1 {
+    font-size: 1.72rem !important;
+  }
+
+  .hcf-ph .ph-lead {
+    font-size: 0.92rem;
+  }
+
+  .hcf-scopes,
+  .hcf-chans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hcf-scope .sc-h {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .hcf-step {
+    padding-left: 0;
+    padding-top: 46px;
+  }
+
+  .hcf-step::before {
+    top: 0;
+  }
+
+  .hcf-step::after {
+    display: none;
+  }
+
+  .hcf-donate {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .hcf-donate img {
+    max-width: 150px;
+  }
+
+  .hcf-faq-item {
+    padding: 18px;
+  }
+
+  .hcf-tablewrap thead th,
+  .hcf-tablewrap tbody td {
+    padding: 11px 13px !important;
+  }
+
+  .hcf-tablewrap table {
+    min-width: 460px;
+  }
+}
+
+/* ---------- 跳转卡（社群 → 捐赠页） ---------- */
+.hcf-jump {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  border: 1px solid var(--hcf-line);
+  border-radius: 14px;
+  background: var(--vp-c-bg-alt);
+  text-decoration: none !important;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.hcf-jump:hover {
+  border-color: rgba(43, 108, 255, 0.34);
+  background: var(--hcf-brand-soft);
+}
+
+.hcf-jump .jp-h {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--hcf-ink);
+}
+
+.hcf-jump .jp-d {
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+}
+
+.hcf-jump .jp-a {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--hcf-brand);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .hcf-jump {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hcf-jump .jp-a {
+    margin-left: 0;
+  }
+}
+
+/* ---------- 团队卡 ---------- */
+.vp-doc .team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+
+.vp-doc .team-member {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 16px;
+  background: var(--hcf-card);
+  text-decoration: none !important;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.vp-doc a.team-member:hover {
+  border-color: rgba(43, 108, 255, 0.34);
+  background: var(--hcf-brand-soft);
+}
+
+.vp-doc .team-member img {
+  width: 46px;
+  height: 46px;
+  margin: 0 !important;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.vp-doc .team-member .team-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.4;
+}
+
+.vp-doc .team-member .team-meta strong {
+  font-size: 0.92rem;
+  color: var(--hcf-ink);
+}
+
+.vp-doc .team-member .team-meta span {
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .vp-doc .team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 更新日志日期靠右 ---------- */
+.hcf-ver {
+  position: relative;
+}
+
+.hcf-ver > p.is-ver-date {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  font-size: 0.72rem;
+  color: var(--vp-c-text-3);
+}
+
+@media (max-width: 640px) {
+  .hcf-ver > p.is-ver-date {
+    position: static;
+    display: inline-block;
+    margin: 0 0 6px;
+  }
+}

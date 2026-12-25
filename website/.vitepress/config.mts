@@ -72,7 +72,7 @@ export default defineConfig({
         ]
       },
       { text: '社群', link: '/community' },
-      { text: '捐赠', link: '/community#支持项目' }
+      { text: '捐赠', link: '/donate' }
     ],
 
     sidebar: {

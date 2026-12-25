@@ -1,4 +1,13 @@
-# 功能清单
+---
+title: 功能清单
+---
+
+<div class="hcf-ph">
+  <p class="ph-k">指南 · Guide</p>
+  <h1>功能清单</h1>
+  <p class="ph-lead">模块全部开关的逐项说明，标了「核心」的关掉之后，后面的功能会一起失效。</p>
+  <div class="ph-meta"><span>三大分组</span><span>共 <b>20+</b> 个开关</span><span>v2.0.15 口径</span></div>
+</div>
 
 模块功能分三大块：**剪贴板和常用语**、**超级小爱输入法**、**软件设置**。
 
