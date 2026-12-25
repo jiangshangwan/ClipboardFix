@@ -10,35 +10,38 @@ title: 下载
 
 ## 当前版本
 
-### v2.0.15 <span class="hcf-badge ok">最新正式版</span>
+### v2.1.0 <span class="hcf-badge ok">最新正式版</span>
 
-发布于 2026-12-18 · 适配 HyperOS 4.0.100 与剪贴板和常用语 V5.8.1
+发布于 2026-12-26
 
 <div class="hcf-dl">
-  <a class="primary" href="https://github.com/jiangshangwan/ClipboardFix/releases/latest">下载 v2.0.15</a>
+  <a class="primary" href="https://github.com/jiangshangwan/ClipboardFix/releases/latest">下载 v2.1.0</a>
   <a class="ghost" href="https://github.com/jiangshangwan/ClipboardFix/releases">全部历史版本</a>
 </div>
 
-<p class="cl-sec">适配</p>
+<p class="cl-sec">新增</p>
 
-- HyperOS 4.0.100、剪贴板和常用语 V5.8.1
+- 滑动选词：长按剪贴板内的内容进入选词界面，支持滑动选词、点选选词
+- 超级小爱输入法全局圆角外观，可在 功能 → 超级小爱输入法 开启
+- 超级小爱能力解锁，可在 功能 → 超级小爱输入法 开启
+- 常用语输入码，仅支持超级小爱输入法和微信输入法
+- 开屏动画
+- 新增官方网站，可在 关于 → 官方网站 进入
 
 <p class="cl-sec">修复</p>
 
-- HyperOS 3 下无法开启全面屏键盘优化的错误
-- 讯飞输入法键帽被裁剪
-- 开启手势提示线后百度输入法异常抬高
+- 已置顶的内容在点击上屏后被取消置顶
+- Gboard 输入法键盘与功能区空白过大
 
 <p class="cl-sec">优化</p>
 
-- 部分界面动效
-- 剪贴板和常用语版本号检测逻辑，改为动态分级提醒
+- Toast 提示效果
 
-更早版本的完整记录见[更新日志](changelog.html)。
+### v2.0.15
 
-### v2.1.0 <span class="hcf-badge warn">内测中</span>
+2026-12-18 · 适配 HyperOS 4.0.100、剪贴板和常用语 V5.8.1。修复 HyperOS 3 下无法开启全面屏键盘优化、讯飞输入法键帽被裁剪、开启手势提示线后百度输入法异常抬高，优化部分界面动效与剪贴板和常用语版本号检测逻辑。
 
-内测版本不对外提供安装包，更新内容在正式发布时一并公布。
+上一版本的完整条目见[更新日志](changelog.html)。
 
 ## 下载说明
 
@@ -46,7 +49,7 @@ GitHub 直链在国内经常下载很慢甚至中断。建议：
 
 - 优先使用你常用的 GitHub 加速代理，把 Releases 页面地址贴进去
 - 模块内置断点续传，网络抖动后可以接着下，不必重头开始
-- 安装包约 5.7 MB，正常网络下几秒即可完成
+- 安装包约 5.8 MB，正常网络下几秒即可完成
 
 <!-- TODO(运营): 补充国内镜像渠道后删除本注释
      建议渠道：蓝奏云 / 123 云盘 / 自有对象存储（Cloudflare R2）
