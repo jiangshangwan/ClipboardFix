@@ -24,49 +24,49 @@ hero:
 <div class="hcf-grid">
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h4"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 4.6H7.4A2.4 2.4 0 0 0 5 7v11.2a2.4 2.4 0 0 0 2.4 2.4h9.2a2.4 2.4 0 0 0 2.4-2.4V7a2.4 2.4 0 0 0-2.4-2.4h-1.8" fill="currentColor" fill-opacity=".12"/><rect x="9.2" y="2.6" width="5.6" height="3.9" rx="1.7" fill="currentColor" fill-opacity=".14"/><path d="M8.9 13l2.1 2.1 4.2-4.4" stroke-width="2"/></svg>
 <h3>剪贴板权限解锁</h3>
 <p>解除系统对第三方输入法的白名单校验，微信、搜狗、讯飞、百度等输入法恢复复制、粘贴与图文同步。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="3.2"/><circle cx="15" cy="12" r="3.2"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2.1-2.8-4.1-4.2-6.2-4.2a4.2 4.2 0 0 0 0 8.4c2.1 0 4.1-1.4 6.2-4.2Zm0 0c2.1 2.8 4.1 4.2 6.2 4.2a4.2 4.2 0 0 0 0-8.4c-2.1 0-4.1 1.4-6.2 4.2Z" stroke-width="1.9"/></svg>
 <h3>解除双重限制</h3>
 <p>官方限制最多存 20 条、只留 72 小时。开启后条目数量不再封顶，历史记录也不会被时间清空。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6.5 11h1M10 11h1M13.5 11h1M17 11h1M8 14.5h8"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="3.2" fill="currentColor" fill-opacity=".12"/><path d="M6.2 10.2h.01M9.1 10.2h.01M12 10.2h.01M14.9 10.2h.01M17.8 10.2h.01M6.2 13.6h.01M9.1 13.6h.01M12 13.6h.01M14.9 13.6h.01M17.8 13.6h.01" stroke-width="2.4"/><path d="M7.4 16.3h9.2"/></svg>
 <h3>全面屏键盘优化</h3>
 <p>让第三方输入法接入系统键盘功能区，底栏不再是一块和系统风格割裂的自绘区域。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="11" rx="2"/><rect x="10" y="10" width="11" height="11" rx="2"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.2v4.4"/><path d="M9.6 11.1a2 2 0 0 1-1.1 1.8l-1.5.8a1.6 1.6 0 0 0-.8 1.4v.5a.9.9 0 0 0 .9.9h9.8a.9.9 0 0 0 .9-.9v-.5a1.6 1.6 0 0 0-.8-1.4l-1.5-.8a2 2 0 0 1-1.1-1.8V7.4a.9.9 0 0 1 .9-.9 1.9 1.9 0 0 0 0-3.8H8.7a1.9 1.9 0 0 0 0 3.8.9.9 0 0 1 .9.9z" fill="currentColor" fill-opacity=".12"/></svg>
 <h3>置顶与分组</h3>
 <p>面板右滑即可置顶常用内容，双击「剪贴板」标签按应用分组，并记住每个分组的展开状态。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h9M4 18h5"/><path d="M16 14.5l3.5 3.5-3.5 3.5"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4.4v15.2M3.4 4.4h3.6M3.4 19.6h3.6"/><rect x="9.8" y="9.8" width="9.8" height="4.6" rx="1.7" fill="currentColor" fill-opacity=".2"/><path d="M12 6.6h6.6M12 17.4h4.4"/></svg>
 <h3>长按拆字选词</h3>
 <p>长按剪贴板条目进入选词界面，逐字点选或滑动提取，只把需要的那几个字送上屏。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L6 13h5l-1 8.5L17 11h-5l1-8.5z"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 7.6v8.8a2.4 2.4 0 1 0 2.4-2.4H6.4A2.4 2.4 0 1 0 8.8 16.4V7.6A2.4 2.4 0 1 0 6.4 10h11.2a2.4 2.4 0 1 0-2.4-2.4Z"/></svg>
 <h3>常用语短码</h3>
 <p>给常用语设定短码，在候选栏输入即可直达整段长句，不用每次翻面板复制粘贴。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16.5l8 4 8-4"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="3.9" width="16.4" height="6.6" rx="2.6" fill="currentColor" fill-opacity=".16"/><rect x="3.8" y="13.5" width="16.4" height="6.6" rx="2.6"/></svg>
 <h3>面板观感统一</h3>
 <p>剪贴板面板与键盘功能区统一色调，可进一步开启柔光玻璃材质，接入系统级高级材质效果。</p>
 </div>
 
 <div class="hcf-card">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.3L17 9l-4.3 1.7L11 15l-1.7-4.3L5 9l4.3-1.7L11 3z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14z"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.9 3.4 12.6 7.6l4.2 1.7-4.2 1.7-1.7 4.2-1.7-4.2-4.2-1.7 4.2-1.7z" fill="currentColor" fill-opacity=".16"/><path d="M17.9 14.6l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
 <h3>超级小爱解锁</h3>
 <p>解除 AI 表达拦截、语音转写审查与机型限制，让键盘侧 AI 能力在更多环境可用。</p>
 </div>
