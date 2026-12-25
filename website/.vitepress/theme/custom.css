@@ -995,32 +995,8 @@ body {
   background: linear-gradient(90deg, #8fb4ec, #6e9bff);
 }
 
-/* Hero 顶部标签 */
-.VPHomeHero .main::before {
-  content: 'HyperOS 3 / 4 · LSPosed 模块 · GPL-3.0 开源';
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  margin-bottom: 16px;
-  padding: 4px 12px;
-  border: 1px solid var(--hcf-line);
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-}
-@media (max-width: 959px) {
-  .VPHomeHero .main::before {
-    margin-bottom: 12px;
-    font-size: 11px;
-  }
-}
-
 /* ============================================================
-   视觉 V3：让改动一眼可见
+   视觉 V4：动效 + 配色
    ============================================================ */
 
 /* 主按钮：品牌渐变 */
@@ -1042,14 +1018,21 @@ body {
   box-shadow: 0 10px 28px rgba(110, 155, 255, 0.22);
 }
 
-/* hero 给玻璃底座留出下沿空间 */
+/* hero 上下留白（桌面） */
+@media (min-width: 960px) {
+  .VPHome .VPHomeHero {
+    padding-top: 56px;
+  }
+}
+
+/* hero 给下沿留出空间 */
 @media (min-width: 960px) {
   .VPHome .VPHomeHero {
     padding-bottom: 76px;
   }
 }
 
-/* logo 玻璃底座（不吃布局，只在背后铺一层玻璃） */
+/* logo 背后柔光：只发光，不加板 */
 .VPHomeHero .image-container {
   position: relative;
   isolation: isolate;
@@ -1057,22 +1040,29 @@ body {
 .VPHomeHero .image-container::before {
   content: '';
   position: absolute;
-  inset: -24px;
-  border-radius: 40px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(238, 246, 255, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 26px 60px rgba(43, 108, 255, 0.15), inset 0 1px 0 #fff;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(110, 155, 235, 0.42), rgba(110, 155, 235, 0.16) 58%, transparent 76%);
+  filter: blur(6px);
   z-index: -1;
+  animation: hcf-breathe 9s ease-in-out infinite;
 }
 .dark .VPHomeHero .image-container::before {
-  background: linear-gradient(160deg, rgba(122, 166, 255, 0.16), rgba(122, 166, 255, 0.03));
-  border-color: rgba(140, 178, 255, 0.16);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: radial-gradient(closest-side, rgba(122, 166, 255, 0.34), rgba(122, 166, 255, 0.13) 58%, transparent 76%);
+}
+@keyframes hcf-breathe {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
 }
 @media (max-width: 959px) {
   .VPHomeHero .image-container::before {
-    inset: -16px;
-    border-radius: 32px;
+    inset: -22%;
   }
 }
 
@@ -1148,5 +1138,183 @@ body {
   .hcf-card,
   .VPHomeHero .actions .VPButton.brand {
     transition: none;
+  }
+}
+
+/* ============================================================
+   V4：入场动效、logo 浮动、图标悬停修正、配色收敛
+   ============================================================ */
+
+/* 1. 首屏依次入场 */
+@keyframes hcf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.VPHomeHero .main .name,
+.VPHomeHero .main .text,
+.VPHomeHero .main .tagline,
+.VPHomeHero .main .actions,
+.VPHomeHero .image {
+  animation: hcf-rise 0.66s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.VPHomeHero .main .name {
+  animation-delay: 0.02s;
+}
+.VPHomeHero .main .text {
+  animation-delay: 0.09s;
+}
+.VPHomeHero .main .tagline {
+  animation-delay: 0.15s;
+}
+.VPHomeHero .main .actions {
+  animation-delay: 0.21s;
+}
+.VPHomeHero .image {
+  animation-duration: 0.9s;
+  animation-delay: 0.06s;
+}
+
+/* 1.5 品牌名渐变缓慢流动 */
+.VPHomeHero .name {
+  background-size: 220% 100%;
+  animation: hcf-rise 0.66s cubic-bezier(0.2, 0.7, 0.3, 1) both, hcf-sheen 10s ease-in-out infinite;
+}
+@keyframes hcf-sheen {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 2. logo 缓慢浮动 */
+@keyframes hcf-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.VPHomeHero .image-container {
+  animation: hcf-float 7.5s ease-in-out infinite;
+}
+
+/* 3. 卡片图标：悬停一定看得清（放在最后，压住前面所有同名规则） */
+.hcf-card svg {
+  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.hcf-card:hover svg {
+  background: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1) !important;
+  color: #ffffff !important;
+  transform: scale(1.07);
+}
+.dark .hcf-card:hover svg {
+  background: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1) !important;
+  color: #0b0f16 !important;
+}
+
+/* 4. 区块标题短线：随入场展开 */
+.hcf-section > h2::after {
+  width: 0;
+  transition: width 0.62s cubic-bezier(0.2, 0.7, 0.3, 1) 0.12s;
+}
+.hcf-section > h2.is-in::after {
+  width: 44px;
+}
+.hcf-section > h2:not(.hcf-reveal)::after {
+  width: 44px;
+}
+
+/* 首页区块标题隐藏 permalink 锚点（只在文档页需要） */
+.hcf-section .header-anchor {
+  display: none;
+}
+
+/* 5. 导航项悬停下划线 */
+.VPNavBarMenuLink {
+  position: relative;
+}
+.VPNavBarMenuLink::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-brand-1);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.VPNavBarMenuLink:hover::after {
+  transform: scaleX(1);
+}
+.VPNavBarMenuLink.active::after {
+  display: none;
+}
+
+/* 6. 配色收敛：品牌色贴近 logo 蓝，深色底偏靛 */
+:root {
+  --vp-c-brand-1: #2f63e0;
+  --vp-c-brand-2: #2a58c9;
+  --vp-c-brand-3: #244cb0;
+  --vp-c-brand-soft: rgba(47, 99, 224, 0.12);
+}
+.dark {
+  --vp-c-brand-1: #7ba4f7;
+  --vp-c-brand-2: #6b96ef;
+  --vp-c-brand-3: #5b86e0;
+  --vp-c-brand-soft: rgba(123, 164, 247, 0.16);
+}
+.dark {
+  --vp-c-bg: #15171f;
+  --vp-c-bg-alt: #11131a;
+  --vp-c-bg-soft: #1b1e28;
+  --vp-c-bg-elv: #1f2330;
+  --vp-c-gutter: #0f1117;
+  --hcf-line: #262a36;
+}
+
+/* hero 渐变与主要内容区做一个色温过渡 */
+.VPHomeHero {
+  background: linear-gradient(176deg, #eaf2ff 0%, #f4f8ff 44%, #ffffff 96%);
+}
+.dark .VPHomeHero {
+  background: linear-gradient(176deg, #0c1122 0%, #141a2a 42%, var(--vp-c-bg) 94%);
+}
+
+/* 实机界面底带跟着换色 */
+.hcf-section--band::before {
+  background: #f4f7fc;
+}
+.dark .hcf-section--band::before {
+  background: #10131b;
+  border-color: #232735;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHomeHero .main .name,
+  .VPHomeHero .main .text,
+  .VPHomeHero .main .tagline,
+  .VPHomeHero .main .actions,
+  .VPHomeHero .image,
+  .VPHomeHero .image-container,
+  .VPHomeHero .image-container::before {
+    animation: none !important;
+  }
+  .hcf-section > h2::after {
+    width: 44px !important;
+    transition: none !important;
   }
 }
