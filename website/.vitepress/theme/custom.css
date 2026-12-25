@@ -1318,3 +1318,25 @@ body {
     transition: none !important;
   }
 }
+
+/* 图标体系：品牌色线条 + 淡色填充（双色），悬停反色 */
+.hcf-card svg {
+  color: var(--vp-c-brand-1);
+  stroke-width: 1.7;
+  border-color: transparent;
+  background: var(--vp-c-brand-soft);
+}
+.dark .hcf-card svg {
+  background: rgba(123, 164, 247, 0.12);
+  border-color: rgba(123, 164, 247, 0.16);
+}
+.hcf-card:hover svg {
+  background: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1) !important;
+  color: #ffffff !important;
+}
+.dark .hcf-card:hover svg {
+  background: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1) !important;
+  color: #0d1119 !important;
+}
