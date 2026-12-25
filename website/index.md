@@ -19,13 +19,6 @@ hero:
 
 <div class="hcf-section hcf-first">
 
-<div class="hcf-stats">
-  <div class="hcf-stat"><b data-count="13">13</b><span>项可开关功能</span></div>
-  <div class="hcf-stat"><b data-count="9">9</b><span>款输入法已实测</span></div>
-  <div class="hcf-stat"><b data-count="4">4</b><span>个必需作用域</span></div>
-  <div class="hcf-stat"><b data-count="0">0</b><span>元，永久免费</span></div>
-</div>
-
 ## 八个能力，一处解决
 
 <div class="hcf-grid">
@@ -81,7 +74,7 @@ hero:
 </div>
 </div>
 
-<div class="hcf-section">
+<div class="hcf-section hcf-section--band">
 
 <span class="hcf-eyebrow">Interface</span>
 
