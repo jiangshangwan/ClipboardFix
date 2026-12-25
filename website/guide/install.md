@@ -5,7 +5,7 @@ title: 安装与激活
 <div class="hcf-ph">
   <p class="ph-k">指南 · Guide</p>
   <h1>安装与激活</h1>
-  <p class="ph-lead">装包、勾作用域、重启生效。四个作用域缺一个，剪贴板权限就放不出去。</p>
+  <p class="ph-lead">安装后请按推荐进行构建，漏勾可能会导致功能异常。</p>
 </div>
 
 ## 环境要求
@@ -35,8 +35,8 @@ title: 安装与激活
     <p>剪贴板读写权限修复（核心）</p>
   </div>
   <div class="hcf-scope">
-    <div class="sc-h"><strong>当前使用的第三方输入法</strong><code>com.tencent.wetype</code></div>
-    <p>全面屏键盘优化、键盘布局下沉。示例为微信输入法，请勾选你实际使用的那一个</p>
+    <div class="sc-h"><strong>当前使用的第三方输入法</strong></div>
+    <p>全面屏键盘优化、键盘布局下沉，勾选你实际使用的那一个</p>
   </div>
   <div class="hcf-scope">
     <div class="sc-h"><strong>系统框架</strong><code>system</code></div>
