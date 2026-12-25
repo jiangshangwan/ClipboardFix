@@ -13,9 +13,26 @@ HyperClipFix 只通过 GitHub Releases 发布，安装包同时是模块本体�
   <a class="ghost" href="https://github.com/jiangshangwan/ClipboardFix/releases">全部历史版本</a>
 </div>
 
+<p class="cl-sec">适配</p>
+
+- HyperOS 4.0.100、剪贴板和常用语 V5.8.1
+
+<p class="cl-sec">修复</p>
+
+- HyperOS 3 下无法开启全面屏键盘优化的错误
+- 讯飞输入法键帽被裁剪
+- 开启手势提示线后百度输入法异常抬高
+
+<p class="cl-sec">优化</p>
+
+- 部分界面动效
+- 剪贴板和常用语版本号检测逻辑，改为动态分级提醒
+
+更早版本的完整记录见[更新日志](changelog.html)。
+
 ### v2.1.0 <span class="hcf-badge warn">内测中</span>
 
-新增滑动选词、常用语输入码、超级小爱能力解锁与全局圆角外观、开屏动画。目前处于内部测试阶段，尚未公开发布。
+内测版本不对外提供安装包，更新内容在正式发布时一并公布。
 
 ## 下载说明
 
