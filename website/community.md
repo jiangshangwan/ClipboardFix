@@ -47,12 +47,12 @@
     <img src="/team-sutang.webp" alt="酥糖" loading="lazy" />
     <div class="team-meta">
       <strong>酥糖</strong>
-      <span>运营</span>
+      <span>网站设计、运营</span>
     </div>
   </div>
 </div>
 
-项目只有两个人：一个写代码，一个管发布、文案和这里这个站点。反馈提给谁都行，最后都会到开发者手上。
+项目只有两个人：一个写代码，一个管发布、文案和这个站点。Bug 反馈请提交至 @江上晚，或通过 GitHub 提交；需求建议请提交至 @酥糖。
 
 ## 支持项目
 
