@@ -178,7 +178,7 @@ section{padding:130px 56px;max-width:1320px;margin:0 auto;position:relative;z-in
 .f-c .shine{position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(105deg,transparent,var(--shimmer),transparent);transition:left .6s ease;pointer-events:none}
 .f-c:hover .shine{left:100%}
 .f-c .n{font-family:'Orbitron',sans-serif;font-size:56px;font-weight:900;position:absolute;top:22px;right:28px;background:linear-gradient(180deg,var(--f-num),transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.f-c .ic{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--badge-blue-bg),var(--badge-purple-bg));border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;margin-bottom:26px;font-size:26px}
+.f-c .ic{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--badge-blue-bg),var(--badge-purple-bg));border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;margin-bottom:26px}.f-c .ic img{width:34px;height:34px;display:block}
 .f-c h3{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--text)}
 .f-c p{font-size:13px;color:var(--text-muted);line-height:2.1}
 .f-c .tag{display:inline-block;margin-top:22px;padding:5px 16px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
@@ -385,20 +385,10 @@ footer{display:block;padding:0 56px 40px}
 .grp-header,.grp-chip,.grp-tab span{display:inline-flex;align-items:center;gap:5px}
 .grp-tab span{display:inline-flex}
 .grp-badge,.qc-badge,.inf-foot .badge,.inf-foot .badge2{display:inline-flex;align-items:center;gap:5px}
-/* 浅色模式：首屏标题渐变改深，底色加一层冷调光晕 */
-[data-theme="light"]{
-  --hero-title-grad:linear-gradient(90deg,#16265C 0%,#2748B8 38%,#3B5BD9 68%,#6B4ED6 100%);
-  --hero-sub-grad:linear-gradient(90deg,#0C6C7C 0%,#0E7490 48%,#0F766E 100%);
-  --hero-sub-accent-grad:linear-gradient(90deg,#9A5B00 0%,#B45309 48%,#C2410C 100%);
-}
-[data-theme="light"] .hero{
-  background:
-    radial-gradient(52% 46% at 78% 26%,rgba(74,138,255,.10),transparent 72%),
-    radial-gradient(46% 42% at 6% 82%,rgba(168,140,255,.09),transparent 74%);
-}
+/* 浅色首屏：完全回到模板原始取值（淡紫蓝标题 / 青绿副标题 / 橙红强调 / 中性浅灰底） */
 
-/* 浅色底从死灰改冷白，和蓝色主色成一套 */
-[data-theme="light"]{--bg:#F5F7FB;--nav-bg:rgba(245,247,251,.86);--nav-bg-scrolled:rgba(245,247,251,.96)}
+/* 浅色底沿用模板中性浅灰 */
+[data-theme="light"]{--bg:#F2F2F2;--nav-bg:rgba(242,242,242,.86);--nav-bg-scrolled:rgba(242,242,242,.96)}
 
 /* 移动端细节：计数器标签不竖排、标题不出现单字换行 */
 @media(max-width:700px){
@@ -428,12 +418,7 @@ footer{display:block;padding:0 56px 40px}
   85%,100%{color:var(--sw-base);background:transparent;border-color:transparent;box-shadow:none;transform:scale(1)}
 }
 
-/* 浅色首屏：改成一支品牌蓝打底，别再青+棕各说各话 */
-[data-theme="light"]{
-  --hero-title-grad:linear-gradient(90deg,#132A6B 0%,#2450C8 42%,#3358DA 72%,#4C46C8 100%);
-  --hero-sub-grad:linear-gradient(90deg,#16233C 0%,#1E3358 60%,#25406E 100%);
-  --hero-sub-accent-grad:linear-gradient(90deg,#2F63E0 0%,#4A5AE0 55%,#6A45D8 100%);
-}
+/* 浅色首屏沿用模板原始渐变（淡紫蓝标题 / 青绿副标题 / 橙红强调） */
 
 /* 移动端：演示卡不再死守 5:4，按内容撑高，避免被裁 */
 @media(max-width:760px){
@@ -571,12 +556,12 @@ footer{display:block;padding:0 56px 40px}
   <h2 class="sec-h rv">核心<span class="g">功能</span></h2>
   <p class="sec-d rv">HyperClipFix 通过 Xposed Hook 深入系统底层，为第三方输入法和用户带来完整、流畅的剪贴板体验。</p>
   <div class="f-grid">
-    <div class="f-c"><div class="shine"></div><div class="n">01</div><div class="ic"><svg class="ei"><use href="#i-clip"/></svg></div><h3>剪贴板访问修复</h3><p>解除 HyperOS 对第三方输入法访问系统剪贴板的限制，让 Gboard、搜狗等输入法恢复完整的粘贴功能。</p><div class="tag b">Clipboard Access</div></div>
-    <div class="f-c"><div class="shine"></div><div class="n">02</div><div class="ic"><svg class="ei"><use href="#i-keyboard"/></svg></div><h3>全面屏键盘优化</h3><p>修复第三方输入法在全面屏模式下无法使用系统键盘优化的限制，让输入体验更加流畅自然。</p><div class="tag b">Fullscreen Keyboard</div></div>
-    <div class="f-c"><div class="shine"></div><div class="n">03</div><div class="ic"><svg class="ei"><use href="#i-unlock"/></svg></div><h3>解锁数量限制</h3><p>解除系统剪贴板 20 条上限限制，保存更多历史记录，随时回溯复制过的内容。</p><div class="tag g">Unlimited History</div></div>
-    <div class="f-c"><div class="shine"></div><div class="n">04</div><div class="ic"><svg class="ei"><use href="#i-clock"/></svg></div><h3>解锁时间限制</h3><p>解除 72 小时保存时间限制，剪贴板内容长期保留，不再自动过期。</p><div class="tag g">No Expiration</div></div>
-    <div class="f-c"><div class="shine"></div><div class="n">05</div><div class="ic"><svg class="ei"><use href="#i-glass"/></svg></div><h3>柔光玻璃背景</h3><p>为剪贴板界面提供精美的柔光玻璃材质效果，视觉体验焕然一新。</p><div class="tag p">Glass Morphism</div></div>
-    <div class="f-c"><div class="shine"></div><div class="n">06</div><div class="ic"><svg class="ei"><use href="#i-wrench"/></svg></div><h3>快捷短码 & 更多</h3><p>输入短码自动替换为常用语，支持自定义短码库。还有格式清理、智能识别等工具。</p><div class="tag p">Quick Snippet</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">01</div><div class="ic"><img src="icons/clip.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>剪贴板访问修复</h3><p>解除 HyperOS 对第三方输入法访问系统剪贴板的限制，让 Gboard、搜狗等输入法恢复完整的粘贴功能。</p><div class="tag b">Clipboard Access</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">02</div><div class="ic"><img src="icons/keyboard.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>全面屏键盘优化</h3><p>修复第三方输入法在全面屏模式下无法使用系统键盘优化的限制，让输入体验更加流畅自然。</p><div class="tag b">Fullscreen Keyboard</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">03</div><div class="ic"><img src="icons/unlock.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>解锁数量限制</h3><p>解除系统剪贴板 20 条上限限制，保存更多历史记录，随时回溯复制过的内容。</p><div class="tag g">Unlimited History</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">04</div><div class="ic"><img src="icons/alarm.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>解锁时间限制</h3><p>解除 72 小时保存时间限制，剪贴板内容长期保留，不再自动过期。</p><div class="tag g">No Expiration</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">05</div><div class="ic"><img src="icons/palette.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>柔光玻璃背景</h3><p>为剪贴板界面提供精美的柔光玻璃材质效果，视觉体验焕然一新。</p><div class="tag p">Glass Morphism</div></div>
+    <div class="f-c"><div class="shine"></div><div class="n">06</div><div class="ic"><img src="icons/wrench.png" alt="" width="34" height="34" loading="lazy" decoding="async"></div><h3>快捷短码 & 更多</h3><p>输入短码自动替换为常用语，支持自定义短码库。还有格式清理、智能识别等工具。</p><div class="tag p">Quick Snippet</div></div>
   </div>
 </section>
 <div class="divider"></div>
