@@ -1246,3 +1246,10 @@ html:not(.dark) .hcf-section--light .hcf-card:hover {
   border: 1px solid var(--hcf-line) !important;
   color: var(--vp-c-text-2) !important;
 }
+
+/* 浅色模式下 03 与 04 的底色对齐，避免出现接缝 */
+html:not(.dark) .hcf-section--cta {
+  background:
+    radial-gradient(46% 60% at 50% 118%, rgba(58, 118, 255, 0.40), transparent 72%),
+    linear-gradient(172deg, #080b12 0%, #0a1224 52%, #0c1830 100%) !important;
+}
