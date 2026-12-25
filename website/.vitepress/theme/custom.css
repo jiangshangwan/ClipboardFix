@@ -756,3 +756,10 @@ a.team-member:hover {
     gap: 10px;
   }
 }
+
+/* ---------- 页脚警示 ---------- */
+.VPFooter .footer-notice {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--vp-c-text-2);
+}
