@@ -125,7 +125,7 @@ export default defineConfig({
 
     footer: {
       message: '基于 GPL-3.0 开源 · 本项目与小米科技无任何隶属关系',
-      copyright: 'Copyright © 2026 江上晚 (jiangshangwan)'
+      copyright: 'Copyright © 2026 江上晚 (jiangshangwan)<br /><span class="footer-notice">警钟长鸣：任何个人及单位均不得利用此项目恶意盗取他人隐私信息，请做一位遵纪守法的好公民！</span>'
     }
   }
 })
