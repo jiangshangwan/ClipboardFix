@@ -5,7 +5,7 @@ title: 隐私政策
 <div class="hcf-ph">
   <p class="ph-k">协议 · Legal</p>
   <h1>隐私政策</h1>
-  <div class="ph-meta"><span>生效日期 <b>2026-09-21</b></span><span>最近修订 <b>2026-11-24</b></span><span>适用 <b>HyperOS 3.0+</b></span><span>许可 <b>GPL-3.0</b></span></div>
+  <p class="ph-note">生效日期：2026 年 09 月 21 日 · 最近修订：2026 年 11 月 24 日</p>
 </div>
 
 HyperClipFix 项目高度尊重并重视用户的个人隐私与数据安全。本软件遵循本地优先、数据最小化与高度透明的技术原则。本《隐私与数据保护政策》（以下简称「本政策」）详细阐明了本软件在运行过程中涉及的数据处理方式、系统权限使用目的以及用户的权利控制。

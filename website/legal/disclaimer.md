@@ -5,7 +5,7 @@ title: 免责声明
 <div class="hcf-ph">
   <p class="ph-k">协议 · Legal</p>
   <h1>免责声明</h1>
-  <div class="ph-meta"><span>生效日期 <b>2026-09-21</b></span><span>最近修订 <b>2026-11-24</b></span><span>适用 <b>HyperOS 3.0+</b></span><span>许可 <b>GPL-3.0</b></span></div>
+  <p class="ph-note">生效日期：2026 年 09 月 21 日 · 最近修订：2026 年 11 月 24 日</p>
 </div>
 
 ::: danger 重要提示

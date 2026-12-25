@@ -5,7 +5,7 @@ title: 用户协议
 <div class="hcf-ph">
   <p class="ph-k">协议 · Legal</p>
   <h1>用户协议</h1>
-  <div class="ph-meta"><span>生效日期 <b>2026-09-21</b></span><span>最近修订 <b>2026-11-24</b></span><span>适用 <b>HyperOS 3.0+</b></span><span>许可 <b>GPL-3.0</b></span></div>
+  <p class="ph-note">生效日期：2026 年 09 月 21 日 · 最近修订：2026 年 11 月 24 日</p>
 </div>
 
 欢迎使用 HyperClipFix（以下简称「本模块」或「本软件」）。本软件系一款面向 Android 深度定制环境的开源 LSPosed 系统框架修改模块。在安装、在框架管理程序中勾选启用、或以任何形式运行本软件之前，请用户（以下称「你」）务必全面、审慎地阅读并理解本《用户协议》（以下简称「本协议」）的全部条款。

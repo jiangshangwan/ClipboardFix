@@ -77,6 +77,14 @@
   color: var(--vp-c-text-2);
 }
 
+.hcf-ph .ph-note {
+  margin: 14px 0 0;
+  font-family: var(--hcf-mono);
+  font-size: 0.79rem;
+  letter-spacing: 0.01em;
+  color: var(--vp-c-text-3);
+}
+
 .hcf-ph .ph-meta {
   display: flex;
   flex-wrap: wrap;
