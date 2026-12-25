@@ -76,22 +76,6 @@ hero:
 
 <div class="hcf-section">
 
-## 问题出在哪
-
-自 HyperOS 3.0 起，系统组件「剪贴板和常用语」引入白名单校验机制：仅系统内置输入法与超级小爱输入法具备剪贴板读写权限，第三方输入法均被排除在外。
-
-其后果是明确的：更换输入法后，已复制内容无法在键盘候选区调取，粘贴操作须返回桌面长按输入框完成，跨设备同步的图文条目亦无法接续。
-
-HyperClipFix 不修改系统行为，仅调整该校验逻辑：按作用域放行指定输入法，其余行为维持系统原状。
-
-<div class="hcf-warn">
-<strong>风险提示。</strong>本模块依赖 Root 与 LSPosed，属于系统层修改。在未经适配的系统上启用，可能出现界面显示异常、输入法进程崩溃，极端情况下导致设备无法开机。启用前请确认已具备 Fastboot 线刷恢复能力并完成数据备份，并阅读<a href="/legal/disclaimer">免责声明</a>。
-</div>
-
-</div>
-
-<div class="hcf-section">
-
 <span class="hcf-eyebrow">Interface</span>
 
 ## 实机界面
