@@ -108,7 +108,7 @@ hero:
 
 </div>
 
-<div class="hcf-section hcf-section--dark">
+<div class="hcf-section hcf-section--soft hcf-section--specs">
 
 ## 支持范围
 

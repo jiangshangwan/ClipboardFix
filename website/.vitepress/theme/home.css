@@ -1289,3 +1289,236 @@ html:not(.dark) .hcf-section--cta {
     color: var(--vp-c-text-2) !important;
   }
 }
+
+/* ============================================================
+   V6：统一色系——一套深空蓝 + 一套冷白，明暗之间靠渐变过渡
+   ============================================================ */
+
+html {
+  --h6-ink-900: #070b14;
+  --h6-ink-800: #0b1220;
+  --h6-ink-700: #101a2e;
+  --h6-paper: #ffffff;
+  --h6-paper-soft: #f5f8fd;
+  --h6-line: rgba(16, 40, 90, 0.08);
+  --h6-ink-text: #0c1424;
+  --h6-muted: #56627a;
+}
+
+.dark {
+  --h6-paper: #131620;
+  --h6-paper-soft: #0e1220;
+  --h6-line: rgba(255, 255, 255, 0.08);
+  --h6-ink-text: #eef3ff;
+  --h6-muted: rgba(206, 219, 242, 0.62);
+}
+
+/* 首屏与深色块统一到同一支蓝 */
+.VPHomeHero {
+  background: linear-gradient(168deg, #060a12 0%, #080e1a 34%, #0c1526 68%, var(--h6-ink-700) 100%) !important;
+}
+
+/* 首屏底部向下一屏溶解，消掉那条硬边 */
+.hcf-first::before {
+  content: '';
+  display: block !important;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -150px;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0) 0%, var(--h6-paper-soft) 96%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 分节底色：只有冷白 / 冷白偏蓝两档 */
+html:not(.dark) .hcf-section--soft,
+html:not(.dark) .hcf-section--light {
+  background: var(--h6-paper-soft) !important;
+}
+
+html:not(.dark) .hcf-section--shots {
+  background: var(--h6-paper) !important;
+}
+
+.dark .hcf-section--soft,
+.dark .hcf-section--light,
+.dark .hcf-section--shots {
+  background: var(--h6-paper) !important;
+}
+
+.dark .hcf-section--soft {
+  background: var(--h6-paper-soft) !important;
+}
+
+html:not(.dark) .hcf-section--soft {
+  background:
+    radial-gradient(52% 42% at 50% 0%, rgba(47, 99, 224, 0.06), transparent 74%),
+    var(--h6-paper-soft) !important;
+}
+
+/* 标题文字统一 */
+.hcf-section > h2 {
+  color: var(--h6-ink-text) !important;
+}
+
+.hcf-section > p {
+  color: var(--h6-muted) !important;
+}
+
+/* 规格块：浅色下改成白卡 */
+html:not(.dark) .hcf-specs {
+  background: var(--h6-line) !important;
+  border-color: var(--h6-line) !important;
+}
+
+html:not(.dark) .hcf-spec {
+  background: #ffffff !important;
+}
+
+html:not(.dark) .hcf-spec dt {
+  color: #7385a3 !important;
+}
+
+html:not(.dark) .hcf-spec dd {
+  color: var(--h6-ink-text) !important;
+}
+
+html:not(.dark) .hcf-spec dd em {
+  color: var(--vp-c-brand-1) !important;
+}
+
+.dark .hcf-spec {
+  background: #121724;
+}
+
+/* 输入法芯片 */
+html:not(.dark) .hcf-chips span {
+  background: #ffffff !important;
+  border-color: var(--h6-line) !important;
+  color: #3b4a63 !important;
+}
+
+html:not(.dark) .hcf-chips span:hover {
+  border-color: rgba(47, 99, 224, 0.42) !important;
+  background: rgba(47, 99, 224, 0.06) !important;
+  color: #1d3f8f !important;
+}
+
+/* 友情提醒 */
+html:not(.dark) .hcf-warn {
+  border-color: #ffe0b0 !important;
+  background: linear-gradient(180deg, #fffaf0, #fff6e6) !important;
+  color: #6f551d !important;
+}
+
+html:not(.dark) .hcf-warn strong {
+  color: #b0741d !important;
+}
+
+/* 下载区：浅色下改成品牌冷白渐变，不再是又一块深色 */
+html:not(.dark) .hcf-section--cta {
+  background:
+    radial-gradient(52% 62% at 50% 112%, rgba(47, 99, 224, 0.16), transparent 72%),
+    linear-gradient(172deg, #f7faff 0%, #eaf1fd 54%, #dfe9fb 100%) !important;
+  color: var(--h6-muted);
+}
+
+html:not(.dark) .hcf-section--cta > h2 {
+  color: #0a1020 !important;
+}
+
+html:not(.dark) .hcf-section--cta > p {
+  color: #4c5b76 !important;
+}
+
+html:not(.dark) .hcf-section--cta a {
+  color: #1f4fa8;
+}
+
+html:not(.dark) .hcf-section--cta .hcf-dl a.primary {
+  background: linear-gradient(135deg, #3f7cff, #2a5ee0) !important;
+  color: #ffffff !important;
+  border-color: rgba(47, 99, 224, 0.5) !important;
+}
+
+html:not(.dark) .hcf-section--cta .hcf-dl a.ghost {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 40, 90, 0.12) !important;
+  color: #1b2740 !important;
+}
+
+html:not(.dark) .hcf-section--cta .hcf-dl a.ghost:hover {
+  border-color: rgba(47, 99, 224, 0.4) !important;
+  background: #f7faff !important;
+}
+
+.dark .hcf-section--cta {
+  background:
+    radial-gradient(46% 60% at 50% 118%, rgba(58, 118, 255, 0.34), transparent 72%),
+    linear-gradient(172deg, #0b1220 0%, #0e1830 58%, #101c34 100%) !important;
+}
+
+/* 页脚统一同一支深空蓝，并和上面一屏接上 */
+.hcf-foot {
+  background: var(--h6-ink-900) !important;
+}
+
+.hcf-foot-note {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+/* 顶栏与页面底色一致，避免白条压在白底上 */
+html:not(.dark) .VPNavBar {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--h6-line) !important;
+}
+
+/* V6 收尾：去掉页脚下方那条白带 + 页脚顶部加一层过渡 */
+#VPContent {
+  padding-bottom: 0 !important;
+}
+
+.hcf-foot {
+  position: relative;
+}
+
+.hcf-foot::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 96px;
+  background: linear-gradient(180deg, rgba(150, 186, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* 首屏过渡收窄一点，别糊成一团雾 */
+.hcf-first::before {
+  top: -118px;
+  height: 118px;
+  background: linear-gradient(180deg, rgba(245, 248, 253, 0) 0%, rgba(245, 248, 253, 0.42) 52%, rgba(245, 248, 253, 0.86) 82%, #f5f8fd 100%);
+}
+
+.dark .hcf-first::before {
+  background: linear-gradient(180deg, rgba(14, 18, 32, 0) 0%, rgba(14, 18, 32, 0.55) 52%, rgba(14, 18, 32, 0.92) 84%, var(--h6-paper-soft) 100%);
+}
+
+/* VitePress 给首页留的 128px 底部外边距，会把页脚下方顶出一条白带 */
+.VPHome {
+  margin-bottom: 0 !important;
+}
+
+/* 下载区底部沉入页脚，浅色模式下不再一刀切 */
+html:not(.dark) .hcf-section--cta {
+  background:
+    radial-gradient(50% 46% at 50% 26%, rgba(47, 99, 224, 0.1), transparent 72%),
+    linear-gradient(180deg, #f7faff 0%, #eef4fe 30%, #e2ecfd 48%, #ccdbf4 62%, #9fb6da 74%, #5d789f 84%, #263a58 92%, #0d1626 97%, #070b14 100%) !important;
+}
+
+.dark .hcf-section--cta {
+  background:
+    radial-gradient(46% 54% at 50% 34%, rgba(58, 118, 255, 0.22), transparent 72%),
+    linear-gradient(180deg, #0b1220 0%, #0d1728 46%, #0b1424 76%, #070b14 100%) !important;
+}
