@@ -105,6 +105,113 @@ function installDemoThemeSync() {
   setTimeout(apply, 1800)
 }
 
+
+/* 滚动入场：JS 打标后才隐藏，无 JS 时内容照常可见 */
+function installReveal() {
+  if (typeof document === 'undefined') return
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return
+        en.target.classList.add('is-in')
+        io.unobserve(en.target)
+      })
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+  )
+
+  const groups: Array<[string, number]> = [
+    ['.hcf-card', 45],
+    ['.shot-item', 70],
+    ['.hcf-stats', 0],
+    ['.hcf-dl', 0],
+    ['.hcf-warn', 0],
+    ['.hcf-section > h2', 0],
+  ]
+
+  groups.forEach(([sel, step]) => {
+    document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
+      if (reduce) return
+      el.classList.add('hcf-reveal')
+      if (step) el.style.transitionDelay = `${Math.min(i, 7) * step}ms`
+      io.observe(el)
+    })
+  })
+
+  // 数字滚动
+  document.querySelectorAll<HTMLElement>('.hcf-stats').forEach((box) => {
+    const nums = Array.from(box.querySelectorAll<HTMLElement>('[data-count]'))
+    const run = () => {
+      nums.forEach((el) => {
+        const target = Number(el.dataset.count || '0')
+        if (!target || reduce) return
+        const start = performance.now()
+        const dur = 820
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / dur)
+          const eased = 1 - Math.pow(1 - p, 3)
+          el.textContent = String(Math.round(target * eased))
+          if (p < 1) requestAnimationFrame(tick)
+        }
+        el.textContent = '0'
+        requestAnimationFrame(tick)
+      })
+    }
+    const once = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return
+        run()
+        once.disconnect()
+      })
+    }, { threshold: 0.4 })
+    once.observe(box)
+  })
+}
+
+/* 能力卡光标高光 */
+function installCardSpotlight() {
+  if (typeof document === 'undefined') return
+  document.querySelectorAll<HTMLElement>('.hcf-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      card.style.setProperty('--my', `${e.clientY - r.top}px`)
+    })
+  })
+}
+
+/* 阅读进度线 */
+function installProgress() {
+  if (typeof document === 'undefined') return
+  let bar = document.querySelector<HTMLElement>('.hcf-progress')
+  if (!bar) {
+    bar = document.createElement('div')
+    bar.className = 'hcf-progress'
+    document.body.appendChild(bar)
+  }
+  const el = bar
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+    el.style.width = `${(p * 100).toFixed(2)}%`
+  }
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update)
+  update()
+}
+
+/* 顶栏滚动状态 */
+function installNavScroll() {
+  if (typeof document === 'undefined') return
+  const bar = document.querySelector('.VPNavBar')
+  if (!bar) return
+  const onScroll = () => bar.classList.toggle('is-scrolled', window.scrollY > 6)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+}
+
 export default {
   ...DefaultTheme,
   enhanceApp(ctx: any) {
@@ -113,10 +220,18 @@ export default {
       installLightbox()
       installDemoThemeSync()
       installDemoFit()
+      const bootFx = () => {
+        installReveal()
+        installCardSpotlight()
+        installNavScroll()
+        installProgress()
+      }
+      bootFx()
       ctx.router?.onAfterRouteChanged?.(() => {
         setTimeout(() => {
           ;(window as any).__hcfDemoFit && installDemoFit()
           window.dispatchEvent(new Event('resize'))
+          bootFx()
         }, 120)
       })
     }
