@@ -1253,3 +1253,39 @@ html:not(.dark) .hcf-section--cta {
     radial-gradient(46% 60% at 50% 118%, rgba(58, 118, 255, 0.40), transparent 72%),
     linear-gradient(172deg, #080b12 0%, #0a1224 52%, #0c1830 100%) !important;
 }
+
+/* 移动端不启用“透明顶栏”：上面那层是 VPContent 的白底，透过去会露白 */
+@media (max-width: 959px) {
+  .hcf-on-hero .VPNavBar {
+    background: var(--vp-c-bg) !important;
+    border-bottom: 1px solid var(--hcf-line) !important;
+  }
+
+  .hcf-on-hero .VPNavBar .title,
+  .hcf-on-hero .VPNavBarTitle .title {
+    color: var(--vp-c-text-1) !important;
+  }
+
+  .hcf-on-hero .VPNavBarSearch .DocSearch-Button,
+  .hcf-on-hero .VPNavBarSearchButton {
+    background: var(--vp-c-bg-soft) !important;
+    border: 1px solid var(--hcf-line) !important;
+    color: var(--vp-c-text-2) !important;
+  }
+
+  .hcf-on-hero .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder,
+  .hcf-on-hero .VPNavBarSearch .DocSearch-Button-Key {
+    color: var(--vp-c-text-3) !important;
+  }
+
+  .hcf-on-hero .VPNavBarHamburger .top,
+  .hcf-on-hero .VPNavBarHamburger .middle,
+  .hcf-on-hero .VPNavBarHamburger .bottom {
+    background-color: var(--vp-c-text-1) !important;
+  }
+
+  .hcf-on-hero .VPNavBarAppearance,
+  .hcf-on-hero .VPSocialLink {
+    color: var(--vp-c-text-2) !important;
+  }
+}
