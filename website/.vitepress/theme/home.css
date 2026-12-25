@@ -1522,3 +1522,16 @@ html:not(.dark) .hcf-section--cta {
     radial-gradient(46% 54% at 50% 34%, rgba(58, 118, 255, 0.22), transparent 72%),
     linear-gradient(180deg, #0b1220 0%, #0d1728 46%, #0b1424 76%, #070b14 100%) !important;
 }
+
+/* 文档页（下载/更新日志）里的 ghost 按钮：浅色下别再用白字白底 */
+html:not(.dark) .hcf-dl a.ghost {
+  background: transparent !important;
+  border: 1px solid var(--hcf-line) !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+html:not(.dark) .hcf-dl a.ghost:hover {
+  background: rgba(47, 99, 224, 0.06) !important;
+  border-color: rgba(47, 99, 224, 0.42) !important;
+  color: var(--vp-c-brand-1) !important;
+}
