@@ -444,10 +444,11 @@
 }
 
 .hcf-chan {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px 20px;
+  gap: 9px;
+  padding: 16px 18px;
   border: 1px solid var(--hcf-line);
   border-radius: 16px;
   background: var(--hcf-card);
@@ -460,22 +461,81 @@
   background: var(--hcf-brand-soft);
 }
 
+.hcf-chan:hover,
+.hcf-chan:focus-within {
+  z-index: 8;
+}
+
 .hcf-chan .ch-top {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
-.hcf-chan .ch-top svg {
+/* 品牌图标：品牌色圆角方块 + 白色标志 */
+.hcf-chan .ch-ico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+}
+
+.hcf-chan .ch-ico svg {
   width: 17px;
   height: 17px;
-  color: var(--hcf-brand);
+  fill: #fff;
+  display: block;
+}
+
+.hcf-chan .ch-ico img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ch-ico-qq {
+  background: #12b7f5;
+}
+
+.ch-ico-tg {
+  background: #26a5e4;
+}
+
+.ch-ico-gh {
+  background: #1b1f23;
+}
+
+/* 深色底上深色标块会和卡片糊在一起，GitHub 标志改用官方反白用法 */
+.dark .ch-ico-gh {
+  background: #fff;
+}
+
+.dark .ch-ico-gh svg {
+  fill: #181717;
+}
+
+.ch-ico-cool {
+  background: #2c9c56;
 }
 
 .hcf-chan .ch-name {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--hcf-ink);
+}
+
+.hcf-chan .ch-scan {
+  margin-left: auto;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--vp-c-text-3);
+  transition: opacity 0.2s ease;
 }
 
 .hcf-chan .ch-what {
@@ -489,6 +549,62 @@
   font-family: var(--hcf-mono);
   font-size: 0.76rem;
   color: var(--hcf-brand);
+}
+
+/* 悬浮二维码 */
+.hcf-chan .ch-qr {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  padding: 9px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 46px -14px rgba(15, 23, 42, 0.34), 0 2px 8px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.94);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0.22s;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.hcf-chan .ch-qr img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 7px;
+}
+
+.hcf-chan .ch-qr em {
+  font-style: normal;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: #51607a;
+}
+
+.hcf-chan:hover .ch-qr,
+.hcf-chan:focus-within .ch-qr {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hcf-chan.has-qr:hover .ch-scan,
+.hcf-chan.has-qr:focus-within .ch-scan {
+  opacity: 0;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hcf-chan .ch-qr,
+  .hcf-chan .ch-scan {
+    display: none;
+  }
 }
 
 /* ---------- 更新日志版本卡 ---------- */
