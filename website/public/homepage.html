@@ -145,7 +145,7 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--bg)}
 .hero-inner{position:relative;z-index:10;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1360px;margin:0 auto;padding:100px 80px 60px;width:100%}
 .hero-left{display:flex;flex-direction:column}
-.hero-title{font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,6.5vw,5.8rem);font-weight:800;line-height:1;margin-bottom:28px;letter-spacing:-.03em;opacity:0;animation:hIn .7s ease .1s forwards;background:var(--hero-title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title{padding-bottom:.14em;margin-bottom:calc(28px - .14em);font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,6.5vw,5.8rem);font-weight:800;line-height:1;margin-bottom:28px;letter-spacing:-.03em;opacity:0;animation:hIn .7s ease .1s forwards;background:var(--hero-title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-subtitle{font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;line-height:1.45;margin-bottom:36px;opacity:0;animation:hIn .7s ease .25s forwards}
 .hero-subtitle .sub-main{background:var(--hero-sub-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-subtitle .sub-accent{background:var(--hero-sub-accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -427,6 +427,47 @@ footer{display:block;padding:0 56px 40px}
   12%,72%{color:var(--sw-hi);background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.45);box-shadow:0 4px 20px rgba(139,92,246,.15);transform:scale(1.04)}
   85%,100%{color:var(--sw-base);background:transparent;border-color:transparent;box-shadow:none;transform:scale(1)}
 }
+
+/* 浅色首屏：改成一支品牌蓝打底，别再青+棕各说各话 */
+[data-theme="light"]{
+  --hero-title-grad:linear-gradient(90deg,#132A6B 0%,#2450C8 42%,#3358DA 72%,#4C46C8 100%);
+  --hero-sub-grad:linear-gradient(90deg,#16233C 0%,#1E3358 60%,#25406E 100%);
+  --hero-sub-accent-grad:linear-gradient(90deg,#2F63E0 0%,#4A5AE0 55%,#6A45D8 100%);
+}
+
+/* 移动端：演示卡不再死守 5:4，按内容撑高，避免被裁 */
+@media(max-width:760px){
+  .sc{gap:26px}
+  .sv-infinite,.sv-swipe,.sv-quickcode,.sv-group{aspect-ratio:auto}
+  .sv-infinite{min-height:420px}
+  .sv-swipe{min-height:340px}
+  .sv-quickcode{min-height:430px}
+  .sv-group{min-height:430px}
+  .swipe-area{top:74px;left:18px;right:18px;bottom:96px}
+  .swipe-word{font-size:13px;padding:5px 11px;border-radius:8px}
+  .swipe-count{top:18px;right:18px;padding:6px 12px}
+  .swipe-count .num{font-size:15px}
+  .inf-counter{top:20px}
+  .inf-belt{top:112px;left:14px;right:14px;bottom:66px}
+  .inf-foot{bottom:14px;gap:8px}
+  .inf-foot .badge,.inf-foot .badge2{font-size:8.5px;padding:5px 12px;letter-spacing:.18em}
+  .qc-top,.grp-top{padding:18px 18px 0}
+  .qc-top-label,.grp-top-label{letter-spacing:.24em;font-size:8px}
+  .qc-input-area{padding:14px 16px 6px}
+  .qc-text{font-size:17px}
+  .qc-suggest{margin:8px 16px 4px}
+  .qc-sug-text{font-size:10.5px}
+  .qc-keyboard{padding:6px 6px 2px;gap:4px}
+  .qc-key{height:33px;font-size:10px}
+  .grp-tabs,.grp-chips{padding-left:16px;padding-right:16px}
+  .grp-tab{padding:7px 16px;font-size:12px}
+  .grp-body{padding:10px 14px 0}
+  .grp-item{padding:8px 11px}
+  .grp-item .tx{font-size:10.5px}
+  .grp-foot{padding-bottom:14px}
+  .qc-foot{padding-bottom:14px}
+  .qc-badge,.grp-badge{font-size:8.5px;padding:5px 11px;letter-spacing:.18em}
+}
 </style>
 <style>
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jetbrains-mono-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
@@ -468,7 +509,7 @@ footer{display:block;padding:0 56px 40px}
 <svg style="position:absolute;width:0;height:0;overflow:hidden"><defs><mask id="m"><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff"/><rect x="147" y="204" width="224" height="30" rx="15" fill="#000"/><rect x="147" y="281" width="140" height="30" rx="15" fill="#000"/></mask><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C6DEF8"/><stop offset="100%" stop-color="#8FB4EC"/></linearGradient></defs></svg>
 
 <nav id="nv">
-  <a class="nav-brand" href="./" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
+  <a class="nav-brand" href="/ClipboardFix/" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
   <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd">Ctrl K</div></button>
   <div class="nav-links">
     <a href="guide/install.html">指南</a>
@@ -698,7 +739,7 @@ footer{display:block;padding:0 56px 40px}
 
 <footer>
   <div class="ft-top">
-    <a class="ft-brand" href="./"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><span>HyperClipFix</span></a>
+    <a class="ft-brand" href="/ClipboardFix/"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><span>HyperClipFix</span></a>
     <div class="ft-links">
       <a href="guide/install.html">安装与激活</a>
       <a href="guide/features.html">功能说明</a>
