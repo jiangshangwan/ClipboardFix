@@ -1,5 +1,6 @@
 ---
 layout: home
+footer: false
 
 hero:
   name: HyperClipFix
@@ -17,7 +18,7 @@ hero:
       link: /guide/install
 ---
 
-<div class="hcf-section hcf-first">
+<div class="hcf-section hcf-first hcf-section--soft">
 
 ## 八个能力，一处解决
 
@@ -74,9 +75,7 @@ hero:
 </div>
 </div>
 
-<div class="hcf-section hcf-section--band">
-
-<span class="hcf-eyebrow">Interface</span>
+<div class="hcf-section hcf-section--light hcf-section--shots">
 
 ## 实机界面
 
@@ -109,18 +108,22 @@ hero:
 
 </div>
 
-<div class="hcf-section">
+<div class="hcf-section hcf-section--dark">
 
 ## 支持范围
 
-| 项目 | 要求 |
-|---|---|
-| 设备 | 已解锁 BL 并获取 Root 的小米 / 红米设备 |
-| 系统 | HyperOS 3.0 ~ HyperOS 4.x（Android 16 ~ 17） |
-| 组件 | 剪贴板和常用语 **≥ V5.8.1** |
-| 框架 | LSPosed **API 102**（Vector v2.2+ 等），不支持旧 `de.robv.android.xposed` API |
+<dl class="hcf-specs">
+<div class="hcf-spec"><dt>设备</dt><dd>已解锁 BL 并获取 Root 的小米 / 红米设备</dd></div>
+<div class="hcf-spec"><dt>系统</dt><dd>HyperOS 3.0 ~ HyperOS 4.x（Android 16 ~ 17）</dd></div>
+<div class="hcf-spec"><dt>组件</dt><dd>剪贴板和常用语 <em>≥ V5.8.1</em></dd></div>
+<div class="hcf-spec"><dt>框架</dt><dd>LSPosed <em>API 102</em>（Vector v2.2+ 等），不支持旧 de.robv.android.xposed API</dd></div>
+</dl>
 
-已实测的输入法：微信输入法、搜狗输入法、讯飞输入法、QQ 输入法、豆包输入法、百度输入法、网易叭哥说输入法、手心输入法、Gboard 输入法。
+已实测的输入法：
+
+<div class="hcf-chips">
+<span>微信输入法</span><span>搜狗输入法</span><span>讯飞输入法</span><span>QQ 输入法</span><span>豆包输入法</span><span>百度输入法</span><span>网易叭哥说输入法</span><span>手心输入法</span><span>Gboard 输入法</span>
+</div>
 
 <div class="hcf-warn">
 <strong>友情提醒：</strong><br />
@@ -130,7 +133,7 @@ hero:
 
 </div>
 
-<div class="hcf-section">
+<div class="hcf-section hcf-section--cta">
 
 ## 下载
 
@@ -144,3 +147,32 @@ hero:
 项目永久免费，没有付费版。觉得有用的话，可以[扫码请作者喝杯咖啡](/community#支持项目)。
 
 </div>
+
+<footer class="hcf-foot">
+<div class="hcf-foot-grid">
+<div class="hcf-foot-col">
+<div class="hcf-foot-brand"><img src="/logo.png" alt="HyperClipFix" /><strong>HyperClipFix</strong></div>
+<p>让 HyperOS 的系统剪贴板对所有输入法开放，并提供更强的剪贴板与键盘增强能力。</p>
+</div>
+<div class="hcf-foot-col">
+<h4>指南</h4>
+<a href="/guide/install">安装与激活</a>
+<a href="/guide/features">功能说明</a>
+<a href="/guide/faq">常见问题</a>
+</div>
+<div class="hcf-foot-col">
+<h4>项目</h4>
+<a href="/download">下载</a>
+<a href="/changelog">更新日志</a>
+<a href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noreferrer">GitHub</a>
+</div>
+<div class="hcf-foot-col">
+<h4>社区</h4>
+<a href="/community">社群与反馈</a>
+<a href="https://www.coolapk.com/u/3019478" target="_blank" rel="noreferrer">酷安</a>
+<a href="https://t.me/HyperClipFix" target="_blank" rel="noreferrer">Telegram</a>
+</div>
+</div>
+<p class="hcf-foot-note">警钟长鸣：任何个人及单位均不得利用此项目恶意盗取他人隐私信息，请做一位遵纪守法的好公民！</p>
+<p class="hcf-foot-base">基于 GPL-3.0 开源 · 本项目与小米科技无任何隶属关系<br />Copyright © 2026 江上晚 (jiangshangwan)</p>
+</footer>
