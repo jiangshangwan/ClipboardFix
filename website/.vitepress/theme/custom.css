@@ -474,7 +474,7 @@ html:not(.dark) .VPHomeHero .name {
   .VPHomeHero {
     /* 顶栏 fixed 高 64px；VitePress 自带 margin-top:-64px 会把内容顶到栏下 */
     margin-top: 0 !important;
-    padding-top: 16px !important;
+    padding-top: 40px !important;
   }
   /* VitePress 默认给 .image 加了 -76px/-108px 的上负边距和 -48px 的下负边距：
      上负边距让 logo 顶部钻到顶栏下面，下负边距让标题压到 logo 上。窄屏清零。 */
@@ -790,18 +790,24 @@ body {
   isolation: isolate;
   overflow-x: clip;
 }
-.VPHomeHero::before {
+.VPHomeHero {
+  background: linear-gradient(178deg, #eef5ff 0%, #f7fbff 46%, #ffffff 94%);
+  border-bottom: 1px solid var(--hcf-line);
+}
+.dark .VPHomeHero {
+  background: linear-gradient(178deg, #0b1020 0%, #121724 40%, var(--vp-c-bg) 94%);
+  border-bottom-color: #262a34;
+}
+.VPHomeHero .container::before {
   content: '';
   position: absolute;
-  inset: -96px 0 auto 0;
-  height: 660px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+  inset: -70px -12% auto -12%;
+  height: 620px;
   background:
-    radial-gradient(40% 56% at 75% 27%, var(--hcf-glow), transparent 70%),
-    radial-gradient(36% 52% at 16% 8%, var(--hcf-glow-soft), transparent 72%);
+    radial-gradient(38% 54% at 76% 26%, var(--hcf-glow), transparent 70%),
+    radial-gradient(34% 48% at 14% 6%, var(--hcf-glow-soft), transparent 72%);
   pointer-events: none;
-  z-index: -2;
+  z-index: -1;
 }
 .VPHomeHero::after {
   content: '';
@@ -827,42 +833,6 @@ body {
 }
 .dark .VPHomeHero .image-container .image-src {
   filter: drop-shadow(0 22px 46px rgba(120, 160, 235, 0.18));
-}
-
-/* 数字条 */
-.hcf-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 4px 0 46px;
-  border: 1px solid var(--hcf-line);
-  border-radius: var(--hcf-radius);
-  background-clip: padding-box;
-  overflow: hidden;
-  background-color: var(--hcf-line);
-}
-.hcf-stat {
-  background: var(--vp-c-bg);
-  padding: 20px 22px;
-}
-.hcf-stat b {
-  display: block;
-  font-family: 'MiSans Latin', var(--vp-font-family-base);
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  background-image: linear-gradient(100deg, var(--vp-c-text-1), var(--vp-c-text-1));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.hcf-stat span {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.82rem;
-  color: var(--vp-c-text-2);
-  letter-spacing: 0.01em;
 }
 
 /* 区块标题：渐变短线 */
@@ -976,20 +946,10 @@ body {
   transform: none;
 }
 
-@media (max-width: 960px) {
-  .hcf-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hcf-stat {
-    padding: 16px 18px;
-  }
-  .hcf-stat b {
-    font-size: 1.45rem;
-  }
-}
 @media (max-width: 959px) {
   .VPHome .VPHomeHero {
-    padding-bottom: 8px;
+    padding-top: 40px;
+    padding-bottom: 30px;
   }
   .hcf-section.hcf-first {
     padding-top: 34px;
@@ -999,9 +959,6 @@ body {
   }
 }
 @media (max-width: 640px) {
-  .VPHomeHero::before {
-    height: 480px;
-  }
   .VPHomeHero::after {
     background-size: 48px 48px;
     height: 460px;
@@ -1059,5 +1016,137 @@ body {
   .VPHomeHero .main::before {
     margin-bottom: 12px;
     font-size: 11px;
+  }
+}
+
+/* ============================================================
+   视觉 V3：让改动一眼可见
+   ============================================================ */
+
+/* 主按钮：品牌渐变 */
+.VPHomeHero .actions .VPButton.brand {
+  background: linear-gradient(132deg, #3f7dff, #2354d6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(43, 108, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.24s ease, filter 0.2s ease;
+}
+.VPHomeHero .actions .VPButton.brand:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(43, 108, 255, 0.34);
+}
+.dark .VPHomeHero .actions .VPButton.brand {
+  background: linear-gradient(132deg, #eaf2ff, #c6dbff);
+  color: #10131a;
+  box-shadow: 0 10px 28px rgba(110, 155, 255, 0.22);
+}
+
+/* hero 给玻璃底座留出下沿空间 */
+@media (min-width: 960px) {
+  .VPHome .VPHomeHero {
+    padding-bottom: 76px;
+  }
+}
+
+/* logo 玻璃底座（不吃布局，只在背后铺一层玻璃） */
+.VPHomeHero .image-container {
+  position: relative;
+  isolation: isolate;
+}
+.VPHomeHero .image-container::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 40px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(238, 246, 255, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 26px 60px rgba(43, 108, 255, 0.15), inset 0 1px 0 #fff;
+  z-index: -1;
+}
+.dark .VPHomeHero .image-container::before {
+  background: linear-gradient(160deg, rgba(122, 166, 255, 0.16), rgba(122, 166, 255, 0.03));
+  border-color: rgba(140, 178, 255, 0.16);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 959px) {
+  .VPHomeHero .image-container::before {
+    inset: -16px;
+    border-radius: 32px;
+  }
+}
+
+/* 区块标题加大 */
+.hcf-section > h2 {
+  font-size: 1.95rem;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .hcf-section > h2 {
+    font-size: 1.55rem;
+  }
+}
+
+/* 交替底带 */
+.hcf-section {
+  position: relative;
+  isolation: isolate;
+}
+.hcf-section--band::before {
+  content: '';
+  position: absolute;
+  top: -56px;
+  bottom: -56px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--vp-c-bg-soft);
+  border-top: 1px solid var(--hcf-line);
+  border-bottom: 1px solid var(--hcf-line);
+  z-index: -1;
+}
+.dark .hcf-section--band::before {
+  background: #16181d;
+  border-color: #262a34;
+}
+
+/* 卡片：渐变底 + 悬停品牌描边 */
+.hcf-card {
+  background: linear-gradient(180deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 68%);
+  transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+}
+.hcf-card:hover {
+  border-color: rgba(43, 108, 255, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(43, 108, 255, 0.12);
+  transform: translateY(-2px);
+}
+.dark .hcf-card {
+  background: linear-gradient(180deg, #1b1e25 0%, #17191f 72%);
+}
+.dark .hcf-card:hover {
+  border-color: rgba(140, 178, 255, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(140, 178, 255, 0.14);
+}
+
+/* 图标底座放大 */
+.hcf-card svg {
+  width: 24px;
+  height: 24px;
+  padding: 10px;
+  background: var(--vp-c-bg);
+}
+.dark .hcf-card svg {
+  background: #20242c;
+}
+
+/* eyebrow 更明确 */
+.hcf-eyebrow {
+  letter-spacing: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcf-card,
+  .VPHomeHero .actions .VPButton.brand {
+    transition: none;
   }
 }

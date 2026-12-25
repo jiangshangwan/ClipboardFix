@@ -125,7 +125,6 @@ function installReveal() {
   const groups: Array<[string, number]> = [
     ['.hcf-card', 45],
     ['.shot-item', 70],
-    ['.hcf-stats', 0],
     ['.hcf-dl', 0],
     ['.hcf-warn', 0],
     ['.hcf-section > h2', 0],
@@ -140,34 +139,6 @@ function installReveal() {
     })
   })
 
-  // 数字滚动
-  document.querySelectorAll<HTMLElement>('.hcf-stats').forEach((box) => {
-    const nums = Array.from(box.querySelectorAll<HTMLElement>('[data-count]'))
-    const run = () => {
-      nums.forEach((el) => {
-        const target = Number(el.dataset.count || '0')
-        if (!target || reduce) return
-        const start = performance.now()
-        const dur = 820
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / dur)
-          const eased = 1 - Math.pow(1 - p, 3)
-          el.textContent = String(Math.round(target * eased))
-          if (p < 1) requestAnimationFrame(tick)
-        }
-        el.textContent = '0'
-        requestAnimationFrame(tick)
-      })
-    }
-    const once = new IntersectionObserver((es) => {
-      es.forEach((e) => {
-        if (!e.isIntersecting) return
-        run()
-        once.disconnect()
-      })
-    }, { threshold: 0.4 })
-    once.observe(box)
-  })
 }
 
 /* 能力卡光标高光 */
