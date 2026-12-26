@@ -8,6 +8,10 @@ title: 更新日志
   <p class="ph-lead">完整发布记录以 GitHub Releases 为准，本页同步维护。</p>
 </div>
 
+<!-- AUTO:DRAFT:START -->
+<!-- AUTO:DRAFT:END -->
+
+<!-- AUTO:LATEST:START -->
 ## v2.1.0 <span class="hcf-badge ok">最新正式版</span>
 
 2026-12-26
@@ -29,6 +33,7 @@ title: 更新日志
 <p class="cl-sec">优化</p>
 
 - Toast 提示效果
+<!-- AUTO:LATEST:END -->
 
 ## v2.0.15
 

@@ -10,9 +10,13 @@ title: 下载
 
 ## 当前版本
 
+<!-- AUTO:DRAFT:START -->
+<!-- AUTO:DRAFT:END -->
+
+<!-- AUTO:LATEST:START -->
 ### v2.1.0 <span class="hcf-badge ok">最新正式版</span>
 
-发布于 2026-12-26
+发布于 2026-12-26 · 安装包 5.79 MB
 
 <div class="hcf-dl">
   <a class="primary" href="https://github.com/jiangshangwan/ClipboardFix/releases/latest">下载 v2.1.0</a>
@@ -36,12 +40,9 @@ title: 下载
 <p class="cl-sec">优化</p>
 
 - Toast 提示效果
+<!-- AUTO:LATEST:END -->
 
-### v2.0.15
-
-2026-12-18 · 适配 HyperOS 4.0.100、剪贴板和常用语 V5.8.1。修复 HyperOS 3 下无法开启全面屏键盘优化、讯飞输入法键帽被裁剪、开启手势提示线后百度输入法异常抬高，优化部分界面动效与剪贴板和常用语版本号检测逻辑。
-
-上一版本的完整条目见[更新日志](changelog.html)。
+更早版本的完整条目见[更新日志](changelog.html)。
 
 ## 下载说明
 
@@ -49,7 +50,7 @@ GitHub 直链在国内经常下载很慢甚至中断。建议：
 
 - 优先使用你常用的 GitHub 加速代理，把 Releases 页面地址贴进去
 - 模块内置断点续传，网络抖动后可以接着下，不必重头开始
-- 安装包约 5.8 MB，正常网络下几秒即可完成
+- 安装包通常 5~6 MB，正常网络下几秒即可完成
 
 <!-- TODO(运营): 补充国内镜像渠道后删除本注释
      建议渠道：蓝奏云 / 123 云盘 / 自有对象存储（Cloudflare R2）

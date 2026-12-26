@@ -434,6 +434,18 @@ html:not(.dark) .VPHomeHero .name {
   border-color: var(--vp-c-text-1);
 }
 
+/* 内测版提示 */
+.dl-draft {
+  margin: 14px 0 20px;
+  padding: 11px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 160, 32, 0.28);
+  background: rgba(240, 160, 32, 0.07);
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
 /* 版本徽标 */
 .hcf-badge {
   display: inline-block;
