@@ -142,7 +142,7 @@ hero:
   <a class="ghost" href="/changelog">查看更新日志</a>
 </div>
 
-当前正式版 **v2.1.0**。国内访问 GitHub 较慢时，请优先使用国内镜像渠道（见[下载页](/download)）。
+当前正式版 **<!-- AUTO:VERSION -->v2.1.0<!-- /AUTO:VERSION -->**。国内访问 GitHub 较慢时，请优先使用国内镜像渠道（见[下载页](/download)）。
 
 项目永久免费，没有付费版。觉得有用的话，可以[扫码请作者喝杯咖啡](/community#支持项目)。
 

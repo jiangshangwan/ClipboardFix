@@ -111,11 +111,31 @@ const SITE = SHAPE === 'domain' ? 'https://你的域名' : ...
 
 | 场景 | 改哪里 |
 |---|---|
-| 发新版本 | `changelog.md` 顶部加一节；`download.md` 更新版本号与日期 |
+| 发新版本 | **不用改**，见下方「版本信息自动同步」；排版不满意再用手写覆盖 |
 | 功能有增减 | `guide/features.md`；首页 `index.md` 的能力卡片 |
 | 适配范围变化 | `guide/install.md` 的环境要求表；首页「支持范围」 |
 | 换截图 | 覆盖 `public/shots/<同名>.webp`（1000×2139，透明底），`index.md` 里画廊是 6 列网格，点击可放大 |
 | 改文案或配色 | `.vitepress/theme/custom.css` |
+
+## 版本信息自动同步
+
+构建前会跑 `scripts/sync-release.mjs`，用 `GITHUB_TOKEN` 读本仓库的 Releases，把版本号、发布日期、安装包体积、条目写进这几个标记区：
+
+| 文件 | 标记 | 写入内容 |
+|---|---|---|
+| `changelog.md` | `AUTO:LATEST` | 最新正式版：版本号 + 徽标 + 日期 + 完整条目 |
+| `changelog.md` | `AUTO:DRAFT` | 内测版：只有版本号和「内测中」，不写任何条目 |
+| `download.md` | `AUTO:LATEST` | 最新正式版：版本号、日期、包体积、下载按钮、条目 |
+| `download.md` | `AUTO:DRAFT` | 内测版提示条 |
+| `index.md`、`public/homepage.html` | `AUTO:VERSION` | 当前正式版版本号 |
+
+几条规则：
+
+- **标记区不要手改**，改了下次构建会被覆盖；标记之外随便写。
+- 想控制某一版的排版，在 `.vitepress/release-notes/<tag>.md` 放这个版本的条目 HTML（`<p class="cl-sec">新增</p>` + `- 条目` 的形式），脚本会优先用它，不再解析 Release 正文。
+- 草稿（draft）Release 的正文**永远不会**进入站点或构建日志，只取版本号。GitHub 也不会为草稿触发 workflow，内测状态靠每小时的定时构建同步。
+- 脚本失败（无 token、限流、格式不认识）一律保持页面原样并让构建继续，不会因为 Release 读不到导致整站发不出去。
+- 事件触发：`release: published / released / edited / unpublished / deleted`，加上 `schedule`（每小时）和 `workflow_dispatch` 兜底。
 
 ## 已知待补
 
