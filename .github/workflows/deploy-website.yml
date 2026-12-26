@@ -6,6 +6,12 @@ on:
     paths:
       - 'website/**'
       - '.github/workflows/deploy-website.yml'
+  # 正式发布 / 预发布状态变化时重新构建，站点版本信息随 Release 自动更新
+  release:
+    types: [published, released, edited, unpublished, deleted]
+  # 兜底：每小时同步一次（GitHub 不会为草稿 Release 触发 workflow，内测中的版本靠这条）
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +32,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # release 事件可能落在 tag 上，站点必须从默认分支构建
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -36,6 +45,14 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # 从 Releases 同步版本号、发布日期、包体积与条目；草稿只取版本号
+      # 脚本自身保证失败不阻断构建（退出码恒为 0）
+      - name: Sync release info
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/sync-release.mjs
 
       - name: Build
         run: npm run build
