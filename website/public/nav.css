@@ -127,7 +127,8 @@ html.dark .nav-links,
 
 /* 页脚友情链接（首页与文档页共用） */
 .friend-links {
-  --fl-fg: rgba(40, 40, 40, 0.68);
+  --fl-fg: rgba(40, 40, 40, 0.62);
+  --fl-fg-h: rgba(20, 20, 20, 0.96);
   --fl-dim: rgba(40, 40, 40, 0.42);
   display: flex;
   flex-wrap: wrap;
@@ -141,7 +142,8 @@ html.dark .nav-links,
 }
 html.dark .friend-links,
 [data-theme='dark'] .friend-links {
-  --fl-fg: rgba(200, 200, 200, 0.66);
+  --fl-fg: rgba(200, 200, 200, 0.6);
+  --fl-fg-h: rgba(255, 255, 255, 0.92);
   --fl-dim: rgba(200, 200, 200, 0.38);
 }
 .friend-links .fl-label {
@@ -155,11 +157,30 @@ html.dark .friend-links,
   transition: color 0.2s ease;
 }
 .friend-links a:hover {
-  color: var(--vp-c-brand-1, #2b6cff);
-  text-decoration: underline;
+  color: var(--fl-fg-h);
+}
+/* 首页页脚：与品牌同行，靠右贴齐 */
+.ft-top .friend-links {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  justify-content: flex-end;
+}
+@media (max-width: 1000px) {
+  .ft-top .friend-links {
+    justify-content: flex-start;
+  }
 }
 /* 文档页页脚整体居中，友情链接跟着居中 */
 .VPFooter .friend-links {
   justify-content: center;
   margin: 10px auto 0;
+}
+/* VitePress 自带 .VPFooter[data-v] a 带下划线，优先级高于 .friend-links a，需压一层 */
+.VPFooter .friend-links a,
+.VPFooter .friend-links a:hover {
+  text-decoration: none;
+}
+.VPFooter .friend-links a:hover {
+  color: var(--fl-fg-h);
 }
