@@ -44,19 +44,6 @@ title: 下载
 
 更早版本的完整条目见[更新日志](changelog.html)。
 
-## 下载说明
-
-上面的按钮直接从本站下载，装的就是 GitHub Releases 上那个正式版，逐字节一致（同一签名）。历史版本仍在 [GitHub Releases](https://github.com/jiangshangwan/ClipboardFix/releases)。
-
-- 站内直下走的是 GitHub Pages，跨境链路在晚间容易变慢，按钮下方给了加速线路和 GitHub 直连，随时可切
-- 三条线路是同一份包，装之前可以拿页面上的 SHA-256 核一下；对不上就换回官方线路，别装
-- 模块内置断点续传，网络抖动后可以接着下，不必重头开始
-- 安装包通常 5~6 MB，正常网络下几秒即可完成
-
-::: warning 别用来路不明的第三方站
-网上流传的「HyperClipFix 汉化版」「绿色版」都是二改包。模块校验签名，装上去只会停用全部功能并打水印；剪贴板是最不该交给陌生人的数据，请只从本站或 GitHub Releases 下载。
-:::
-
 ## 环境确认
 
 | 检查项 | 要求 |
