@@ -877,18 +877,31 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 
 
 <script>
-/* 首屏与顶栏对位：文字左缘对齐搜索框，中间实机右缘对齐「开始使用」 */
+/* 首屏与顶栏对位：文字左缘对齐搜索框，中间实机右缘对齐「开始使用」的「用」字 */
 (function(){
   var inner=document.querySelector('.hero-inner'), stage=document.querySelector('.hs-stage'),
       left=document.querySelector('.hero-left'), srch=document.querySelector('.nav-search'),
       links=document.querySelectorAll('.nav-links a');
   if(!inner||!stage||!left||!links.length) return;
+  /* 取链接里「用」字左缘（无该字时退到最后一个字） */
+  function anchorX(a){
+    for(var i=0;i<a.childNodes.length;i++){
+      var n=a.childNodes[i];
+      if(n.nodeType===3&&n.nodeValue.trim()){
+        var s=n.nodeValue,idx=s.indexOf('用');
+        if(idx<0){var m=s.match(/\S\s*$/);idx=m?s.indexOf(m[0]):0;}
+        var r=document.createRange();r.setStart(n,idx);r.setEnd(n,idx+1);
+        return r.getBoundingClientRect().left;
+      }
+    }
+    return a.getBoundingClientRect().left;
+  }
   function fit(){
     if(window.innerWidth<=1100){inner.style.paddingLeft='';stage.style.right='';stage.style.left='';stage.style.width='';stage.style.height='';return;}
     stage.style.width='';stage.style.height='';stage.style.left='';stage.style.right='';
     inner.style.paddingLeft=Math.round(srch?srch.getBoundingClientRect().left:184)+'px';
     var nat=parseFloat(getComputedStyle(stage).width)||0;
-    var fl=links[0].getBoundingClientRect().left;
+    var fl=anchorX(links[0]);
     var tr=left.getBoundingClientRect().right;
     var vw=window.innerWidth;
     var gap=Math.max(16,Math.min(40,vw*0.024));
