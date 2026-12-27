@@ -46,6 +46,13 @@ jobs:
       - name: Install
         run: npm ci
 
+      # 把最新正式版 APK 取到 public/downloads/，让用户站内直下；失败则按钮回落 GitHub
+      - name: Fetch release APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/fetch-release-apk.mjs
+
       # 从 Releases 同步版本号、发布日期、包体积与条目；草稿只取版本号
       # 脚本自身保证失败不阻断构建（退出码恒为 0）
       - name: Sync release info
