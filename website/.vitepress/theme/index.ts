@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 import './home.css'
 import './doc.css'
+// @ts-ignore —— 站点导航唯一来源，首页构建脚本也用这一份
+import { navHTML } from '../../nav.mjs'
 
 /* 截图画廊点击放大：零依赖，仅对 .shot-item 内的图片生效 */
 function installLightbox() {
@@ -303,6 +305,23 @@ function installProgress() {
   update()
 }
 
+/* 顶栏链接：桌面端隐藏 VitePress 自带菜单，改注入 nav.mjs 生成的同一份 DOM，
+   首页与文档页从此只有一套导航结构与样式（nav.css）。 */
+function installSharedNav() {
+  if (typeof document === 'undefined') return
+  const bar = document.querySelector('.VPNavBar .content-body')
+  if (!bar || bar.querySelector('.nav-links')) return
+  const menu = bar.querySelector('.VPNavBarMenu') as HTMLElement | null
+  if (menu) menu.style.display = 'none'
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
+  const holder = document.createElement('div')
+  holder.innerHTML = navHTML({ base })
+  const node = holder.firstElementChild as HTMLElement | null
+  if (!node) return
+  if (menu && menu.parentElement === bar) bar.insertBefore(node, menu)
+  else bar.appendChild(node)
+}
+
 /* 顶栏滚动状态 */
 function installNavScroll() {
   if (typeof document === 'undefined') return
@@ -354,6 +373,7 @@ export default {
       installReveal()
       installCardSpotlight()
       installNavScroll()
+      installSharedNav()
       installProgress()
       installHeroParallax()
       installHeroNav()

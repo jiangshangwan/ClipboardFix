@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="nav.css">
 <title>HyperClipFix · 让第三方输入法重新拥有剪贴板</title>
 <script>try{var _t=localStorage.getItem('vitepress-theme-appearance')||localStorage.getItem('hcf-theme');document.documentElement.setAttribute('data-theme',_t==='light'?'light':_t==='dark'?'dark':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
 <style>
@@ -123,10 +124,6 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .nav-search svg{width:13px;height:13px;flex-shrink:0;color:var(--search-icon)}
 .nav-search .txt{font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:12.5px;color:var(--search-text);flex:1;white-space:nowrap}
 .nav-search .kbd{padding:1px 6px;border-radius:4px;background:var(--kbd-bg);border:1px solid var(--kbd-border);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--kbd-text)}
-.nav-links{display:flex;gap:0;margin-left:auto;flex-shrink:0}
-.nav-links a{color:var(--nav-link);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:8px;transition:all .25s;display:flex;align-items:center;gap:3px;white-space:nowrap}
-.nav-links a:hover{color:var(--nav-link-hover);background:var(--nav-link-bg)}
-.nav-links a .arr{font-size:9px;opacity:.35}
 .nav-sep{width:1px;height:22px;background:var(--nav-sep);margin:0 10px;flex-shrink:0}
 .nav-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .theme-toggle{width:52px;height:28px;border-radius:14px;background:var(--theme-pill-bg);border:1px solid var(--theme-pill-border);display:flex;align-items:center;cursor:pointer;padding:3px;position:relative;transition:all .35s var(--ease);flex-shrink:0}
@@ -331,13 +328,6 @@ footer{border-top:1px solid var(--footer-border);padding:44px 56px;display:flex;
 
 /* ===== 新增：导航下拉 / 移动菜单 / 搜索浮层 / 页脚 ===== */
 .nav-search{border:1px solid var(--search-border);background:var(--search-bg);font-family:inherit;text-align:left}
-.nav-drop{position:relative}
-.nav-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:184px;padding:8px;border-radius:12px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:all .28s var(--ease);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-drop-menu::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
-.nav-drop:hover .nav-drop-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.nav-drop-menu a{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--nav-link-hover)}
-.nav-drop-menu .nd-label{padding:10px 12px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary);opacity:.6}
-.nav-drop-menu .nd-label:first-child{padding-top:4px}
 .nav-burger{display:none;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.25s}
 .nav-burger:hover{background:var(--nav-link-bg)}
 .nav-burger span{display:block;width:15px;height:1.6px;border-radius:2px;background:var(--icon-btn);transition:.3s var(--ease)}
@@ -499,26 +489,7 @@ footer{display:block;padding:0 56px 40px}
 <nav id="nv">
   <a class="nav-brand" href="/ClipboardFix/" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
   <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd">Ctrl K</div></button>
-  <div class="nav-links">
-    <div class="nav-drop">
-      <a href="guide/install.html">开始使用 <span class="arr">▾</span></a>
-      <div class="nav-drop-menu">
-        <div class="nd-label">指南</div>
-        <a href="guide/install.html">安装与激活</a>
-        <a href="guide/features.html">功能说明</a>
-        <a href="guide/faq.html">常见问题</a>
-        <div class="nd-label">版本</div>
-        <a href="download.html">下载</a>
-        <a href="changelog.html">更新日志</a>
-        <div class="nd-label">协议</div>
-        <a href="legal/user-agreement.html">用户协议</a>
-        <a href="legal/disclaimer.html">免责声明</a>
-        <a href="legal/privacy.html">隐私政策</a>
-      </div>
-    </div>
-    <a href="community.html">社群</a>
-    <a href="donate.html">捐赠</a>
-  </div>
+  <!--HCF_NAV-->
   <div class="nav-sep"></div>
   <div class="nav-right">
     <div class="theme-toggle" id="themeToggle" title="切换深色/浅色模式"><div class="toggle-thumb"><svg class="thumb-sun" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="thumb-moon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div></div>
@@ -527,17 +498,7 @@ footer{display:block;padding:0 56px 40px}
   </div>
 </nav>
 <div class="nav-drawer" id="navDrawer">
-  <div class="nd-label drawer">开始使用</div>
-  <a href="guide/install.html">安装与激活</a>
-  <a href="guide/features.html">功能说明</a>
-  <a href="guide/faq.html">常见问题</a>
-  <a href="download.html">下载</a>
-  <a href="changelog.html">更新日志</a>
-  <a href="legal/user-agreement.html">用户协议</a>
-  <a href="legal/disclaimer.html">免责声明</a>
-  <a href="legal/privacy.html">隐私政策</a>
-  <a href="community.html">社群与反馈</a>
-  <a href="donate.html">捐赠</a>
+  <!--HCF_NAV_DRAWER-->
 </div>
 <div class="srch" id="srch" hidden>
   <div class="srch-box" role="dialog" aria-label="搜索文档">

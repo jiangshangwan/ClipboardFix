@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { viteNav } from '../nav.mjs'
 
 const REPO = 'https://github.com/jiangshangwan/ClipboardFix'
 const RELEASES = `${REPO}/releases`
@@ -30,6 +31,7 @@ export default defineConfig({
 
   head: [
     ['script', {}, NAV_SCRIPT],
+    ['link', { rel: 'stylesheet', href: `${BASE}nav.css` }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
     ['link', { rel: 'icon', href: `${BASE}favicon.ico`, sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
@@ -62,38 +64,8 @@ export default defineConfig({
     logo: '/logo.png',
     siteTitle: 'HyperClipFix',
 
-    nav: [
-      {
-        text: '开始使用',
-        items: [
-          {
-            text: '指南',
-            items: [
-              { text: '安装与激活', link: '/guide/install' },
-              { text: '功能说明', link: '/guide/features' },
-              { text: '常见问题', link: '/guide/faq' }
-            ]
-          },
-          {
-            text: '版本',
-            items: [
-              { text: '下载', link: '/download' },
-              { text: '更新日志', link: '/changelog' }
-            ]
-          },
-          {
-            text: '协议',
-            items: [
-              { text: '用户协议', link: '/legal/user-agreement' },
-              { text: '免责声明', link: '/legal/disclaimer' },
-              { text: '隐私政策', link: '/legal/privacy' }
-            ]
-          }
-        ]
-      },
-      { text: '社群', link: '/community' },
-      { text: '捐赠', link: '/donate' }
-    ],
+    // 导航结构统一由 nav.mjs 提供，桌面端链接由主题注入 navHTML，这里只管抽屉
+    nav: viteNav(),
 
     sidebar: {
       '/guide/': [

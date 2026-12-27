@@ -1,0 +1,126 @@
+/* 站点导航样式：homepage.html 与文档页共用同一份，改这里两边一起变。
+   颜色用 .nav-links 上的局部变量，不依赖首页的 data-theme 变量体系，
+   所以文档页（html.dark）与首页（data-theme）都能直接吃。 */
+
+.nav-links {
+  --nl-fg: rgba(40, 40, 40, 0.6);
+  --nl-fg-h: #1a1a1a;
+  --nl-bg: rgba(0, 0, 0, 0.05);
+  --nl-panel: rgba(255, 255, 255, 0.96);
+  --nl-panel-b: rgba(0, 0, 0, 0.08);
+  --nl-panel-t: rgba(40, 40, 40, 0.5);
+  --nl-panel-shadow: 0 24px 60px rgba(23, 28, 40, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+html.dark .nav-links,
+[data-theme='dark'] .nav-links {
+  --nl-fg: rgba(200, 200, 200, 0.6);
+  --nl-fg-h: #fff;
+  --nl-bg: rgba(255, 255, 255, 0.06);
+  --nl-panel: rgba(20, 20, 24, 0.96);
+  --nl-panel-b: rgba(255, 255, 255, 0.1);
+  --nl-panel-t: rgba(200, 200, 200, 0.45);
+  --nl-panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.nav-links a {
+  color: var(--nl-fg);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--nl-fg-h);
+  background: var(--nl-bg);
+}
+
+.nav-links a .arr {
+  font-size: 9px;
+  opacity: 0.35;
+}
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 184px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--nl-panel);
+  border: 1px solid var(--nl-panel-b);
+  box-shadow: var(--nl-panel-shadow);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 30;
+}
+
+/* 触发区与面板之间的 12px 缝隙也要能接住鼠标，否则一离开按钮面板就关 */
+.nav-drop-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.nav-drop:hover .nav-drop-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-drop-menu a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--nl-fg-h);
+}
+
+.nav-drop-menu a:hover {
+  background: var(--nl-bg);
+}
+
+.nav-drop-menu .nd-label {
+  padding: 10px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--nl-panel-t);
+}
+
+.nav-drop-menu .nd-label:first-child {
+  padding-top: 4px;
+}
+
+/* 窄屏交给各端自己的抽屉：文档页 VitePress 汉堡（<768px），首页自绘汉堡（<1000px，
+   由 homepage.html 里的媒体查询再收一道）。 */
+@media (max-width: 767.98px) {
+  .nav-links {
+    display: none;
+  }
+}
