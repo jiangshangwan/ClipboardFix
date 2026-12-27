@@ -163,6 +163,10 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
   right:calc(420px - .3265 * var(--sh))}
 .hs-ph{position:absolute;display:block;filter:drop-shadow(0 46px 62px rgba(22,30,50,.30)) drop-shadow(0 8px 14px rgba(22,30,50,.14))}
 .hs-ph img{display:block;width:100%;height:auto}
+/* 实机图呼吸：与旧版 Logo 同节奏（8s 缓入缓出、起落 14px，按画布等比缩放） */
+.hs-ph img,.hs-ph .hs-glass{animation:hsBreathe 8s ease-in-out infinite;will-change:transform}
+@keyframes hsBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--sh) * -.0155))}}
+@media (prefers-reduced-motion: reduce){.hs-ph img,.hs-ph .hs-glass{animation:none}}
 .hs-glass{position:absolute;inset:0;pointer-events:none;border-radius:8.4%/4.06%;
   background:linear-gradient(120deg,rgba(255,255,255,.30) 8%,transparent 34%,transparent 70%,rgba(255,255,255,.16) 96%);
   mix-blend-mode:screen}
