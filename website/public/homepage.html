@@ -158,24 +158,24 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .hero-icon-wrap{position:relative;width:min(380px,32vw);height:min(380px,32vw)}
 .hero-icon-wrap svg{width:100%;height:100%;animation:lgF 8s ease-in-out infinite}
 /* 首屏实机三机（方案 C2 静态站位，随列宽等比缩放） */
-.hs-stage{--sh:min(900px,calc(100vh - 80px),calc(46vw / .845));
-  position:absolute;top:50%;transform:translateY(-50%);height:var(--sh);width:calc(var(--sh) * .845);z-index:1;
-  right:calc(420px - .2869 * var(--sh))}
+.hs-stage{--sh:min(900px,calc(100vh - 80px),calc(52vw / 1.089));
+  position:absolute;top:50%;transform:translateY(-50%);height:var(--sh);width:calc(var(--sh) * 1.089);z-index:1;
+  right:calc(420px - .3265 * var(--sh))}
 .hs-ph{position:absolute;display:block;filter:drop-shadow(0 46px 62px rgba(22,30,50,.30)) drop-shadow(0 8px 14px rgba(22,30,50,.14))}
 .hs-ph img{display:block;width:100%;height:auto}
 .hs-glass{position:absolute;inset:0;pointer-events:none;border-radius:8.4%/4.06%;
   background:linear-gradient(120deg,rgba(255,255,255,.30) 8%,transparent 34%,transparent 70%,rgba(255,255,255,.16) 96%);
   mix-blend-mode:screen}
-.hs-ph.l{left:3.421%;top:21.778%;width:29.211%;transform:rotate(-7deg);z-index:1;
-  filter:drop-shadow(0 26px 38px rgba(22,30,50,.18)) brightness(.99)}
-.hs-ph.c{left:30.263%;top:16.667%;width:35.789%;z-index:3}
-.hs-ph.r{left:61.579%;top:33.333%;width:29.211%;transform:rotate(7deg);z-index:1;
-  filter:drop-shadow(0 26px 38px rgba(22,30,50,.18)) brightness(.99)}
+.hs-ph.l{left:9.796%;top:6.667%;width:21.837%;transform:rotate(-6deg);z-index:1;
+  filter:drop-shadow(0 26px 38px rgba(22,30,50,.16)) brightness(.99)}
+.hs-ph.c{left:36.735%;top:13.333%;width:30.612%;z-index:5}
+.hs-ph.f{left:1.633%;top:40.889%;width:20.408%;transform:rotate(-8deg);z-index:2;
+  filter:drop-shadow(0 26px 40px rgba(22,30,50,.20))}
+.hs-ph.r{left:71.837%;top:32.222%;width:20.408%;transform:rotate(8deg);z-index:3;
+  filter:drop-shadow(0 26px 38px rgba(22,30,50,.16)) brightness(.99)}
 .hs-ground{position:absolute;border-radius:50%;filter:blur(38px);
   background:radial-gradient(closest-side,rgba(34,42,66,.22),transparent 70%);
   left:32.368%;top:81.556%;width:42.895%;height:5.778%}
-.hs-ground.two{left:6.842%;top:75.333%;width:27.105%;height:4.444%;opacity:.45}
-.hs-ground.three{left:65%;top:87.333%;width:27.105%;height:4.444%;opacity:.45}
 html.dark .hs-ground{filter:blur(46px);background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 72%)}
 html.dark .hs-ph{filter:drop-shadow(0 46px 62px rgba(0,0,0,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 html.dark .hs-ph.l,html.dark .hs-ph.r{filter:drop-shadow(0 26px 40px rgba(0,0,0,.55)) brightness(1)}
@@ -348,9 +348,9 @@ footer{border-top:1px solid var(--footer-border);padding:44px 56px;display:flex;
 .rv{opacity:0;transform:translateY(36px);transition:all .9s var(--ease)}
 .rv.vis{opacity:1;transform:translateY(0)}
 @media(max-width:1100px){.hero-inner{flex-direction:column;padding:120px 40px 60px;text-align:center}.hero-desc{margin:0 auto 44px}.hero-actions{justify-content:center}.hero-right{order:-1}.hero-icon-wrap{width:200px;height:200px}.hero-scroll{text-align:center}
-  .hs-stage{position:static;transform:none;width:min(320px,64vw);height:auto;aspect-ratio:760/900;margin:0 auto 8px;right:auto} .hero-inner{padding:96px 32px 56px}
-  .hs-ph.l,.hs-ph.r,.hs-ground{display:none}
-  .hs-ph.c{position:relative;left:auto;top:auto;width:min(300px,52vw)}}
+  .hs-stage{position:static;transform:none;width:min(320px,64vw);height:auto;aspect-ratio:980/900;margin:0 auto 8px;right:auto} .hero-inner{padding:96px 32px 56px}
+  .hs-ph.l,.hs-ph.f,.hs-ph.r,.hs-ground{display:none}
+  .hs-ph.c{position:relative;left:auto;top:auto;width:min(300px,58vw)}}
 @media(max-width:1000px){.f-grid{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr;gap:36px}.sc.rev{direction:ltr}nav{padding:0 16px;gap:10px}.nav-search{display:none}.nav-links{display:none}section{padding:100px 24px}}
 @media(max-width:600px){.f-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column;align-items:center}}
 
@@ -545,10 +545,11 @@ footer{display:block;padding:0 56px 40px}
       <div class="hero-scroll">SCROLL</div>
     </div>
     <div class="hero-right"><div class="hs-stage">
-  <div class="hs-ground two"></div><div class="hs-ground three"></div><div class="hs-ground"></div>
+  <div class="hs-ground"></div>
   <div class="hs-ph l"><img src="shots/panel-features.webp" alt="HyperClipFix 功能页" loading="eager"><span class="hs-glass"></span></div>
-  <div class="hs-ph c"><img src="shots/panel-notes.webp" alt="HyperClipFix 剪贴板面板" loading="eager"><span class="hs-glass"></span></div>
+  <div class="hs-ph f"><img src="shots/panel-notes.webp" alt="HyperClipFix 图片笔记与剪贴板面板" loading="eager"><span class="hs-glass"></span></div>
   <div class="hs-ph r"><img src="shots/panel-about.webp" alt="HyperClipFix 关于页" loading="eager"><span class="hs-glass"></span></div>
+  <div class="hs-ph c"><img src="shots/panel-switch.webp" alt="HyperClipFix 滑动选词" loading="eager"><span class="hs-glass"></span></div>
 </div></div>
   </div>
 </div>
@@ -891,15 +892,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
     var tr=left.getBoundingClientRect().right;
     var vw=window.innerWidth;
     var gap=Math.max(16,Math.min(40,vw*0.024));
-    var alignW=(fl-tr-gap)/0.6605;                 /* 右缘对齐可用宽度 */
-    var fitW=(vw-24-tr-gap)/0.9079;                /* 贴文字摆放时可容纳宽度 */
+    var alignW=(fl-tr-gap)/0.6735;                 /* 右缘对齐可用宽度 */
+    var fitW=(vw-48-tr-gap)/0.9225;                /* 贴文字摆放时可容纳宽度 */
     if(alignW>=nat*0.72&&alignW<=fitW+1){         /* 能对齐且不变形：两端严格对位 */
       var w=Math.min(nat,alignW);
-      stage.style.width=w+'px';stage.style.height=(w/0.845)+'px';
-      stage.style.right=Math.round(vw-fl-0.3395*w)+'px';
+      stage.style.width=w+'px';stage.style.height=(w/1.089)+'px';
+      stage.style.right=Math.round(vw-fl-0.3265*w)+'px';
     }else{                                        /* 窗口太窄：紧贴文字，右侧留边 */
       var w2=Math.min(nat,fitW);
-      stage.style.width=w2+'px';stage.style.height=(w2/0.845)+'px';
+      stage.style.width=w2+'px';stage.style.height=(w2/1.089)+'px';
       stage.style.left=Math.round(tr+gap)+'px';stage.style.right='auto';
     }
   }
