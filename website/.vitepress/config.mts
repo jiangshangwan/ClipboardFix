@@ -63,15 +63,32 @@ export default defineConfig({
     siteTitle: 'HyperClipFix',
 
     nav: [
-      { text: '指南', link: '/guide/install', activeMatch: '/guide/' },
-      { text: '下载', link: '/download' },
-      { text: '更新日志', link: '/changelog' },
       {
-        text: '协议',
+        text: '开始使用',
         items: [
-          { text: '用户协议', link: '/legal/user-agreement' },
-          { text: '免责声明', link: '/legal/disclaimer' },
-          { text: '隐私政策', link: '/legal/privacy' }
+          {
+            text: '指南',
+            items: [
+              { text: '安装与激活', link: '/guide/install' },
+              { text: '功能说明', link: '/guide/features' },
+              { text: '常见问题', link: '/guide/faq' }
+            ]
+          },
+          {
+            text: '版本',
+            items: [
+              { text: '下载', link: '/download' },
+              { text: '更新日志', link: '/changelog' }
+            ]
+          },
+          {
+            text: '协议',
+            items: [
+              { text: '用户协议', link: '/legal/user-agreement' },
+              { text: '免责声明', link: '/legal/disclaimer' },
+              { text: '隐私政策', link: '/legal/privacy' }
+            ]
+          }
         ]
       },
       { text: '社群', link: '/community' },

@@ -332,10 +332,12 @@ footer{border-top:1px solid var(--footer-border);padding:44px 56px;display:flex;
 /* ===== 新增：导航下拉 / 移动菜单 / 搜索浮层 / 页脚 ===== */
 .nav-search{border:1px solid var(--search-border);background:var(--search-bg);font-family:inherit;text-align:left}
 .nav-drop{position:relative}
-.nav-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:152px;padding:8px;border-radius:12px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:all .28s var(--ease);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:184px;padding:8px;border-radius:12px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:all .28s var(--ease);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .nav-drop-menu::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
 .nav-drop:hover .nav-drop-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.nav-drop-menu a{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--nav-link)}
+.nav-drop-menu a{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--nav-link-hover)}
+.nav-drop-menu .nd-label{padding:10px 12px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary);opacity:.6}
+.nav-drop-menu .nd-label:first-child{padding-top:4px}
 .nav-burger{display:none;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.25s}
 .nav-burger:hover{background:var(--nav-link-bg)}
 .nav-burger span{display:block;width:15px;height:1.6px;border-radius:2px;background:var(--icon-btn);transition:.3s var(--ease)}
@@ -345,6 +347,7 @@ body.menu-open .nav-burger span:last-child{transform:translateY(-3.3px) rotate(-
 body.menu-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
 .nav-drawer a{padding:13px 4px;font-size:14.5px;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid var(--divider)}
 .nav-drawer a:last-child{border-bottom:0}
+.nav-drawer .nd-label{padding:14px 4px 2px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary);opacity:.6}
 .srch{position:fixed;inset:0;z-index:1200;display:flex;justify-content:center;padding:88px 16px 16px;background:rgba(5,7,12,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .srch[hidden]{display:none}
 .srch-box{width:min(680px,100%);height:max-content;max-height:min(72vh,560px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 40px 90px rgba(0,0,0,.45);animation:srchIn .28s var(--ease)}
@@ -497,12 +500,17 @@ footer{display:block;padding:0 56px 40px}
   <a class="nav-brand" href="/ClipboardFix/" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
   <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd">Ctrl K</div></button>
   <div class="nav-links">
-    <a href="guide/install.html">指南</a>
-    <a href="download.html">下载</a>
-    <a href="changelog.html">更新日志</a>
     <div class="nav-drop">
-      <a href="legal/user-agreement.html">协议 <span class="arr">▾</span></a>
+      <a href="guide/install.html">开始使用 <span class="arr">▾</span></a>
       <div class="nav-drop-menu">
+        <div class="nd-label">指南</div>
+        <a href="guide/install.html">安装与激活</a>
+        <a href="guide/features.html">功能说明</a>
+        <a href="guide/faq.html">常见问题</a>
+        <div class="nd-label">版本</div>
+        <a href="download.html">下载</a>
+        <a href="changelog.html">更新日志</a>
+        <div class="nd-label">协议</div>
         <a href="legal/user-agreement.html">用户协议</a>
         <a href="legal/disclaimer.html">免责声明</a>
         <a href="legal/privacy.html">隐私政策</a>
@@ -519,7 +527,8 @@ footer{display:block;padding:0 56px 40px}
   </div>
 </nav>
 <div class="nav-drawer" id="navDrawer">
-  <a href="guide/install.html">指南 · 安装与激活</a>
+  <div class="nd-label drawer">开始使用</div>
+  <a href="guide/install.html">安装与激活</a>
   <a href="guide/features.html">功能说明</a>
   <a href="guide/faq.html">常见问题</a>
   <a href="download.html">下载</a>
