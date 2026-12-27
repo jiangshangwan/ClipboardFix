@@ -3,7 +3,7 @@ import './custom.css'
 import './home.css'
 import './doc.css'
 // @ts-ignore —— 站点导航唯一来源，首页构建脚本也用这一份
-import { navHTML } from '../../nav.mjs'
+import { navHTML, friendLinksHTML } from '../../nav.mjs'
 
 /* 截图画廊点击放大：零依赖，仅对 .shot-item 内的图片生效 */
 function installLightbox() {
@@ -322,6 +322,18 @@ function installSharedNav() {
   else bar.appendChild(node)
 }
 
+/* 页脚友情链接：文档页页脚由 VitePress 渲染，这里把同一份链接贴进 .VPFooter */
+function installFooterFriends() {
+  if (typeof document === 'undefined') return
+  const footer = document.querySelector('.VPFooter')
+  if (!footer || footer.querySelector('.friend-links')) return
+  const host = footer.querySelector('.container') || footer
+  const holder = document.createElement('div')
+  holder.innerHTML = friendLinksHTML()
+  const node = holder.firstElementChild
+  if (node) host.insertBefore(node, host.firstChild)
+}
+
 /* 顶栏滚动状态 */
 function installNavScroll() {
   if (typeof document === 'undefined') return
@@ -374,6 +386,7 @@ export default {
       installCardSpotlight()
       installNavScroll()
       installSharedNav()
+      installFooterFriends()
       installProgress()
       installHeroParallax()
       installHeroNav()

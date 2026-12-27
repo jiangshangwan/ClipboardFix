@@ -124,3 +124,42 @@ html.dark .nav-links,
     display: none;
   }
 }
+
+/* 页脚友情链接（首页与文档页共用） */
+.friend-links {
+  --fl-fg: rgba(40, 40, 40, 0.68);
+  --fl-dim: rgba(40, 40, 40, 0.42);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto 14px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+html.dark .friend-links,
+[data-theme='dark'] .friend-links {
+  --fl-fg: rgba(200, 200, 200, 0.66);
+  --fl-dim: rgba(200, 200, 200, 0.38);
+}
+.friend-links .fl-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--fl-dim);
+}
+.friend-links a {
+  color: var(--fl-fg);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.friend-links a:hover {
+  color: var(--vp-c-brand-1, #2b6cff);
+  text-decoration: underline;
+}
+/* 文档页页脚整体居中，友情链接跟着居中 */
+.VPFooter .friend-links {
+  justify-content: center;
+  margin: 10px auto 0;
+}

@@ -115,3 +115,21 @@ export function navDrawerHTML(opts = {}) {
   }
   return out.join('\n  ')
 }
+
+/** 友情链接：首页与文档页页脚共用这一份 */
+export const FRIEND_LINKS = [
+  ['SukiSU Nova', 'https://sukisu.org/zh/'],
+  ['KernelSU', 'https://kernelsu.org/zh_CN/'],
+  ['Magisk', 'https://www.magisk.cn/'],
+  ['APatch', 'https://apatch.app/'],
+  ['LSPosed', 'https://lsposed.cn/'],
+  ['酷安', 'https://www.coolapk.com/']
+]
+
+export function friendLinksHTML() {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const links = FRIEND_LINKS.map(
+    ([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`
+  ).join('')
+  return `<div class="friend-links"><span class="fl-label">友情链接</span>${links}</div>`
+}
