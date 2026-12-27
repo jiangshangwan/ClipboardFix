@@ -49,7 +49,7 @@ title: 下载
 | 检查项 | 要求 |
 |---|---|
 | 系统 | HyperOS 3.0 ~ 4.x |
-| Root | 已获取，且为 KernelSU / Magisk / APatch 任一 |
+| Root | 已获取，且为 KernelSU /SukiSU Nova / Magisk / APatch 等其他 |
 | 框架 | LSPosed，且管理器显示 API 版本 ≥ 102 |
 | 组件 | 剪贴板和常用语 ≥ V5.8.1 |
 

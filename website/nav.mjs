@@ -36,6 +36,7 @@ export const NAV_ITEMS = [
     ]
   },
   { text: '社群', slug: 'community' },
+  { text: '团队', slug: 'team' },
   { text: '捐赠', slug: 'donate' }
 ]
 

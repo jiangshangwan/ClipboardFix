@@ -1367,3 +1367,58 @@ body {
   border-color: var(--vp-c-brand-1) !important;
   color: #0d1119 !important;
 }
+
+/* 团队页：参考 sukiSU 团队页的成员卡格，头像在上、名字与角色在下 */
+.hcf-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 26px 0 10px;
+}
+.tm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 26px 18px 22px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 18px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+a.tm-card:hover {
+  border-color: #c9d6ee;
+  transform: translateY(-2px);
+}
+.tm-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 12px;
+}
+.tm-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  line-height: 1.5;
+}
+.tm-role {
+  font-size: 0.86rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+.tm-note {
+  font-size: 0.78rem;
+  color: var(--vp-c-text-3);
+  line-height: 1.6;
+}
+@media (max-width: 520px) {
+  .hcf-team {
+    grid-template-columns: 1fr;
+  }
+}
