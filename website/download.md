@@ -46,9 +46,9 @@ title: 下载
 
 ## 下载说明
 
-GitHub 直链在国内经常下载很慢甚至中断。建议：
+上面的按钮直接从本站下载，装的就是 GitHub Releases 上那个正式版，逐字节一致（同一签名）。历史版本仍在 [GitHub Releases](https://github.com/jiangshangwan/ClipboardFix/releases)。
 
-- 优先使用你常用的 GitHub 加速代理，把 Releases 页面地址贴进去
+- 本站流量有限，人多时速度可能一般，慢的话改走 GitHub
 - 模块内置断点续传，网络抖动后可以接着下，不必重头开始
 - 安装包通常 5~6 MB，正常网络下几秒即可完成
 

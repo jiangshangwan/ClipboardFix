@@ -139,14 +139,21 @@ function renderLatest(release, tag, { level, compact }) {
   const dateLine = compact
     ? date
     : [date ? `发布于 ${date}` : '', size ? `安装包 ${size}` : ''].filter(Boolean).join(' · ')
-  const dlHref = release.prerelease
-    ? `${REPO_URL}/releases/tag/${tag}`
-    : `${REPO_URL}/releases/latest`
+  // 构建前 fetch-release-apk.mjs 会把正式版 APK 放进 public/downloads/，
+  // 有本地文件就站内直下，没有则回落到 GitHub Releases
+  const apk = (release.assets || []).find((a) => /\.apk$/i.test(a.name || ''))
+  const localApk = apk && fs.existsSync(path.join(ROOT, 'public/downloads', apk.name))
+  const dlHref = localApk
+    ? `downloads/${apk.name}`
+    : release.prerelease
+      ? `${REPO_URL}/releases/tag/${tag}`
+      : `${REPO_URL}/releases/latest`
+  const dlAttr = localApk ? ' download' : ''
   const buttons = compact
     ? ''
     : [
         '<div class="hcf-dl">',
-        `  <a class="primary" href="${dlHref}">下载 ${tag}</a>`,
+        `  <a class="primary" href="${dlHref}"${dlAttr}>下载 ${tag}</a>`,
         `  <a class="ghost" href="${REPO_URL}/releases">全部历史版本</a>`,
         '</div>',
       ].join('\n')
