@@ -137,25 +137,6 @@ const MIRRORS = [
   { name: '加速线路 B', wrap: (u) => `https://ghproxy.net/${u}` },
 ]
 
-function renderDownloadHelp(apk, release, tag) {
-  if (!apk) return ''
-  const digest = String(apk.digest || '').replace(/^sha256:/i, '')
-  const assetUrl = `${REPO_URL}/releases/download/${tag}/${encodeURIComponent(apk.name)}`
-  const localApk = fs.existsSync(path.join(ROOT, 'public/downloads', apk.name))
-  const lines = []
-  if (/^[0-9a-f]{64}$/i.test(digest)) {
-    lines.push(`<p class="dl-verify">SHA-256 · <code>${digest}</code></p>`)
-  }
-  const links = []
-  if (localApk) links.push(`<a href="downloads/${apk.name}" download>本站直下</a>`)
-  links.push(`<a href="${MIRRORS[1].wrap(assetUrl)}">${MIRRORS[1].name}</a>`)
-  links.push(`<a href="${assetUrl}">GitHub 直连</a>`)
-  lines.push(
-    `<p class="dl-alt">主按钮走实测最快的${MIRRORS[0].name}；慢或想核对来源，换：${links.join(' · ')}。加速线路由第三方转发，若校验值对不上请改用官方线路。</p>`,
-  )
-  return lines.join('\n')
-}
-
 function renderLatest(release, tag, { level, compact }) {
   const badged = release.prerelease
     ? `${level} ${tag} <span class="hcf-badge warn">预览版</span>`
@@ -166,10 +147,8 @@ function renderLatest(release, tag, { level, compact }) {
   const dateLine = compact
     ? date
     : [date ? `发布于 ${date}` : '', size ? `安装包 ${size}` : ''].filter(Boolean).join(' · ')
-  // 构建前 fetch-release-apk.mjs 会把正式版 APK 放进 public/downloads/，
-  // 有本地文件就站内直下，没有则回落到 GitHub Releases
   const apk = (release.assets || []).find((a) => /\.apk$/i.test(a.name || ''))
-  // 有资产就直连加速线路 A（最快），拿不到资产时才回落到 Release 页面
+  // 主按钮直连加速线路 A（用户实测最快），拿不到资产时才回落到 Release 页面
   const assetUrl = apk
     ? `${REPO_URL}/releases/download/${tag}/${encodeURIComponent(apk.name)}`
     : ''
@@ -178,17 +157,15 @@ function renderLatest(release, tag, { level, compact }) {
     : release.prerelease
       ? `${REPO_URL}/releases/tag/${tag}`
       : `${REPO_URL}/releases/latest`
-  const dlAttr = ''
   const buttons = compact
     ? ''
     : [
         '<div class="hcf-dl">',
-        `  <a class="primary" href="${dlHref}"${dlAttr}>下载 ${tag}</a>`,
+        `  <a class="primary" href="${dlHref}">下载 ${tag}</a>`,
         `  <a class="ghost" href="${REPO_URL}/releases">全部历史版本</a>`,
         '</div>',
       ].join('\n')
-  const dlHelp = compact ? '' : renderDownloadHelp(apk, release, tag)
-  return [badged, dateLine, buttons, dlHelp, sections].filter(Boolean).join('\n\n')
+  return [badged, dateLine, buttons, sections].filter(Boolean).join('\n\n')
 }
 
 function renderDraftBlock({ level, drafts, withNote }) {

@@ -434,38 +434,6 @@ html:not(.dark) .VPHomeHero .name {
   border-color: var(--vp-c-text-1);
 }
 
-/* 下载页：校验值与备用线路 */
-.dl-verify {
-  margin: 0 0 6px;
-  font-size: 0.76rem;
-  line-height: 1.7;
-  color: var(--vp-c-text-2);
-}
-.dl-verify code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem !important;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--vp-c-text-1) !important;
-  background: transparent !important;
-  padding: 0 !important;
-  word-break: break-all;
-}
-.dl-alt {
-  margin: 0 0 20px;
-  font-size: 0.82rem;
-  line-height: 1.8;
-  color: var(--vp-c-text-2);
-}
-.dl-alt a {
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-.dl-alt a:hover {
-  border-bottom-color: currentColor;
-}
-
 /* 内测版提示 */
 .dl-draft {
   margin: 14px 0 20px;

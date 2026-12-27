@@ -5,7 +5,7 @@ title: 下载
 <div class="hcf-ph">
   <p class="ph-k">下载 · Download</p>
   <h1>下载</h1>
-  <p class="ph-lead">最新正式版可直接在本页下载，无需跳转；安装包同时是模块本体与配置界面，安装后在 LSPosed 中激活即可。历史版本仍在 GitHub Releases。</p>
+  <p class="ph-lead">最新正式版点一下即可下载，无需跳转页面；安装包同时是模块本体与配置界面，安装后在 LSPosed 中激活即可。历史版本仍在 GitHub Releases。</p>
 </div>
 
 ## 当前版本
