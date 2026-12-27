@@ -129,6 +129,31 @@ function replaceZone(file, name, content) {
 
 /* ---------------- 渲染 ---------------- */
 
+// 下载加速线路：第三方只做转发，包体与 GitHub 资产逐字节一致。
+// 换了线路务必本地 sha256 核对一遍再上线。
+const MIRRORS = [
+  { name: '加速线路 A', wrap: (u) => `https://gh-proxy.com/${u}` },
+  { name: '加速线路 B', wrap: (u) => `https://ghproxy.net/${u}` },
+]
+
+function renderDownloadHelp(apk, release, tag) {
+  if (!apk) return ''
+  const digest = String(apk.digest || '').replace(/^sha256:/i, '')
+  const assetUrl = `${REPO_URL}/releases/download/${tag}/${encodeURIComponent(apk.name)}`
+  const lines = []
+  if (/^[0-9a-f]{64}$/i.test(digest)) {
+    lines.push(`<p class="dl-verify">SHA-256 · <code>${digest}</code></p>`)
+  }
+  // 站内直下没命中时主按钮本身就是 GitHub，就不再堆一遍直连
+  const viaGithub = !fs.existsSync(path.join(ROOT, 'public/downloads', apk.name))
+  const links = MIRRORS.map((m) => `<a href="${m.wrap(assetUrl)}">${m.name}</a>`)
+  if (!viaGithub) links.push(`<a href="${assetUrl}">GitHub 直连</a>`)
+  lines.push(
+    `<p class="dl-alt">下载慢？可换线路：${links.join(' · ')}。加速线路由第三方转发，若校验值对不上请改用官方线路。</p>`,
+  )
+  return lines.join('\n')
+}
+
 function renderLatest(release, tag, { level, compact }) {
   const badged = release.prerelease
     ? `${level} ${tag} <span class="hcf-badge warn">预览版</span>`
@@ -157,7 +182,8 @@ function renderLatest(release, tag, { level, compact }) {
         `  <a class="ghost" href="${REPO_URL}/releases">全部历史版本</a>`,
         '</div>',
       ].join('\n')
-  return [badged, dateLine, buttons, sections].filter(Boolean).join('\n\n')
+  const dlHelp = compact ? '' : renderDownloadHelp(apk, release, tag)
+  return [badged, dateLine, buttons, dlHelp, sections].filter(Boolean).join('\n\n')
 }
 
 function renderDraftBlock({ level, drafts, withNote }) {
