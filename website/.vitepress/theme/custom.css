@@ -434,6 +434,21 @@ html:not(.dark) .VPHomeHero .name {
   border-color: var(--vp-c-text-1);
 }
 
+/* 下载页：不起眼的兜底入口 */
+.dl-quiet {
+  margin: 10px 0 18px;
+  font-size: 0.74rem;
+  color: var(--vp-c-text-2);
+}
+.dl-quiet a {
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dl-quiet a:hover {
+  color: var(--vp-c-brand-1);
+}
+
 /* 内测版提示 */
 .dl-draft {
   margin: 14px 0 20px;

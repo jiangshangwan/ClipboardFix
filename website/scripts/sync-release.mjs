@@ -137,6 +137,15 @@ const MIRRORS = [
   { name: '加速线路 B', wrap: (u) => `https://ghproxy.net/${u}` },
 ]
 
+// 隐藏兜底：主线路是第三方转发，万一不可用，留一个不显眼的入口
+function renderFallback(apk) {
+  if (!apk) return ''
+  const local = `downloads/${apk.name}`
+  return fs.existsSync(path.join(ROOT, 'public/downloads', apk.name))
+    ? `<p class="dl-quiet">下载没反应？<a href="${local}" download>走站内直下</a></p>`
+    : `<p class="dl-quiet">下载没反应？<a href="${REPO_URL}/releases/latest">去 GitHub 下载</a></p>`
+}
+
 function renderLatest(release, tag, { level, compact }) {
   const badged = release.prerelease
     ? `${level} ${tag} <span class="hcf-badge warn">预览版</span>`
@@ -165,7 +174,8 @@ function renderLatest(release, tag, { level, compact }) {
         `  <a class="ghost" href="${REPO_URL}/releases">全部历史版本</a>`,
         '</div>',
       ].join('\n')
-  return [badged, dateLine, buttons, sections].filter(Boolean).join('\n\n')
+  const fallback = compact ? '' : renderFallback(apk)
+  return [badged, dateLine, buttons, fallback, sections].filter(Boolean).join('\n\n')
 }
 
 function renderDraftBlock({ level, drafts, withNote }) {
