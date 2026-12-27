@@ -69,7 +69,7 @@ hero:
 <div class="hcf-card">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.9 3.4 12.6 7.6l4.2 1.7-4.2 1.7-1.7 4.2-1.7-4.2-4.2-1.7 4.2-1.7z" fill="currentColor" fill-opacity=".16"/><path d="M17.9 14.6l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
 <h3>超级小爱解锁</h3>
-<p>解除 AI 表达拦截、语音转写审查与机型限制，让键盘侧 AI 能力在更多环境可用。</p>
+<p>解除 AI 表达拦截、语音转写审查与云端黑名单下发，键盘外观也可统一为小爱输入法自带的圆角。</p>
 </div>
 
 </div>
