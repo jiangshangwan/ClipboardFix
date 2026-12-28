@@ -19,7 +19,7 @@
   --kbd-bg:rgba(255,255,255,.05);--kbd-border:rgba(255,255,255,.06);--kbd-text:rgba(255,255,255,.2);
   --nav-link:rgba(200,200,200,.55);--nav-link-hover:#fff;--nav-link-bg:rgba(255,255,255,.06);
   --nav-sep:rgba(255,255,255,.06);--icon-btn:rgba(255,255,255,.4);--icon-btn-hover:#fff;--icon-btn-bg:rgba(255,255,255,.06);
-  --theme-pill-bg:rgba(255,255,255,.05);--theme-pill-border:#33333a;
+  --theme-pill-bg:rgba(255,255,255,.05);--theme-pill-border:rgba(255,255,255,.07);
   --btn-primary:linear-gradient(135deg,#3B6AFF,#4A7FFF);--btn-primary-shadow:rgba(60,110,255,.2);--btn-primary-shadow-hover:rgba(60,110,255,.35);
   --btn-secondary-bg:rgba(255,255,255,.04);--btn-secondary-border:rgba(255,255,255,.08);
   --btn-secondary-color:rgba(255,255,255,.8);--btn-secondary-hover-bg:rgba(255,255,255,.07);--btn-secondary-hover-border:rgba(255,255,255,.15);
@@ -69,7 +69,7 @@
   --kbd-bg:rgba(0,0,0,.05);--kbd-border:rgba(0,0,0,.06);--kbd-text:rgba(0,0,0,.3);
   --nav-link:rgba(40,40,40,.6);--nav-link-hover:#1A1A1A;--nav-link-bg:rgba(0,0,0,.05);
   --nav-sep:rgba(0,0,0,.08);--icon-btn:rgba(0,0,0,.45);--icon-btn-hover:#1A1A1A;--icon-btn-bg:rgba(0,0,0,.05);
-  --theme-pill-bg:rgba(0,0,0,.05);--theme-pill-border:#e9e9ee;
+  --theme-pill-bg:rgba(0,0,0,.05);--theme-pill-border:rgba(0,0,0,.08);
   --btn-primary:linear-gradient(135deg,#3B6AFF,#4A7FFF);--btn-primary-shadow:rgba(60,110,255,.18);--btn-primary-shadow-hover:rgba(60,110,255,.3);
   --btn-secondary-bg:rgba(0,0,0,.03);--btn-secondary-border:rgba(0,0,0,.1);
   --btn-secondary-color:rgba(30,30,30,.8);--btn-secondary-hover-bg:rgba(0,0,0,.06);--btn-secondary-hover-border:rgba(0,0,0,.16);
@@ -114,41 +114,30 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;overflow-x:hidden;line-height:1.8;transition:background var(--transition-speed) var(--ease),color var(--transition-speed) var(--ease)}
 ::selection{background:rgba(90,130,255,.3);color:#fff}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;gap:32px;
-  padding:0 max(28px,calc((100% - 1440px) / 2 + 32px));
-  backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);
-  background:var(--nav-bg);border-bottom:1px solid var(--nav-border);transition:background var(--transition-speed) var(--ease)}
-nav.scrolled{background:var(--nav-bg-scrolled)}
-.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;height:64px}
-.nav-brand svg{width:24px;height:24px;border-radius:6px;flex-shrink:0}
-.nav-brand .name{font-family:inherit;font-size:16px;font-weight:600;color:var(--text);letter-spacing:0;white-space:nowrap;line-height:24px}
-.nav-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 12px;border-radius:8px;
-  background:var(--search-bg);border:1px solid transparent;cursor:pointer;transition:all .25s ease;flex-shrink:0}
-.nav-search:hover{background:var(--surface-hover)}
-.nav-search svg{width:15px;height:15px;flex-shrink:0;color:var(--search-icon)}
-.nav-search .txt{font-family:inherit;font-size:14px;color:var(--search-text);white-space:nowrap}
-.nav-search .kbd{display:flex;gap:2px;margin-left:4px}
-.nav-search .kbd kbd{padding:0 4px;height:19px;line-height:17px;border-radius:4px;background:var(--kbd-bg);border:1px solid var(--kbd-border);font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;color:var(--kbd-text)}
-.nav-sep{width:1px;height:20px;background:var(--nav-sep);margin:0 4px;flex-shrink:0}
-.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.theme-toggle{width:40px;height:22px;border-radius:11px;background:rgba(142,150,170,.14);border:1px solid var(--theme-pill-border);
-  display:flex;align-items:center;cursor:pointer;padding:1px;position:relative;transition:all .3s var(--ease);flex-shrink:0}
-.theme-toggle:hover{border-color:var(--border-hover)}
-.theme-toggle .toggle-thumb{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);
-  display:flex;align-items:center;justify-content:center;transition:all .3s var(--ease);position:relative;z-index:2}
-[data-theme="dark"] .theme-toggle .toggle-thumb{transform:translateX(18px)}
-.theme-toggle .toggle-thumb svg{width:11px;height:11px;transition:all .3s;position:absolute;inset:0;margin:auto}
-[data-theme="dark"] .theme-toggle{background:rgba(255,255,255,.08)}
-[data-theme="dark"] .theme-toggle .toggle-thumb{background:#3a3a40}
-[data-theme="dark"] .theme-toggle .toggle-thumb svg{stroke:#dedee3}
-[data-theme="light"] .theme-toggle .toggle-thumb svg{stroke:#5c5c63}
-[data-theme="dark"] .theme-toggle .toggle-thumb .thumb-sun{display:none}
-[data-theme="dark"] .theme-toggle .toggle-thumb .thumb-moon{display:block}
-[data-theme="light"] .theme-toggle .toggle-thumb .thumb-sun{display:block}
-[data-theme="light"] .theme-toggle .toggle-thumb .thumb-moon{display:none}
-.nav-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--icon-btn);cursor:pointer;transition:all .25s}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 28px;height:58px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);background:var(--nav-bg);border-bottom:1px solid var(--nav-border);transition:all var(--transition-speed) var(--ease)}
+nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-brand svg{width:30px;height:30px;border-radius:8px}
+.nav-brand .name{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.01em;white-space:nowrap}
+.nav-search{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:9px;background:var(--search-bg);border:1px solid var(--search-border);width:220px;cursor:pointer;transition:all .3s ease}
+.nav-search:hover{border-color:var(--border-hover);background:var(--surface-hover)}
+.nav-search svg{width:13px;height:13px;flex-shrink:0;color:var(--search-icon)}
+.nav-search .txt{font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:12.5px;color:var(--search-text);flex:1;white-space:nowrap}
+.nav-search .kbd{padding:1px 6px;border-radius:4px;background:var(--kbd-bg);border:1px solid var(--kbd-border);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--kbd-text)}
+.nav-sep{width:1px;height:22px;background:var(--nav-sep);margin:0 10px;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.theme-toggle{width:52px;height:28px;border-radius:14px;background:var(--theme-pill-bg);border:1px solid var(--theme-pill-border);display:flex;align-items:center;cursor:pointer;padding:3px;position:relative;transition:all .35s var(--ease);flex-shrink:0}
+.theme-toggle:hover{background:var(--icon-btn-bg)}
+.theme-toggle .toggle-thumb{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FFA500);box-shadow:0 2px 8px rgba(255,180,0,.3);display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);position:relative;z-index:2}
+[data-theme="light"] .theme-toggle .toggle-thumb{background:linear-gradient(135deg,#4A7FFF,#6B5CFF);box-shadow:0 2px 8px rgba(74,127,255,.3);transform:translateX(24px)}
+.theme-toggle .toggle-thumb svg{width:13px;height:13px;transition:all .35s;position:absolute;inset:0;margin:auto}
+[data-theme="dark"] .theme-toggle .toggle-thumb .thumb-sun{display:block}
+[data-theme="dark"] .theme-toggle .toggle-thumb .thumb-moon{display:none}
+[data-theme="light"] .theme-toggle .toggle-thumb .thumb-sun{display:none}
+[data-theme="light"] .theme-toggle .toggle-thumb .thumb-moon{display:block}
+.nav-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--icon-btn);cursor:pointer;transition:all .25s}
 .nav-icon:hover{background:var(--icon-btn-bg);color:var(--icon-btn-hover)}
-.nav-icon svg{width:20px;height:20px}
+.nav-icon svg{width:18px;height:18px}
 
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--bg)}
 .hero-inner{z-index:10;isolation:isolate;display:flex;justify-content:flex-start;align-items:center;gap:clamp(16px,2.4vw,40px);max-width:none;margin:0;padding:96px 0 56px 184px;width:100%}
@@ -365,17 +354,17 @@ footer{border-top:1px solid var(--footer-border);padding:44px 56px;display:flex;
 @media(max-width:1100px){.hero-inner{flex-direction:column;padding:120px 40px 60px;text-align:center}.hero-desc{margin:0 auto 44px}.hero-actions{justify-content:center}.hero-right{order:-1}.hero-icon-wrap{width:200px;height:200px}.hero-scroll{text-align:center}
   .hs-stage{position:relative;top:auto;left:auto;right:auto;transform:none;width:min(430px,90vw);height:auto;aspect-ratio:980/900;margin:0 auto 8px} .hero-inner{padding:96px 20px 56px}
   .hs-ground{display:none}}
-@media(max-width:1000px){.f-grid{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr;gap:36px}.sc.rev{direction:ltr}nav{padding:0 16px;gap:12px}.nav-search{display:none}.nav-links{display:none}.nav-sep{display:none}.nav-right{gap:2px}section{padding:100px 24px}}
+@media(max-width:1000px){.f-grid{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr;gap:36px}.sc.rev{direction:ltr}nav{padding:0 16px;gap:10px}.nav-search{display:none}.nav-links{display:none}section{padding:100px 24px}}
 @media(max-width:600px){.f-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column;align-items:center}}
 
 /* ===== 新增：导航下拉 / 移动菜单 / 搜索浮层 / 页脚 ===== */
-.nav-search{border:1px solid transparent;background:var(--search-bg);font-family:inherit;text-align:left}
+.nav-search{border:1px solid var(--search-border);background:var(--search-bg);font-family:inherit;text-align:left}
 .nav-burger{display:none;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.25s}
 .nav-burger:hover{background:var(--nav-link-bg)}
 .nav-burger span{display:block;width:15px;height:1.6px;border-radius:2px;background:var(--icon-btn);transition:.3s var(--ease)}
 body.menu-open .nav-burger span:first-child{transform:translateY(3.3px) rotate(45deg)}
 body.menu-open .nav-burger span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
-.nav-drawer{position:fixed;top:64px;left:0;right:0;z-index:999;display:none;flex-direction:column;padding:8px 18px 20px;background:var(--nav-bg-scrolled);border-bottom:1px solid var(--nav-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.3s var(--ease)}
+.nav-drawer{position:fixed;top:58px;left:0;right:0;z-index:999;display:none;flex-direction:column;padding:8px 18px 20px;background:var(--nav-bg-scrolled);border-bottom:1px solid var(--nav-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.3s var(--ease)}
 body.menu-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
 .nav-drawer a{padding:13px 4px;font-size:14.5px;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid var(--divider)}
 .nav-drawer a:last-child{border-bottom:0}
@@ -530,12 +519,12 @@ footer{display:block;padding:0 56px 40px}
 
 <nav id="nv">
   <a class="nav-brand" href="/ClipboardFix/" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
-  <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd"><kbd>Ctrl</kbd><kbd>K</kbd></div></button>
+  <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd">Ctrl K</div></button>
   <!--HCF_NAV-->
+  <div class="nav-sep"></div>
   <div class="nav-right">
-    <div class="nav-sep"></div>
     <div class="theme-toggle" id="themeToggle" title="切换深色/浅色模式"><div class="toggle-thumb"><svg class="thumb-sun" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="thumb-moon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div></div>
-    <div class="nav-sep"></div><a class="nav-icon" href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></a>
+    <a class="nav-icon" href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></a>
     <button class="nav-burger" id="burgerBtn" type="button" aria-label="打开菜单"><span></span><span></span></button>
   </div>
 </nav>
