@@ -14,7 +14,7 @@ export const NAV_ITEMS = [
         title: '指南',
         links: [
           ['安装与激活', 'guide/install'],
-          ['功能说明', 'guide/features'],
+          ['功能清单', 'guide/features'],
           ['常见问题', 'guide/faq']
         ]
       },

@@ -1,5 +1,7 @@
 ---
 title: 更新日志
+prev: { text: '下载', link: '/download' }
+next: { text: '社群', link: '/community' }
 ---
 
 <div class="hcf-ph">

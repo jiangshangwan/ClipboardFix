@@ -157,7 +157,7 @@ hero:
 <div class="hcf-foot-col">
 <h4>指南</h4>
 <a href="/guide/install">安装与激活</a>
-<a href="/guide/features">功能说明</a>
+<a href="/guide/features">功能清单</a>
 <a href="/guide/faq">常见问题</a>
 </div>
 <div class="hcf-foot-col">

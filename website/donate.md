@@ -1,5 +1,7 @@
 ---
 title: 捐赠
+prev: { text: '团队', link: '/team' }
+next: { text: '用户协议', link: '/legal/user-agreement' }
 ---
 
 <div class="hcf-ph">

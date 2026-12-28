@@ -1,5 +1,7 @@
 ---
 title: 下载
+prev: { text: '常见问题', link: '/guide/faq' }
+next: { text: '更新日志', link: '/changelog' }
 ---
 
 <div class="hcf-ph">

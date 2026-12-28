@@ -787,7 +787,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
   drawer.addEventListener('click',function(e){if(e.target.tagName==='A')document.body.classList.remove('menu-open')});
 
   /* 文档搜索：从已构建的静态页里抽正文建索引 */
-  var PAGES=[['guide/install','安装与激活'],['guide/features','功能说明'],['guide/faq','常见问题'],
+  var PAGES=[['guide/install','安装与激活'],['guide/features','功能清单'],['guide/faq','常见问题'],
              ['download','下载'],['changelog','更新日志'],['community','社群与反馈'],
              ['legal/user-agreement','用户协议'],['legal/disclaimer','免责声明'],['legal/privacy','隐私政策']];
   var panel=document.getElementById('srch'),input=document.getElementById('srchInput'),

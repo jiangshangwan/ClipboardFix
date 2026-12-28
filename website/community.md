@@ -1,5 +1,7 @@
 ---
 title: 社群
+prev: { text: '更新日志', link: '/changelog' }
+next: { text: '团队', link: '/team' }
 ---
 
 <div class="hcf-ph">

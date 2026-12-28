@@ -1,5 +1,7 @@
 ---
 title: 团队
+prev: { text: '社群', link: '/community' }
+next: { text: '捐赠', link: '/donate' }
 ---
 
 <div class="hcf-ph">
