@@ -232,8 +232,28 @@ html:not(.dark) .VPHomeHero .name {
   letter-spacing: -0.012em;
 }
 .vp-doc a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  background-image: linear-gradient(
+    90deg,
+    var(--vp-c-brand-1),
+    var(--vp-c-brand-2)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.16em);
+  background-size: 0 1.5px;
+  transition:
+    background-size 0.26s ease,
+    color 0.18s ease;
+}
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+  background-size: 100% 1.5px;
+}
+.vp-doc a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-soft);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 .vp-doc table {
   display: table;
