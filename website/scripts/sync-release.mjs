@@ -129,6 +129,23 @@ function replaceZone(file, name, content) {
 
 /* ---------------- 渲染 ---------------- */
 
+// 下载加速线路：第三方只做转发，包体与 GitHub 资产逐字节一致。
+// 换了线路务必本地 sha256 核对一遍再上线。
+// 主按钮走 MIRRORS[0]：用户实测该线路最快（2026-12-27，济南联通）
+const MIRRORS = [
+  { name: '加速线路 A', wrap: (u) => `https://gh-proxy.com/${u}` },
+  { name: '加速线路 B', wrap: (u) => `https://ghproxy.net/${u}` },
+]
+
+// 隐藏兜底：主线路是第三方转发，万一不可用，留一个不显眼的入口
+function renderFallback(apk) {
+  if (!apk) return ''
+  const local = `downloads/${apk.name}`
+  return fs.existsSync(path.join(ROOT, 'public/downloads', apk.name))
+    ? `<p class="dl-quiet">下载没反应？<a href="${local}" download>走站内直下</a></p>`
+    : `<p class="dl-quiet">下载没反应？<a href="${REPO_URL}/releases/latest">去 GitHub 下载</a></p>`
+}
+
 function renderLatest(release, tag, { level, compact }) {
   const badged = release.prerelease
     ? `${level} ${tag} <span class="hcf-badge warn">预览版</span>`
@@ -139,9 +156,16 @@ function renderLatest(release, tag, { level, compact }) {
   const dateLine = compact
     ? date
     : [date ? `发布于 ${date}` : '', size ? `安装包 ${size}` : ''].filter(Boolean).join(' · ')
-  const dlHref = release.prerelease
-    ? `${REPO_URL}/releases/tag/${tag}`
-    : `${REPO_URL}/releases/latest`
+  const apk = (release.assets || []).find((a) => /\.apk$/i.test(a.name || ''))
+  // 主按钮直连加速线路 A（用户实测最快），拿不到资产时才回落到 Release 页面
+  const assetUrl = apk
+    ? `${REPO_URL}/releases/download/${tag}/${encodeURIComponent(apk.name)}`
+    : ''
+  const dlHref = assetUrl
+    ? MIRRORS[0].wrap(assetUrl)
+    : release.prerelease
+      ? `${REPO_URL}/releases/tag/${tag}`
+      : `${REPO_URL}/releases/latest`
   const buttons = compact
     ? ''
     : [
@@ -150,7 +174,8 @@ function renderLatest(release, tag, { level, compact }) {
         `  <a class="ghost" href="${REPO_URL}/releases">全部历史版本</a>`,
         '</div>',
       ].join('\n')
-  return [badged, dateLine, buttons, sections].filter(Boolean).join('\n\n')
+  const fallback = compact ? '' : renderFallback(apk)
+  return [badged, dateLine, buttons, fallback, sections].filter(Boolean).join('\n\n')
 }
 
 function renderDraftBlock({ level, drafts, withNote }) {
@@ -213,15 +238,27 @@ async function main() {
     replaceZone(files.changelog, 'LATEST', renderLatest(latest, tag, { level: '##', compact: true }))
     replaceZone(files.download, 'LATEST', renderLatest(latest, tag, { level: '###', compact: false }))
 
-    for (const file of [files.homepage, files.index]) {
-      if (!fs.existsSync(file)) continue
-      const src = fs.readFileSync(file, 'utf8')
-      const next = src.replace(
-        /(<!--\s*AUTO:VERSION\s*-->)[\s\S]*?(<!--\s*\/AUTO:VERSION\s*-->)/g,
-        `$1${tag}$2`,
+  const heroApk = (latest.assets || []).find((a) => /\.apk$/i.test(a.name || ''))
+  // 首页「下载最新版」与下载页主按钮同源，都走实测最快的线路
+  const heroUrl = heroApk
+    ? MIRRORS[0].wrap(
+        `${REPO_URL}/releases/download/${tag}/${encodeURIComponent(heroApk.name)}`,
       )
-      if (next !== src) fs.writeFileSync(file, next)
-    }
+    : `${REPO_URL}/releases/latest`
+  for (const file of [files.homepage, files.index]) {
+    if (!fs.existsSync(file)) continue
+    const src = fs.readFileSync(file, 'utf8')
+    let next = src.replace(
+      /(<!--\s*AUTO:VERSION\s*-->)[\s\S]*?(<!--\s*\/AUTO:VERSION\s*-->)/g,
+      `$1${tag}$2`,
+    )
+    // 首页 CTA 按钮：按 data-hero-dl 定位替换 href（标记塞进属性会变成 URL 的一部分）
+    next = next.replace(
+      /(<a[^>]*data-hero-dl[^>]*href=")[^"]*(")/,
+      `$1${heroUrl}$2`,
+    )
+    if (next !== src) fs.writeFileSync(file, next)
+  }
   } else {
     log('没有可用的正式版，版本信息保持原样')
   }

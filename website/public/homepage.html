@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="nav.css">
 <title>HyperClipFix · 让第三方输入法重新拥有剪贴板</title>
 <script>try{var _t=localStorage.getItem('vitepress-theme-appearance')||localStorage.getItem('hcf-theme');document.documentElement.setAttribute('data-theme',_t==='light'?'light':_t==='dark'?'dark':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
 <style>
@@ -123,10 +124,6 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .nav-search svg{width:13px;height:13px;flex-shrink:0;color:var(--search-icon)}
 .nav-search .txt{font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:12.5px;color:var(--search-text);flex:1;white-space:nowrap}
 .nav-search .kbd{padding:1px 6px;border-radius:4px;background:var(--kbd-bg);border:1px solid var(--kbd-border);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--kbd-text)}
-.nav-links{display:flex;gap:0;margin-left:auto;flex-shrink:0}
-.nav-links a{color:var(--nav-link);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:8px;transition:all .25s;display:flex;align-items:center;gap:3px;white-space:nowrap}
-.nav-links a:hover{color:var(--nav-link-hover);background:var(--nav-link-bg)}
-.nav-links a .arr{font-size:9px;opacity:.35}
 .nav-sep{width:1px;height:22px;background:var(--nav-sep);margin:0 10px;flex-shrink:0}
 .nav-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .theme-toggle{width:52px;height:28px;border-radius:14px;background:var(--theme-pill-bg);border:1px solid var(--theme-pill-border);display:flex;align-items:center;cursor:pointer;padding:3px;position:relative;transition:all .35s var(--ease);flex-shrink:0}
@@ -143,9 +140,9 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .nav-icon svg{width:18px;height:18px}
 
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--bg)}
-.hero-inner{position:relative;z-index:10;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1360px;margin:0 auto;padding:100px 80px 60px;width:100%}
+.hero-inner{z-index:10;isolation:isolate;display:flex;justify-content:flex-start;align-items:center;gap:clamp(16px,2.4vw,40px);max-width:none;margin:0;padding:96px 0 56px 184px;width:100%}
 .hero-left{display:flex;flex-direction:column}
-.hero-title{padding-bottom:.14em;margin-bottom:calc(28px - .14em);font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,6.5vw,5.8rem);font-weight:800;line-height:1;margin-bottom:28px;letter-spacing:-.03em;opacity:0;animation:hIn .7s ease .1s forwards;background:var(--hero-title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title{width:max-content;max-width:100%;padding-bottom:.14em;margin-bottom:calc(28px - .14em);font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,6.5vw,5.8rem);font-weight:800;line-height:1;margin-bottom:28px;letter-spacing:-.03em;opacity:0;animation:hIn .7s ease .1s forwards;background:var(--hero-title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-subtitle{font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;line-height:1.45;margin-bottom:36px;opacity:0;animation:hIn .7s ease .25s forwards}
 .hero-subtitle .sub-main{background:var(--hero-sub-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-subtitle .sub-accent{background:var(--hero-sub-accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -156,11 +153,40 @@ nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .btn-secondary{padding:13px 32px;border-radius:10px;font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;font-size:14.5px;font-weight:600;background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-color);text-decoration:none;transition:all .35s}
 .btn-secondary:hover{background:var(--btn-secondary-hover-bg);border-color:var(--btn-secondary-hover-border);transform:translateY(-2px)}
 .hero-scroll{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--scroll-text);opacity:0;animation:hIn .7s ease .8s forwards}
-.hero-right{display:flex;align-items:center;justify-content:center;opacity:0;animation:hIn .8s ease .35s forwards}
+.hero-left{flex:0 0 auto;min-width:0}
+.hero-right{flex:0 0 auto;opacity:0;animation:hInOp .8s ease .35s forwards}
 .hero-icon-wrap{position:relative;width:min(380px,32vw);height:min(380px,32vw)}
 .hero-icon-wrap svg{width:100%;height:100%;animation:lgF 8s ease-in-out infinite}
+/* 首屏实机三机（方案 C2 静态站位，随列宽等比缩放） */
+.hs-stage{--sh:min(900px,calc(100vh - 80px),calc(52vw / 1.089));
+  position:absolute;top:50%;transform:translateY(-50%);height:var(--sh);width:calc(var(--sh) * 1.089);z-index:1;
+  right:calc(420px - .3265 * var(--sh))}
+.hs-ph{position:absolute;display:block;filter:drop-shadow(0 46px 62px rgba(22,30,50,.30)) drop-shadow(0 8px 14px rgba(22,30,50,.14))}
+.hs-ph img{display:block;width:100%;height:auto}
+/* 实机图呼吸：与旧版 Logo 同节奏（8s 缓入缓出、起落 14px，按画布等比缩放） */
+.hs-ph img,.hs-ph .hs-glass{animation:hsBreathe 8s ease-in-out infinite;will-change:transform}
+@keyframes hsBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--sh) * -.0155))}}
+@media (prefers-reduced-motion: reduce){.hs-ph img,.hs-ph .hs-glass{animation:none}}
+.hs-glass{position:absolute;inset:0;pointer-events:none;border-radius:8.4%/4.06%;
+  background:linear-gradient(120deg,rgba(255,255,255,.30) 8%,transparent 34%,transparent 70%,rgba(255,255,255,.16) 96%);
+  mix-blend-mode:screen}
+.hs-ph.l{left:9.796%;top:6.667%;width:21.837%;transform:rotate(-6deg);z-index:1;
+  filter:drop-shadow(0 26px 38px rgba(22,30,50,.16)) brightness(.99)}
+.hs-ph.c{left:36.735%;top:13.333%;width:30.612%;z-index:5}
+.hs-ph.f{left:1.633%;top:40.889%;width:20.408%;transform:rotate(-8deg);z-index:2;
+  filter:drop-shadow(0 26px 40px rgba(22,30,50,.20))}
+.hs-ph.r{left:71.837%;top:32.222%;width:20.408%;transform:rotate(8deg);z-index:3;
+  filter:drop-shadow(0 26px 38px rgba(22,30,50,.16)) brightness(.99)}
+.hs-ground{position:absolute;border-radius:50%;filter:blur(38px);
+  background:radial-gradient(closest-side,rgba(34,42,66,.22),transparent 70%);
+  left:32.368%;top:81.556%;width:42.895%;height:5.778%}
+html.dark .hs-ground{filter:blur(46px);background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 72%)}
+html.dark .hs-ph{filter:drop-shadow(0 46px 62px rgba(0,0,0,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+html.dark .hs-ph.l,html.dark .hs-ph.r{filter:drop-shadow(0 26px 40px rgba(0,0,0,.55)) brightness(1)}
+@media(max-height:700px){.hero-inner{padding:64px 48px 24px}}
 @keyframes lgF{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes hIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hInOp{from{opacity:0}to{opacity:1}}
 
 .divider{height:1px;margin:0 56px;background:linear-gradient(90deg,transparent,var(--divider),transparent)}
 section{padding:130px 56px;max-width:1320px;margin:0 auto;position:relative;z-index:10}
@@ -325,17 +351,14 @@ footer{border-top:1px solid var(--footer-border);padding:44px 56px;display:flex;
 .f-right a:hover{color:var(--color-accent)}
 .rv{opacity:0;transform:translateY(36px);transition:all .9s var(--ease)}
 .rv.vis{opacity:1;transform:translateY(0)}
-@media(max-width:1100px){.hero-inner{grid-template-columns:1fr;padding:120px 40px 60px;text-align:center}.hero-desc{margin:0 auto 44px}.hero-actions{justify-content:center}.hero-right{order:-1}.hero-icon-wrap{width:200px;height:200px}.hero-scroll{text-align:center}}
+@media(max-width:1100px){.hero-inner{flex-direction:column;padding:120px 40px 60px;text-align:center}.hero-desc{margin:0 auto 44px}.hero-actions{justify-content:center}.hero-right{order:-1}.hero-icon-wrap{width:200px;height:200px}.hero-scroll{text-align:center}
+  .hs-stage{position:relative;top:auto;left:auto;right:auto;transform:none;width:min(430px,90vw);height:auto;aspect-ratio:980/900;margin:0 auto 8px} .hero-inner{padding:96px 20px 56px}
+  .hs-ground{display:none}}
 @media(max-width:1000px){.f-grid{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr;gap:36px}.sc.rev{direction:ltr}nav{padding:0 16px;gap:10px}.nav-search{display:none}.nav-links{display:none}section{padding:100px 24px}}
 @media(max-width:600px){.f-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column;align-items:center}}
 
 /* ===== 新增：导航下拉 / 移动菜单 / 搜索浮层 / 页脚 ===== */
 .nav-search{border:1px solid var(--search-border);background:var(--search-bg);font-family:inherit;text-align:left}
-.nav-drop{position:relative}
-.nav-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:152px;padding:8px;border-radius:12px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:all .28s var(--ease);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-drop-menu::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
-.nav-drop:hover .nav-drop-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.nav-drop-menu a{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--nav-link)}
 .nav-burger{display:none;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.25s}
 .nav-burger:hover{background:var(--nav-link-bg)}
 .nav-burger span{display:block;width:15px;height:1.6px;border-radius:2px;background:var(--icon-btn);transition:.3s var(--ease)}
@@ -345,6 +368,7 @@ body.menu-open .nav-burger span:last-child{transform:translateY(-3.3px) rotate(-
 body.menu-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
 .nav-drawer a{padding:13px 4px;font-size:14.5px;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid var(--divider)}
 .nav-drawer a:last-child{border-bottom:0}
+.nav-drawer .nd-label{padding:14px 4px 2px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary);opacity:.6}
 .srch{position:fixed;inset:0;z-index:1200;display:flex;justify-content:center;padding:88px 16px 16px;background:rgba(5,7,12,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .srch[hidden]{display:none}
 .srch-box{width:min(680px,100%);height:max-content;max-height:min(72vh,560px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--nav-bg-scrolled);border:1px solid var(--border-light);box-shadow:0 40px 90px rgba(0,0,0,.45);animation:srchIn .28s var(--ease)}
@@ -496,21 +520,7 @@ footer{display:block;padding:0 56px 40px}
 <nav id="nv">
   <a class="nav-brand" href="/ClipboardFix/" aria-label="HyperClipFix 首页"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><div class="name">HyperClipFix</div></a>
   <button class="nav-search" id="srchOpen" type="button" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><div class="txt">搜索文档</div><div class="kbd">Ctrl K</div></button>
-  <div class="nav-links">
-    <a href="guide/install.html">指南</a>
-    <a href="download.html">下载</a>
-    <a href="changelog.html">更新日志</a>
-    <div class="nav-drop">
-      <a href="legal/user-agreement.html">协议 <span class="arr">▾</span></a>
-      <div class="nav-drop-menu">
-        <a href="legal/user-agreement.html">用户协议</a>
-        <a href="legal/disclaimer.html">免责声明</a>
-        <a href="legal/privacy.html">隐私政策</a>
-      </div>
-    </div>
-    <a href="community.html">社群</a>
-    <a href="donate.html">捐赠</a>
-  </div>
+  <!--HCF_NAV-->
   <div class="nav-sep"></div>
   <div class="nav-right">
     <div class="theme-toggle" id="themeToggle" title="切换深色/浅色模式"><div class="toggle-thumb"><svg class="thumb-sun" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="thumb-moon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div></div>
@@ -519,16 +529,7 @@ footer{display:block;padding:0 56px 40px}
   </div>
 </nav>
 <div class="nav-drawer" id="navDrawer">
-  <a href="guide/install.html">指南 · 安装与激活</a>
-  <a href="guide/features.html">功能说明</a>
-  <a href="guide/faq.html">常见问题</a>
-  <a href="download.html">下载</a>
-  <a href="changelog.html">更新日志</a>
-  <a href="legal/user-agreement.html">用户协议</a>
-  <a href="legal/disclaimer.html">免责声明</a>
-  <a href="legal/privacy.html">隐私政策</a>
-  <a href="community.html">社群与反馈</a>
-  <a href="donate.html">捐赠</a>
+  <!--HCF_NAV_DRAWER-->
 </div>
 <div class="srch" id="srch" hidden>
   <div class="srch-box" role="dialog" aria-label="搜索文档">
@@ -546,7 +547,13 @@ footer{display:block;padding:0 56px 40px}
       <div class="hero-actions"><a class="btn-primary" href="download.html">下载最新版</a><a class="btn-secondary" href="guide/install.html">安装与激活</a></div>
       <div class="hero-scroll">SCROLL</div>
     </div>
-    <div class="hero-right"><div class="hero-icon-wrap"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg></div></div>
+    <div class="hero-right"><div class="hs-stage">
+  <div class="hs-ground"></div>
+  <div class="hs-ph l"><img src="shots/panel-features.webp" alt="HyperClipFix 功能页" loading="eager"><span class="hs-glass"></span></div>
+  <div class="hs-ph f"><img src="shots/panel-notes.webp" alt="HyperClipFix 图片笔记与剪贴板面板" loading="eager"><span class="hs-glass"></span></div>
+  <div class="hs-ph r"><img src="shots/panel-about.webp" alt="HyperClipFix 关于页" loading="eager"><span class="hs-glass"></span></div>
+  <div class="hs-ph c"><img src="shots/panel-switch.webp" alt="HyperClipFix 滑动选词" loading="eager"><span class="hs-glass"></span></div>
+</div></div>
   </div>
 </div>
 <div class="divider"></div>
@@ -719,23 +726,13 @@ footer{display:block;padding:0 56px 40px}
   <div class="cta-bg"></div>
   <h2 class="rv">立即体验 <span class="g">HyperClipFix</span></h2>
   <p class="rv">支持 HyperOS 3 / 4 · Xposed / LSPosed 框架<br>当前正式版 <!-- AUTO:VERSION -->v2.1.0<!-- /AUTO:VERSION --> · 需要 Android 13 及以上版本</p>
-  <div class="cta-btns rv"><a class="btn-primary" href="https://github.com/jiangshangwan/ClipboardFix/releases/latest" target="_blank" rel="noopener">下载最新版</a><a class="btn-secondary" href="guide/install.html">查看安装文档</a></div>
+  <div class="cta-btns rv"><a class="btn-primary" data-hero-dl href="https://gh-proxy.com/https://github.com/jiangshangwan/ClipboardFix/releases/download/v2.1.0/HyperClipFix-v2.1.0-release.apk">下载最新版</a><a class="btn-secondary" href="guide/install.html">查看安装文档</a></div>
 </div>
 
 <footer>
   <div class="ft-top">
     <a class="ft-brand" href="/ClipboardFix/"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lb)"/><rect x="66" y="120" width="382" height="283" rx="57" fill="#fff" mask="url(#m)"/></svg><span>HyperClipFix</span></a>
-    <div class="ft-links">
-      <a href="guide/install.html">安装与激活</a>
-      <a href="guide/features.html">功能说明</a>
-      <a href="guide/faq.html">常见问题</a>
-      <a href="download.html">下载</a>
-      <a href="changelog.html">更新日志</a>
-      <a href="community.html">社群与反馈</a>
-      <a href="https://www.coolapk.com/u/3019478" target="_blank" rel="noopener">酷安</a>
-      <a href="https://t.me/HyperClipFix" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://github.com/jiangshangwan/ClipboardFix" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    <!--HCF_FRIENDS-->
   </div>
   <div class="ft-warn">警钟长鸣：任何个人及单位均不得利用此项目恶意盗取他人隐私信息，请做一位遵纪守法的好公民！</div>
   <div class="ft-base">基于 GPL-3.0 开源 · 本项目与小米科技无任何隶属关系<br>Copyright © 2026 江上晚（jiangshangwan）</div>
@@ -790,7 +787,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
   drawer.addEventListener('click',function(e){if(e.target.tagName==='A')document.body.classList.remove('menu-open')});
 
   /* 文档搜索：从已构建的静态页里抽正文建索引 */
-  var PAGES=[['guide/install','安装与激活'],['guide/features','功能说明'],['guide/faq','常见问题'],
+  var PAGES=[['guide/install','安装与激活'],['guide/features','功能清单'],['guide/faq','常见问题'],
              ['download','下载'],['changelog','更新日志'],['community','社群与反馈'],
              ['legal/user-agreement','用户协议'],['legal/disclaimer','免责声明'],['legal/privacy','隐私政策']];
   var panel=document.getElementById('srch'),input=document.getElementById('srchInput'),
@@ -878,6 +875,52 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();panel.hidden?open():close()}
     if(e.key==='Escape'&&!panel.hidden)close();
   });
+})();
+</script>
+
+
+<script>
+/* 首屏与顶栏对位：文字左缘对齐搜索框，中间实机右缘对齐「开始使用」的「用」字 */
+(function(){
+  var inner=document.querySelector('.hero-inner'), stage=document.querySelector('.hs-stage'),
+      left=document.querySelector('.hero-left'), srch=document.querySelector('.nav-search'),
+      links=document.querySelectorAll('.nav-links a');
+  if(!inner||!stage||!left||!links.length) return;
+  /* 取链接里「用」字左缘（无该字时退到最后一个字） */
+  function anchorX(a){
+    for(var i=0;i<a.childNodes.length;i++){
+      var n=a.childNodes[i];
+      if(n.nodeType===3&&n.nodeValue.trim()){
+        var s=n.nodeValue,idx=s.indexOf('用');
+        if(idx<0){var m=s.match(/\S\s*$/);idx=m?s.indexOf(m[0]):0;}
+        var r=document.createRange();r.setStart(n,idx);r.setEnd(n,idx+1);
+        return r.getBoundingClientRect().left;
+      }
+    }
+    return a.getBoundingClientRect().left;
+  }
+  function fit(){
+    if(window.innerWidth<=1100){inner.style.paddingLeft='';stage.style.right='';stage.style.left='';stage.style.width='';stage.style.height='';return;}
+    stage.style.width='';stage.style.height='';stage.style.left='';stage.style.right='';
+    inner.style.paddingLeft=Math.round(srch?srch.getBoundingClientRect().left:184)+'px';
+    var nat=parseFloat(getComputedStyle(stage).width)||0;
+    var fl=anchorX(links[0]);
+    var tr=left.getBoundingClientRect().right;
+    var vw=window.innerWidth;
+    var gap=Math.max(16,Math.min(40,vw*0.024));
+    var alignW=(fl-tr-gap)/0.6735;                 /* 右缘对齐可用宽度 */
+    var fitW=(vw-48-tr-gap)/0.9225;                /* 贴文字摆放时可容纳宽度 */
+    if(alignW>=nat*0.72&&alignW<=fitW+1){         /* 能对齐且不变形：两端严格对位 */
+      var w=Math.min(nat,alignW);
+      stage.style.width=w+'px';stage.style.height=(w/1.089)+'px';
+      stage.style.right=Math.round(vw-fl-0.3265*w)+'px';
+    }else{                                        /* 窗口太窄：紧贴文字，右侧留边 */
+      var w2=Math.min(nat,fitW);
+      stage.style.width=w2+'px';stage.style.height=(w2/1.089)+'px';
+      stage.style.left=Math.round(tr+gap)+'px';stage.style.right='auto';
+    }
+  }
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 })();
 </script>
 </body>

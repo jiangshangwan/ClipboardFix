@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 import './home.css'
 import './doc.css'
+// @ts-ignore —— 站点导航唯一来源，首页构建脚本也用这一份
+import { navHTML, friendLinksHTML } from '../../nav.mjs'
 
 /* 截图画廊点击放大：零依赖，仅对 .shot-item 内的图片生效 */
 function installLightbox() {
@@ -303,6 +305,35 @@ function installProgress() {
   update()
 }
 
+/* 顶栏链接：桌面端隐藏 VitePress 自带菜单，改注入 nav.mjs 生成的同一份 DOM，
+   首页与文档页从此只有一套导航结构与样式（nav.css）。 */
+function installSharedNav() {
+  if (typeof document === 'undefined') return
+  const bar = document.querySelector('.VPNavBar .content-body')
+  if (!bar || bar.querySelector('.nav-links')) return
+  const menu = bar.querySelector('.VPNavBarMenu') as HTMLElement | null
+  if (menu) menu.style.display = 'none'
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
+  const holder = document.createElement('div')
+  holder.innerHTML = navHTML({ base })
+  const node = holder.firstElementChild as HTMLElement | null
+  if (!node) return
+  if (menu && menu.parentElement === bar) bar.insertBefore(node, menu)
+  else bar.appendChild(node)
+}
+
+/* 页脚友情链接：文档页页脚由 VitePress 渲染，这里把同一份链接贴进 .VPFooter */
+function installFooterFriends() {
+  if (typeof document === 'undefined') return
+  const footer = document.querySelector('.VPFooter')
+  if (!footer || footer.querySelector('.friend-links')) return
+  const host = footer.querySelector('.container') || footer
+  const holder = document.createElement('div')
+  holder.innerHTML = friendLinksHTML()
+  const node = holder.firstElementChild
+  if (node) host.insertBefore(node, host.firstChild)
+}
+
 /* 顶栏滚动状态 */
 function installNavScroll() {
   if (typeof document === 'undefined') return
@@ -313,55 +344,76 @@ function installNavScroll() {
   onScroll()
 }
 
-/* 首页已是独立单页（非 VitePress 生成），SPA 路由接管会渲染出残页/旧内容。
-   点击层由 config.mts 里的 head 内联脚本在 window 捕获阶段拦截（先于 VitePress 注册），
-   这里只保留路由钩子兜底：浏览器前进/后退、预取等非点击路径也会整页跳转。 */
-function makeHomeTest() {
+/* 站内链接一律整页跳转（拦截在 config.mts 的 head 脚本里，先于 VitePress 注册）。
+   原因是文档页外壳会重排 DOM，SPA 跳转必然 patch 失败；这里再兜一层非点击路径：
+   浏览器前进/后退、预取、脚本触发的 pushState。同一页面只改 hash 的交给默认处理。 */
+function makeInternalTest() {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
   const rootNoSlash = base.replace(/\/$/, '')
   return (u: URL) =>
-    u.pathname === base || u.pathname === rootNoSlash || u.pathname === `${base}index.html`
+    u.origin === location.origin && (u.pathname === rootNoSlash || u.pathname.indexOf(base) === 0)
 }
 
 export default {
   ...DefaultTheme,
   enhanceApp(ctx: any) {
     DefaultTheme.enhanceApp?.(ctx)
-    if (typeof window !== 'undefined') {
-      const homeTest = makeHomeTest()
-      ctx.router?.onBeforeRouteChange?.((to: string) => {
-        let u: URL
-        try {
-          u = new URL(to, location.href)
-        } catch {
-          return
-        }
-        if (homeTest(u)) {
-          window.location.assign(u.pathname + u.search + u.hash)
-          return false
-        }
-      })
-      installLightbox()
-      installDemoThemeSync()
-      installDemoFit()
-      const bootFx = () => {
-        installDocShell()
-        installReveal()
-        installCardSpotlight()
-        installNavScroll()
-        installProgress()
-        installHeroParallax()
-        installHeroNav()
+    if (typeof window === 'undefined') return
+
+    const internal = makeInternalTest()
+    ctx.router?.onBeforeRouteChange?.((to: string) => {
+      let u: URL
+      try {
+        u = new URL(to, location.href)
+      } catch {
+        return
       }
-      bootFx()
-      ctx.router?.onAfterRouteChanged?.(() => {
-        setTimeout(() => {
-          installDocShell()
-          ;(window as any).__hcfDemoFit && installDemoFit()
-          window.dispatchEvent(new Event('resize'))
-          bootFx()
-        }, 120)
-      })
+      if (!internal(u)) return
+      if (u.pathname === location.pathname && u.search === location.search) return
+      window.location.assign(u.pathname + u.search + u.hash)
+      return false
+    })
+
+    /* 纯监听型效果：不碰正文 DOM，可以在 hydration 之前装 */
+    installLightbox()
+    installDemoThemeSync()
+    installDemoFit()
+
+    /* 会改写正文 DOM 的效果必须等渲染完成后再跑，否则 Vue hydration 会不一致 */
+    const bootFx = () => {
+      installDocShell()
+      installReveal()
+      installCardSpotlight()
+      installNavScroll()
+      installSharedNav()
+      installFooterFriends()
+      installProgress()
+      installHeroParallax()
+      installHeroNav()
     }
+
+    let booted = false
+    const boot = () => {
+      if (booted) return
+      booted = true
+      bootFx()
+    }
+
+    ctx.router?.onAfterRouteChanged?.(() => {
+      setTimeout(() => {
+        boot()
+        ;(window as any).__hcfDemoFit && installDemoFit()
+        window.dispatchEvent(new Event('resize'))
+      }, 80)
+    })
+
+    /* 兜底：万一路由钩子没在首屏触发 */
+    const bootWhenReady = () => {
+      setTimeout(() => {
+        if (document.querySelector('.VPDoc, .VPHome')) boot()
+      }, 160)
+    }
+    if (document.readyState === 'complete') bootWhenReady()
+    else window.addEventListener('load', bootWhenReady)
   },
 }

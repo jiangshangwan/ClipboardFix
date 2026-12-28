@@ -129,6 +129,8 @@ const SITE = SHAPE === 'domain' ? 'https://你的域名' : ...
 | `download.md` | `AUTO:DRAFT` | 内测版提示条 |
 | `index.md`、`public/homepage.html` | `AUTO:VERSION` | 当前正式版版本号 |
 
+站内直下：构建前 `scripts/fetch-release-apk.mjs` 会把最新正式版的 APK 取到 `public/downloads/`（`*.apk` 已被 gitignore，不进仓库），于是下载按钮指向 `downloads/<资产名>`，用户在本站域名就能下完、不用跳 GitHub。取包失败或本地开发环境下，按钮自动回落到 `releases/latest`。产物里的 APK 与 Release 资产逐字节一致（同一 sha256）。
+
 几条规则：
 
 - **标记区不要手改**，改了下次构建会被覆盖；标记之外随便写。

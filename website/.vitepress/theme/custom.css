@@ -232,8 +232,28 @@ html:not(.dark) .VPHomeHero .name {
   letter-spacing: -0.012em;
 }
 .vp-doc a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  background-image: linear-gradient(
+    90deg,
+    var(--vp-c-brand-1),
+    var(--vp-c-brand-2)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.16em);
+  background-size: 0 1.5px;
+  transition:
+    background-size 0.26s ease,
+    color 0.18s ease;
+}
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+  background-size: 100% 1.5px;
+}
+.vp-doc a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-soft);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 .vp-doc table {
   display: table;
@@ -432,6 +452,21 @@ html:not(.dark) .VPHomeHero .name {
 }
 .hcf-dl a.ghost:hover {
   border-color: var(--vp-c-text-1);
+}
+
+/* 下载页：不起眼的兜底入口 */
+.dl-quiet {
+  margin: 10px 0 18px;
+  font-size: 0.74rem;
+  color: var(--vp-c-text-2);
+}
+.dl-quiet a {
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dl-quiet a:hover {
+  color: var(--vp-c-brand-1);
 }
 
 /* 内测版提示 */
@@ -1351,4 +1386,166 @@ body {
   background: var(--vp-c-brand-1) !important;
   border-color: var(--vp-c-brand-1) !important;
   color: #0d1119 !important;
+}
+
+/* 团队页：参考 sukiSU 团队页的成员卡格，头像在上、名字与角色在下 */
+.hcf-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 26px 0 10px;
+}
+.tm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 26px 18px 22px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 18px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+a.tm-card:hover {
+  border-color: #c9d6ee;
+  transform: translateY(-2px);
+}
+.tm-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 12px;
+}
+.tm-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  line-height: 1.5;
+}
+.tm-role {
+  font-size: 0.86rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+.tm-note {
+  font-size: 0.78rem;
+  color: var(--vp-c-text-3);
+  line-height: 1.6;
+}
+@media (max-width: 520px) {
+  .hcf-team {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 顶栏统一为首页那套：58px 高、贴边 28px、30px 品牌、220×33 搜索胶囊、52×28 渐变开关 ---------- */
+:root {
+  --vp-nav-height: 58px;
+  --vp-nav-logo-height: 30px;
+}
+.VPNavBar .wrapper { padding: 0 28px !important; }
+.VPNavBar .container { max-width: none !important; }
+.VPNavBarTitle .title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.VPNavBarTitle .logo { height: 30px; width: 30px; border-radius: 8px; margin-right: 10px; }
+.VPNavBarSearch { padding-left: 16px !important; }
+
+/* 搜索按钮：220×33 胶囊，Ctrl K 合成一枚键帽 */
+.VPNavBarSearch .DocSearch-Button {
+  width: 220px;
+  height: 33px;
+  padding: 0 12px 0 10px;
+  gap: 8px;
+  border: 1px solid var(--hcf-line);
+  border-radius: 9px;
+  background: var(--vp-c-default-soft);
+  justify-content: flex-start;
+}
+.VPNavBarSearch .DocSearch-Button:hover { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.VPNavBarSearch .DocSearch-Search-Icon { width: 13px; height: 13px; stroke-width: 2.5; color: var(--vp-c-text-3); }
+.VPNavBarSearch .DocSearch-Button-Placeholder { font-size: 12.5px; padding: 0; text-align: left; color: var(--vp-c-text-3); }
+.VPNavBarSearch .DocSearch-Button-Keys {
+  display: flex; gap: 3px; min-width: 0; margin-left: auto;
+  padding: 1px 6px; border: 1px solid var(--hcf-line); border-radius: 4px;
+  background: var(--vp-c-bg);
+}
+.VPNavBarSearch .DocSearch-Button-Key {
+  width: auto; height: auto; min-width: 0; margin: 0; padding: 0;
+  border: 0 !important; background: none !important; box-shadow: none !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.2;
+  color: var(--vp-c-text-3);
+}
+
+/* 主题开关：52×28 药丸 + 渐变滑块，浅色滑块在右配月亮、深色在左配太阳 */
+.VPNavBarAppearance .VPSwitchAppearance {
+  width: 52px; height: 28px; padding: 0; border-radius: 14px;
+  border: 1px solid var(--hcf-line); background: var(--vp-c-default-soft);
+}
+.VPNavBarAppearance .VPSwitchAppearance:hover { border-color: var(--vp-c-brand-1); }
+.VPNavBarAppearance .VPSwitchAppearance .check {
+  top: 3px; left: 3px; width: 22px; height: 22px;
+  background: linear-gradient(135deg, #4A7FFF, #6B5CFF);
+  box-shadow: 0 2px 8px rgba(74, 127, 255, 0.3);
+  transform: translateX(24px) !important;
+}
+.dark .VPNavBarAppearance .VPSwitchAppearance .check {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  box-shadow: 0 2px 8px rgba(255, 180, 0, 0.3);
+  transform: translateX(0) !important;
+}
+.VPNavBarAppearance .VPSwitchAppearance .icon { width: 22px; height: 22px; }
+.VPNavBarAppearance .VPSwitchAppearance .icon [class^='vpi-'] { top: 5px; left: 5px; width: 12px; height: 12px; color: #fff !important; }
+.VPNavBarAppearance .VPSwitchAppearance .sun { opacity: 0 !important; }
+.VPNavBarAppearance .VPSwitchAppearance .moon { opacity: 1 !important; }
+.dark .VPNavBarAppearance .VPSwitchAppearance .sun { opacity: 1 !important; }
+.dark .VPNavBarAppearance .VPSwitchAppearance .moon { opacity: 0 !important; }
+
+/* 分隔线与 GitHub：只留开关前一条 22px 细线，图标 32px 方底 */
+.VPNavBarAppearance::before { width: 1px; height: 22px; background-color: var(--hcf-line); margin: 0 10px; }
+.VPNavBarSocialLinks::before { display: none; }
+.VPNavBarSocialLinks .VPSocialLink { width: 32px; height: 32px; }
+.VPNavBarSocialLinks .VPSocialLink svg { width: 18px; height: 18px; }
+
+/* 侧边栏页：品牌区不再占满侧栏宽度，跟其它页一样贴左对齐 */
+.VPNavBar.has-sidebar .title {
+  position: static !important;
+  width: auto !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+.VPNavBar.has-sidebar .content { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Ctrl K 键帽底色跟首页保持一致（浅色灰底、深色浅底） */
+.VPNavBarSearch .DocSearch-Button-Keys {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+.VPNavBarSearch .DocSearch-Button-Key { color: rgba(0, 0, 0, 0.3) !important; }
+.dark .VPNavBarSearch .DocSearch-Button-Keys {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.dark .VPNavBarSearch .DocSearch-Button-Key { color: rgba(255, 255, 255, 0.32) !important; }
+
+/* 手机端：搜索退回成一颗图标，别被 220px 胶囊撑破 */
+@media (max-width: 767px) {
+  .VPNavBarSearch { padding-left: 8px !important; }
+  .VPNavBarSearch .DocSearch-Button {
+    width: 48px; height: 100%; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; justify-content: center;
+  }
+  .VPNavBarSearch .DocSearch-Search-Icon { width: 16px; height: 16px; }
+  .VPNavBarSearch .DocSearch-Button-Keys { display: none; }
+}
+
+/* 平板横屏也保留开关与 GitHub，跟首页在 1000px 以上一致 */
+@media (min-width: 960px) and (max-width: 1279px) {
+  .VPNavBarAppearance, .VPNavBarSocialLinks { display: flex !important; }
+  .VPNavBarExtra { display: none !important; }
+  .VPNavBarAppearance::before { margin: 0 8px; }
 }

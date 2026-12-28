@@ -1,5 +1,7 @@
 ---
 title: 社群
+prev: { text: '更新日志', link: '/changelog' }
+next: { text: '团队', link: '/team' }
 ---
 
 <div class="hcf-ph">
@@ -35,27 +37,6 @@ title: 社群
   </a>
 </div>
 
-## 团队
-
-<div class="team">
-  <a class="team-member" href="https://www.coolapk.com/u/3019478" target="_blank" rel="noreferrer">
-    <img src="/team-jiangshangwan.webp" alt="江上晚" loading="lazy" />
-    <div class="team-meta">
-      <strong>江上晚</strong>
-      <span>开发者 · 酷安 @江上晚</span>
-    </div>
-  </a>
-  <div class="team-member">
-    <img src="/team-sutang.webp" alt="酥糖" loading="lazy" />
-    <div class="team-meta">
-      <strong>酥糖</strong>
-      <span>网站设计、运营</span>
-    </div>
-  </div>
-</div>
-
-项目只有两个人：一个写代码，一个管发布、文案和这个站点。Bug 反馈请提交至 @江上晚，或通过 GitHub 提交；需求建议请提交至 @酥糖。
-
 ## 提问请带上这些信息
 
 缺信息的问题基本无法定位，请按这个清单来：
@@ -79,5 +60,3 @@ title: 社群
 - 没有日志，也没有可复现步骤
 - 在非适配系统（HyperOS 3.0 以下、MIUI、其他品牌系统、第三方 ROM）上启用后反馈问题
 - 使用二改包后反馈问题
-
-这不是不近人情。没有依据的反馈无法定位，也无法验证修复是否有效。

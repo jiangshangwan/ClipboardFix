@@ -1,5 +1,7 @@
 ---
 title: 更新日志
+prev: { text: '下载', link: '/download' }
+next: { text: '社群', link: '/community' }
 ---
 
 <div class="hcf-ph">
@@ -9,6 +11,9 @@ title: 更新日志
 </div>
 
 <!-- AUTO:DRAFT:START -->
+## v2.1.1 <span class="hcf-badge warn">内测中</span>
+
+内测版本不对外提供安装包，更新内容在正式发布时一并公布。
 <!-- AUTO:DRAFT:END -->
 
 <!-- AUTO:LATEST:START -->

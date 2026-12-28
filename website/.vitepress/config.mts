@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { viteNav } from '../nav.mjs'
 
 const REPO = 'https://github.com/jiangshangwan/ClipboardFix'
 const RELEASES = `${REPO}/releases`
@@ -11,9 +12,12 @@ const SITE =
   SHAPE === 'domain' ? 'https://hyperclipfix.com' : `https://jiangshangwan.github.io/${REPO_NAME}`
 const BASE = SHAPE === 'domain' ? '/' : `/${REPO_NAME}/`
 
-/* 文档页里所有指回首页的链接必须整页跳转：首页是独立单页，SPA 路由会把 #app 渲染成残页。
-   内联在 head 里、绑到 window 捕获阶段，保证早于 VitePress 自己的 click 处理注册。 */
-const HOME_NAV_SCRIPT = `(function(){var B=${JSON.stringify(BASE)};function isHome(u){return u.pathname===B||u.pathname===B.replace(/\\/$/,"")||u.pathname===B+"index.html"}window.addEventListener("click",function(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target,a=t&&t.closest?t.closest("a"):null;if(!a)return;var h=a.getAttribute("href");if(!h)return;var u;try{u=new URL(h,location.href)}catch(_){return}if(u.origin!==location.origin||!isHome(u))return;e.preventDefault();e.stopPropagation();location.assign(u.pathname+u.search+u.hash)},true)})()`
+/* 站内链接一律整页跳转，不交给 VitePress 的 SPA 路由。
+   原因：主题里的文档页外壳（installDocShell）会把 h2 包进卡片、给表格套容器，
+   真实 DOM 与虚拟 DOM 不再一致，SPA 跳转时 patch 会抛 nextSibling/insertBefore 为 null，
+   表现为地址变了但页面不换或换出残页。
+   内联在 head、绑到 window 捕获阶段，保证早于 VitePress 自己的 click 处理注册。 */
+const NAV_SCRIPT = `(function(){var B=${JSON.stringify(BASE)},BR=B.replace(/\\/$/,"");function inside(u){return u.pathname===BR||u.pathname.indexOf(B)===0}window.addEventListener("click",function(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;var t=e.target,a=t&&t.closest?t.closest("a"):null;if(!a)return;if(a.target&&a.target!=="_self")return;if(a.hasAttribute("download"))return;var h=a.getAttribute("href");if(!h||h.charAt(0)==="#")return;var u;try{u=new URL(h,location.href)}catch(_){return}if(u.origin!==location.origin||!inside(u))return;if(u.pathname===location.pathname&&u.search===location.search)return;e.preventDefault();e.stopPropagation();location.assign(u.pathname+u.search+u.hash)},true)})()`
 const OG = `${SITE}/og.png`
 
 export default defineConfig({
@@ -26,7 +30,8 @@ export default defineConfig({
   sitemap: { hostname: `${SITE}/` },
 
   head: [
-    ['script', {}, HOME_NAV_SCRIPT],
+    ['script', {}, NAV_SCRIPT],
+    ['link', { rel: 'stylesheet', href: `${BASE}nav.css` }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
     ['link', { rel: 'icon', href: `${BASE}favicon.ico`, sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
@@ -59,21 +64,8 @@ export default defineConfig({
     logo: '/logo.png',
     siteTitle: 'HyperClipFix',
 
-    nav: [
-      { text: '指南', link: '/guide/install', activeMatch: '/guide/' },
-      { text: '下载', link: '/download' },
-      { text: '更新日志', link: '/changelog' },
-      {
-        text: '协议',
-        items: [
-          { text: '用户协议', link: '/legal/user-agreement' },
-          { text: '免责声明', link: '/legal/disclaimer' },
-          { text: '隐私政策', link: '/legal/privacy' }
-        ]
-      },
-      { text: '社群', link: '/community' },
-      { text: '捐赠', link: '/donate' }
-    ],
+    // 导航结构统一由 nav.mjs 提供，桌面端链接由主题注入 navHTML，这里只管抽屉
+    nav: viteNav(),
 
     sidebar: {
       '/guide/': [
