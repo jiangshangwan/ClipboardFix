@@ -56,6 +56,11 @@
 
   --hcf-radius: 14px;
   --hcf-line: #e9e9ee;
+
+  --nav-glass: rgba(255, 255, 255, 0.38);
+  --nav-glass-border: rgba(0, 0, 0, 0.05);
+  --nav-glass-hi: rgba(255, 255, 255, 0.6);
+  --nav-glass-shadow: 0 8px 24px rgba(60, 60, 80, 0.08);
 }
 
 .dark {
@@ -93,14 +98,24 @@
   --vp-code-bg: #17171c;
 
   --hcf-line: #232329;
+
+  --nav-glass: rgba(38, 38, 44, 0.42);
+  --nav-glass-border: rgba(255, 255, 255, 0.09);
+  --nav-glass-hi: rgba(255, 255, 255, 0.09);
+  --nav-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- 顶部导航：细描边、无阴影 ---------- */
+/* ---------- 顶部导航：柔光玻璃 ---------- */
 .VPNav .VPNavBar {
-  background-color: color-mix(in srgb, var(--vp-c-bg) 86%, transparent);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--hcf-line);
+  background-color: var(--nav-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6) brightness(1.03) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6) brightness(1.03) !important;
+  border-bottom: 1px solid var(--nav-glass-border);
+  box-shadow: inset 0 1px 0 var(--nav-glass-hi), var(--nav-glass-shadow);
 }
+.VPNavBar .wrapper,
+.VPNavBar .container,
+.VPNavBar .content-body { background-color: transparent !important; }
 .VPNavBar.has-sidebar .curtain {
   display: none;
 }

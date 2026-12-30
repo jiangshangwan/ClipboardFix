@@ -1026,29 +1026,7 @@ html:not(.dark) .VPHomeHero .tagline,
   text-align: center;
 }
 
-/* 全站顶栏改为半透明毛玻璃（首屏状态仍完全透明） */
-.VPNavBar {
-  background: rgba(255, 255, 255, 0.72) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
-}
-
-.dark .VPNavBar {
-  background: rgba(10, 12, 18, 0.72) !important;
-}
-
-/* 顶栏不用半透明：深色分节上会糊成灰条，改回实色 */
-.VPNavBar {
-  background: var(--vp-c-bg) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border-bottom: 1px solid var(--hcf-line) !important;
-}
-
-.dark .VPNavBar {
-  background: #0f1219 !important;
-}
-
+/* 顶栏材质由 custom.css 的柔光玻璃规则统一定义，这里不再强制实色 */
 /* 移动端首屏：先文字后图形 */
 @media (max-width: 959px) {
   .VPHomeHero > .container {
@@ -1468,12 +1446,6 @@ html:not(.dark) .hcf-section--cta .hcf-dl a.ghost:hover {
 .hcf-foot-note {
   border-color: rgba(255, 255, 255, 0.07) !important;
   background: rgba(255, 255, 255, 0.025) !important;
-}
-
-/* 顶栏与页面底色一致，避免白条压在白底上 */
-html:not(.dark) .VPNavBar {
-  background: #ffffff !important;
-  border-bottom: 1px solid var(--h6-line) !important;
 }
 
 /* V6 收尾：去掉页脚下方那条白带 + 页脚顶部加一层过渡 */

@@ -13,7 +13,7 @@
   --bg:#111111;--surface:rgba(255,255,255,.03);--surface-hover:rgba(255,255,255,.05);
   --border:rgba(255,255,255,.05);--border-light:rgba(255,255,255,.08);--border-hover:rgba(255,255,255,.15);
   --text:#E5E5E5;--text-secondary:rgba(200,200,200,.55);--text-muted:rgba(200,200,200,.3);
-  --nav-bg:rgba(17,17,17,.88);--nav-bg-scrolled:rgba(17,17,17,.95);--nav-border:rgba(255,255,255,.05);
+  --nav-bg:rgba(38,38,44,.42);--nav-bg-scrolled:rgba(28,28,33,.62);--nav-border:rgba(255,255,255,.09);--nav-hi:rgba(255,255,255,.09);--nav-shadow:0 8px 24px rgba(0,0,0,.35);
   --search-bg:rgba(255,255,255,.05);--search-border:rgba(255,255,255,.07);
   --search-text:rgba(255,255,255,.25);--search-icon:rgba(255,255,255,.28);
   --kbd-bg:rgba(255,255,255,.05);--kbd-border:rgba(255,255,255,.06);--kbd-text:rgba(255,255,255,.2);
@@ -63,7 +63,7 @@
   --bg:#F2F2F2;--surface:rgba(0,0,0,.02);--surface-hover:rgba(0,0,0,.04);
   --border:rgba(0,0,0,.07);--border-light:rgba(0,0,0,.1);--border-hover:rgba(0,0,0,.18);
   --text:#1A1A1A;--text-secondary:rgba(40,40,40,.65);--text-muted:rgba(60,60,60,.4);
-  --nav-bg:rgba(242,242,242,.85);--nav-bg-scrolled:rgba(242,242,242,.95);--nav-border:rgba(0,0,0,.06);
+  --nav-bg:rgba(255,255,255,.38);--nav-bg-scrolled:rgba(255,255,255,.6);--nav-border:rgba(0,0,0,.05);--nav-hi:rgba(255,255,255,.6);--nav-shadow:0 8px 24px rgba(60,60,80,.08);
   --search-bg:rgba(0,0,0,.04);--search-border:rgba(0,0,0,.08);
   --search-text:rgba(0,0,0,.3);--search-icon:rgba(0,0,0,.3);
   --kbd-bg:rgba(0,0,0,.05);--kbd-border:rgba(0,0,0,.06);--kbd-text:rgba(0,0,0,.3);
@@ -114,7 +114,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Microsoft YaHei',sans-serif;overflow-x:hidden;line-height:1.8;transition:background var(--transition-speed) var(--ease),color var(--transition-speed) var(--ease)}
 ::selection{background:rgba(90,130,255,.3);color:#fff}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 28px;height:58px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);background:var(--nav-bg);border-bottom:1px solid var(--nav-border);transition:all var(--transition-speed) var(--ease)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 28px;height:58px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(28px) saturate(1.6) brightness(1.03);-webkit-backdrop-filter:blur(28px) saturate(1.6) brightness(1.03);background:var(--nav-bg);border-bottom:1px solid var(--nav-border);box-shadow:inset 0 1px 0 var(--nav-hi),var(--nav-shadow);transition:all var(--transition-speed) var(--ease)}
 nav.scrolled{height:52px;background:var(--nav-bg-scrolled)}
 .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .nav-brand svg{width:30px;height:30px;border-radius:8px}
@@ -412,7 +412,7 @@ footer{display:block;padding:0 56px 40px}
 /* 浅色首屏：完全回到模板原始取值（淡紫蓝标题 / 青绿副标题 / 橙红强调 / 中性浅灰底） */
 
 /* 浅色底沿用模板中性浅灰 */
-[data-theme="light"]{--bg:#F2F2F2;--nav-bg:rgba(242,242,242,.86);--nav-bg-scrolled:rgba(242,242,242,.96)}
+[data-theme="light"]{--bg:#F2F2F2;--nav-bg:rgba(255,255,255,.38);--nav-bg-scrolled:rgba(255,255,255,.6)}
 
 /* 移动端细节：计数器标签不竖排、标题不出现单字换行 */
 @media(max-width:700px){
