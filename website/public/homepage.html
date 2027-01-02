@@ -393,7 +393,10 @@ footer{display:block;padding:0 56px 40px}
 .ft-links a{font-size:13px;color:var(--text-secondary);text-decoration:none;transition:color .25s}
 .ft-links a:hover{color:var(--text)}
 .ft-warn{max-width:1320px;margin:0 auto;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,122,47,.16);background:rgba(255,122,47,.05);color:var(--badge-orange-color);font-size:12.5px;line-height:1.8}
-.ft-base{max-width:1320px;margin:16px auto 0;font-size:12px;line-height:1.95;color:var(--text-muted)}
+.ft-base{max-width:1320px;font-size:12px;line-height:1.95;color:var(--text-muted)}
+.ft-bottom{max-width:1320px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.ft-note{font-size:11.5px;line-height:1.9;color:var(--text-muted);max-width:560px;text-align:right}
+.ft-note p{margin:0 0 4px}
 @media(max-width:1000px){.nav-burger{display:flex}.nav-drawer{display:flex}footer{padding:0 24px 34px}.ft-links{gap:8px 16px}}
 @media(max-width:600px){.srch{padding-top:74px}.ft-top{padding:28px 0 16px}}
 
@@ -735,7 +738,13 @@ footer{display:block;padding:0 56px 40px}
     <!--HCF_FRIENDS-->
   </div>
   <div class="ft-warn">警钟长鸣：任何个人及单位均不得利用此项目恶意盗取他人隐私信息，请做一位遵纪守法的好公民！</div>
-  <div class="ft-base">基于 GPL-3.0 开源 · 本项目与小米科技无任何隶属关系<br>Copyright © 2026 江上晚（jiangshangwan）</div>
+  <div class="ft-bottom">
+    <div class="ft-base">基于 GPL-3.0 开源 · 本项目与小米科技无任何隶属关系<br>Copyright © 2026 江上晚（jiangshangwan）</div>
+    <div class="ft-note">
+      <p>1. 模块UI及功能会随着更新不断迭代变化，当前页面内容仅以V2.1.0为参考，页面的功能渲染仅作为展示使用，请以实机界面为准。</p>
+      <p>2. 快捷短码仅支持超级小爱输入法、微信输入法、豆包输入法。</p>
+    </div>
+  </div>
 </footer>
 
 <script>
